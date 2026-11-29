@@ -28,7 +28,7 @@
   height: auto;
 
   overflow: visible;
-  background: #FFFFFF;
+  background: var(--color-contrast-inverse);
 }
 
 .auth-layout {
@@ -172,7 +172,7 @@ h1 {
 .auth-tab.active {
   background: #fbfafa;
   border-color: #aaaaaa;
-  color: #000000aa;
+  color: var(--color-line-solid)aa;
 }
 
 .auth-tab:hover:not(.active) {
@@ -340,8 +340,8 @@ body.login-mode .password-actions-row {
   border: 1px solid var(--auth-navy);
   border-radius: 1px;
 
-  background: #FFFFFF;
-  color: #FFFFFF;
+  background: var(--color-contrast-inverse);
+  color: var(--color-contrast-inverse);
 
   font-size: 10px;
 }
@@ -376,7 +376,7 @@ body.login-mode .password-actions-row {
   border-radius: 50px;
 
   background: var(--auth-navy);
-  color: #FFFFFF;
+  color: var(--color-contrast-inverse);
 
   font-family: "Manrope", sans-serif;
   font-size: 25px;

@@ -1,4 +1,3 @@
-
 /* ========================================
    GREETING
 ======================================== */
@@ -6,32 +5,26 @@
 .greeting {
   display: flex;
   flex-direction: column;
-
   flex: 0 0 auto;
-
   gap: 4px;
 }
 
 .greeting h1 {
   margin: 0;
-
   font-family: "Manrope", sans-serif;
   font-size: var(--text-3xl);
   font-weight: 400;
   line-height: 1.3;
-
-  color: var(--text-dark);
+  color: var(--color-line-solid);
 }
 
 .greeting p {
   margin: 0;
-
   font-family: "Inter", sans-serif;
   font-size: var(--text-base);
   font-weight: 400;
   line-height: 1.5;
-
-  color: var(--text-muted);
+  color: var(--color-line-muted);
 }
 
 /* ========================================
@@ -41,38 +34,31 @@
 .overview-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-
   flex: 0 0 auto;
-
   width: 100%;
-
   gap: 16px;
 }
 
 .overview-card {
   display: flex;
   flex-direction: column;
-
   min-width: 0;
   min-height: 150px;
-
   padding: 16px 20px;
   gap: 6px;
 
-  background: var(--card-bg);
-  border: 1px solid rgba(0, 0, 0, 0.58);
+  background: var(--color-primary-surface);
+  border: 1px solid var(--color-line-lowopac);
   border-radius: 10px;
 }
 
 .overview-card h2 {
   margin: 0;
-
   font-family: "Manrope", sans-serif;
   font-size: var(--text-base);
   font-weight: 400;
   line-height: 1.4;
-
-  color: var(--text-muted);
+  color: var(--color-line-muted);
 }
 
 /* ========================================
@@ -81,46 +67,39 @@
 
 .progress-number {
   margin: 0;
-
   font-family: "Poppins", sans-serif;
   font-size: var(--text-2xl);
   font-weight: 400;
   line-height: 1.25;
   letter-spacing: -0.05em;
-
-  color: var(--text-dark);
+  color: var(--color-line-solid);
 }
 
 .progress-track {
   position: relative;
-
   width: 100%;
   height: 15px;
-
   overflow: hidden;
 
-  background: #FFFFFF;
-  border: 1px solid #000000;
+  background: var(--color-contrast-inverse);
+  border: 1px solid var(--color-line-lowopac);
   border-radius: 100px;
 }
 
 .progress-current {
   width: 0%;
   height: 100%;
-
-  background: var(--light-blue);
-  border: 1px solid #000000;
+  background: var(--color-accent);
+  border: 1px solid var(--color-primary);
   border-radius: 100px;
 }
 
 .progress-description {
   margin: 2px 0 0;
-
   font-family: "Manrope", sans-serif;
   font-size: var(--text-sm);
   line-height: 1.3;
-
-  color: var(--text-muted);
+  color: var(--color-line-muted);
 }
 
 /* ========================================
@@ -129,51 +108,43 @@
 
 .next-dose-time {
   margin: 0;
-
   font-family: "Poppins", sans-serif;
   font-size: var(--text-2xl);
   font-weight: 400;
   line-height: 1.25;
   letter-spacing: -0.05em;
-
-  color: var(--text-dark);
+  color: var(--color-line-solid);
 }
 
 .next-dose-details {
   display: flex;
   align-items: center;
   justify-content: space-between;
-
   width: 100%;
   min-width: 0;
-
   gap: 10px;
 }
 
 .next-dose-medication {
   min-width: 0;
   overflow: hidden;
-
   font-family: "Inter", sans-serif;
   font-size: var(--text-base);
-
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
 .details-link {
   flex: 0 0 auto;
-
   font-family: "Manrope", sans-serif;
   font-size: var(--text-sm);
   font-weight: 400;
-
-  color: var(--navy);
+  color: var(--color-primary);
   white-space: nowrap;
 }
 
 .details-link:hover {
-  text-decoration: underline;
+  color: var(--color-accent);
 }
 
 .details-link span {
@@ -187,17 +158,14 @@
 .schedule-section {
   display: flex;
   flex-direction: column;
-
   flex: 0 0 auto;
-
   width: 100%;
   min-width: 0;
-
   padding: 18px 24px;
   gap: 16px;
 
-  background: var(--gray-bg);
-  border: 1px solid rgba(0, 0, 0, 0.58);
+  background: var(--color-secondary-surface);
+  border: 1px solid var(--color-line-muted);
   border-radius: 10px;
 }
 
@@ -207,22 +175,18 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-
   width: 100%;
   min-width: 0;
-
   gap: 12px;
 }
 
 .section-heading h2 {
   margin: 0;
-
   font-family: "Manrope", sans-serif;
   font-size: var(--text-xl);
   font-weight: 400;
   line-height: 1.35;
-
-  color: var(--text-dark);
+  color: var(--color-line-solid);
 }
 
 /* SCHEDULE CARD CONTAINER */
@@ -230,9 +194,7 @@
 .schedule-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-
   width: 100%;
-
   gap: 16px;
 }
 
@@ -242,39 +204,35 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-
   min-width: 0;
   min-height: 170px;
-
   padding: 16px;
 
-  background: var(--card-bg);
-  border: 1px solid rgba(0, 0, 0, 0.5);
+  background: var(--color-primary-surface);
+  border: 1px solid var(--color-line-lowopac);
   border-radius: 10px;
 }
 
 .schedule-icon {
   flex: 0 0 auto;
-
   margin-bottom: 8px;
-
   font-size: var(--text-xl);
 }
 
 .schedule-card.taken {
-  border: 2px solid #4579A3;
+  border: 2px solid var(--color-primary);
 }
 
 .morning-card .schedule-icon {
-  color: #D97F01;
+  color: var(--color-warning);
 }
 
 .afternoon-card .schedule-icon {
-  color: #DF1600;
+  color: var(--color-danger);
 }
 
 .evening-card .schedule-icon {
-  color: var(--navy);
+  color: var(--color-primary);
 }
 
 /* SCHEDULE TEXT */
@@ -282,9 +240,7 @@
 .schedule-card h3 {
   width: 100%;
   margin: 0;
-
   overflow-wrap: anywhere;
-
   font-family: "Inter", sans-serif;
   font-size: var(--text-lg);
   font-weight: 400;
@@ -293,13 +249,10 @@
 
 .medication {
   margin: 4px 0;
-
   font-family: "Poppins", sans-serif;
   font-size: var(--text-base);
   line-height: 1.4;
-
-  color: var(--text-muted);
-
+  color: var(--color-line-muted);
   overflow-wrap: anywhere;
 }
 
@@ -308,24 +261,21 @@
 .schedule-status {
   display: block;
   width: 100%;
-
   margin-top: auto;
   padding-top: 10px;
-
   font-family: "Manrope", sans-serif;
   font-size: var(--text-base);
   line-height: 1.4;
-
   text-align: right;
   overflow-wrap: anywhere;
 }
 
 .schedule-status.taken {
-  color: var(--navy);
+  color: var(--color-primary);
 }
 
 .schedule-status.upcoming {
-  color: rgba(0, 0, 0, 0.58);
+  color: var(--color-line-muted);
 }
 
 /* ========================================
@@ -335,55 +285,45 @@
 .refill-card {
   display: flex;
   align-items: center;
-
   flex: 0 0 auto;
-
   width: 100%;
   min-height: 76px;
-
   padding: 14px 20px;
   gap: 16px;
 
-  background: rgba(217, 217, 217, 0.6);
-  border: 1px solid rgba(0, 0, 0, 0.58);
+  background: var(--color-tertiary-surface);
+  border: 1px solid var(--color-line-muted);
 }
 
 .refill-icon {
   flex: 0 0 auto;
-
   font-size: var(--text-2xl);
-  color: #000000;
+  color: var(--color-line-solid);
 }
 
 .refill-information {
   display: flex;
   flex-direction: column;
-
   min-width: 0;
   gap: 2px;
 }
 
 .refill-information h2 {
   margin: 0;
-
   font-family: "Manrope", sans-serif;
   font-size: var(--text-base);
   font-weight: 400;
   line-height: 1.4;
-
-  color: #000000;
+  color: var(--color-line-solid);
 }
 
 .refill-information p {
   margin: 0;
-
   font-family: "Manrope", sans-serif;
   font-size: var(--text-sm);
   font-weight: 400;
   line-height: 1.4;
-
-  color: var(--text-muted);
-
+  color: var(--color-line-muted);
   overflow-wrap: anywhere;
 }
 
@@ -392,7 +332,6 @@
 ======================================== */
 
 @media (max-width: 1100px) {
-
   .schedule-section {
     padding: 16px;
   }
@@ -404,7 +343,6 @@
   .schedule-card {
     padding: 12px;
   }
-
 }
 
 /* ========================================
@@ -412,7 +350,6 @@
 ======================================== */
 
 @media (max-width: 760px) {
-
   .overview-cards {
     grid-template-columns: 1fr;
     gap: 12px;
@@ -451,7 +388,6 @@
     padding: 12px 14px;
     gap: 12px;
   }
-
 }
 
 /* ========================================
@@ -459,7 +395,6 @@
 ======================================== */
 
 @media (max-width: 400px) {
-
   .section-heading {
     flex-wrap: wrap;
   }
@@ -467,5 +402,4 @@
   .next-dose-details {
     flex-wrap: wrap;
   }
-
 }

@@ -228,7 +228,7 @@ document.addEventListener("DOMContentLoaded", () => {
               data-preset="navy"
               aria-label="Blue profile picture"
               aria-pressed="true">
-              <i class="fa-regular fa-user" style="color:var(--navy)"></i>
+              <i class="fa-regular fa-user" style="color:var(--color-primary)"></i>
             </button>
           </div>
         </div>
@@ -278,7 +278,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const color =
       preset === "orange" ? "#E28A00" :
       preset === "red" ? "#E53935" :
-      "var(--navy)";
+      "var(--color-primary)";
 
     preview.innerHTML = `
       <i class="fa-solid fa-circle-user" style="color:${color}"></i>
@@ -346,7 +346,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const color =
         selectedPreset === "orange" ? "#E28A00" :
         selectedPreset === "red" ? "#E53935" :
-        "var(--navy)";
+        "var(--color-primary)";
 
       profileButton.innerHTML = `
         <i class="fa-solid fa-circle-user" style="color:${color}"></i>

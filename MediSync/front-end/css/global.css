@@ -4,14 +4,57 @@
 ======================================== */
 
 :root {
+  color-scheme: light;
   /* COLORS */
-  --navy: #1B4B72;
-  --sidebar-blue: #C4D9EA;
-  --light-blue: #85AFD2;
-  --card-bg: rgba(255, 252, 252, 0.8);
-  --gray-bg: rgba(230, 230, 230, 0.8);
-  --text-dark: #1E1E1E;
-  --text-muted: rgba(30, 30, 30, 0.65);
+  --color-primary: #1B4B72;
+  --color-secondary: #C4D9EA;
+  --color-accent: #85AFD2;
+
+  --color-contrast-inverse: #ffffff;
+  --color-primary-surface: rgba(255, 252, 252, 0.8);
+  --color-secondary-surface: rgba(230, 230, 230, 0.8);
+  --color-tertiary-surface: rgba(200, 200, 200, 0.8);
+
+  --color-line-solid: #1E1E1E;
+  --color-line-muted: rgba(30, 30, 30, 0.65);
+  --color-line-lowopac: rgba(30, 30, 30, 0.4);
+
+  --color-danger: #B84F68;
+  --color-warning: #C18D36;
+
+  --color-light-hover: rgba(255, 255, 255, 0.4);
+  --color-dark-hover: rgba(0, 0, 0, 0.2);
+  --color-primary-hover: #143B5B;
+
+  .dark {
+    color-scheme: dark;
+    /* Brand Colors */
+    --color-primary: #85AFD2;
+    --color-secondary: #294D6B;
+    --color-accent: #A7C9E5;
+
+    /* Neutral & Surface Colors */
+    --color-contrast-inverse: #000000;
+    --color-primary-surface: rgba(32, 43, 54, 0.95);
+    --color-secondary-surface: rgba(41, 55, 68, 0.9);
+    --color-tertiary-surface: rgba(53, 70, 85, 0.85);
+
+    /* Line Colors */
+    --color-line-solid: #D6E1EA;
+    --color-line-muted: rgba(214, 225, 234, 0.65);
+    --color-line-lowopac: rgba(214, 225, 234, 0.4);
+
+    /* Status Colors */
+    --color-danger: #E47D91;
+    --color-warning: #E4B85F;
+
+    /* Hover Colors */
+    --color-light-hover: rgba(255, 255, 255, 0.12);
+    --color-dark-hover: rgba(0, 0, 0, 0.3);
+
+    /* Primary Hover */
+    --color-primary-hover: #A7C9E5;
+}
 
   /* LAYOUT */
   --sidebar-width: 280px;
@@ -70,8 +113,8 @@ body {
   min-height: 100vh;
   margin: 0;
 
-  background: #FFFFFF;
-  color: var(--text-dark);
+  background: var(--color-contrast-inverse);
+  color: var(--color-line-solid);
 
   font-family: "Inter", sans-serif;
   font-size: var(--text-base);
@@ -110,7 +153,7 @@ button {
 
   overflow: hidden;
 
-  background: #FFFFFF;
+  background: var(--color-contrast-inverse);
 }
 
 .global-layout {
@@ -140,8 +183,8 @@ button {
   width: 100%;
   height: var(--topbar-height);
 
-  border: 1px solid #000000;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--color-line-solid);
+  box-shadow: 0 4px 8px var(--color-dark-hover);
 }
 
 /* LOGO AREA */
@@ -150,7 +193,7 @@ button {
   display: flex;
   align-items: center;
 
-  background-color: #1B4B72;
+  background-color: var(--color-primary);
   width: var(--sidebar-width);
   height: 100%;
 
@@ -159,7 +202,7 @@ button {
 }
 
 .brand {
-  color: #FFFFFF;
+  color: var(--color-contrast-inverse);
 
   font-family: "Manrope", sans-serif;
   font-size: var(--text-3xl);
@@ -198,7 +241,7 @@ button {
   border: 0;
   background: transparent;
 
-  color: var(--navy);
+  color: var(--color-primary);
   font-size: 25px;
 }
 
@@ -224,10 +267,10 @@ button {
   overflow-y: auto;
 
   background: #EFF5FA;
-  border: 1px solid #000000;
+  border: 1px solid var(--color-line-solid);
   border-radius: 24px;
 
-  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 5px 12px var(--color-dark-hover);
 }
 
 .profile-selector-button {
@@ -240,8 +283,8 @@ button {
   padding: 8px 12px;
   gap: 10px;
 
-  background: #FFFFFF;
-  border: 1px solid #000000;
+  background: var(--color-contrast-inverse);
+  border: 1px solid var(--color-line-solid);
   border-radius: 100px;
 
   cursor: pointer;
@@ -261,7 +304,7 @@ button {
   width: 42px;
   height: 42px;
 
-  color: var(--navy);
+  color: var(--color-primary);
   border-radius: 50%;
 
   font-size: 28px;
@@ -277,7 +320,7 @@ button {
   font-size: var(--text-base);
   font-weight: 400;
 
-  color: var(--text-dark);
+  color: var(--color-line-solid);
 
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -287,7 +330,7 @@ button {
   flex: 0 0 auto;
 
   font-size: 12px;
-  color: var(--text-dark);
+  color: var(--color-line-solid);
 
   transition: transform 0.2s ease;
 }
@@ -312,12 +355,12 @@ button {
   gap: 10px;
 
   background: #C4D9EA;
-  border-bottom: 1px solid #000000;
+  border-bottom: 1px solid var(--color-line-solid);
 
   font-family: "Inter", sans-serif;
   font-size: var(--text-base);
   font-weight: 400;
-  color: var(--text-dark);
+  color: var(--color-line-solid);
 }
 
 /* DROPDOWN AVATAR */
@@ -349,7 +392,7 @@ button {
   flex: 0 0 auto;
 
   font-size: 12px;
-  color: var(--text-dark);
+  color: var(--color-line-solid);
 }
 
 .dropdown-current-profile {
@@ -393,7 +436,7 @@ button {
   font-weight: 400;
   text-align: left;
 
-  color: var(--text-dark);
+  color: var(--color-line-solid);
   cursor: pointer;
 }
 
@@ -409,13 +452,13 @@ button {
   height: 42px;
 
   font-size: 28px;
-  color: var(--navy);
+  color: var(--color-primary);
 }
 
 /* HOVER EFFECT */
 .connected-profile:hover,
 .add-person:hover {
-  background: rgba(27, 75, 114, 0.07);
+  background: var(--color-primary-surface);
   border-radius: 12px;
 }
 
@@ -432,7 +475,7 @@ button {
   justify-content: flex-end;
   align-items: stretch;
 
-  background: rgba(0, 0, 0, 0.45);
+  background: var(--color-dark-hover);
 
   opacity: 0;
   visibility: hidden;
@@ -464,8 +507,8 @@ button {
 
   overflow: hidden;
 
-  background: #FFFFFF;
-  border-left: 1px solid #000000;
+  background: var(--color-contrast-inverse);
+  border-left: 1px solid var(--color-line-solid);
 
   transform: translateX(100%);
 
@@ -492,9 +535,9 @@ button {
 
   padding: 12px 18px;
 
-  background: var(--sidebar-blue);
+  background: var(--color-secondary);
 
-  border-bottom: 1px solid #000000;
+  border-bottom: 1px solid var(--color-line-solid);
 }
 
 .notifications-header h2 {
@@ -505,7 +548,7 @@ button {
   font-weight: 400;
   line-height: 1.3;
 
-  color: var(--text-dark);
+  color: var(--color-line-solid);
 }
 
 .notifications-header-icon {
@@ -520,7 +563,7 @@ button {
   border: 0;
   background: transparent;
 
-  color: var(--navy);
+  color: var(--color-primary);
   font-size: 25px;
 }
 
@@ -534,7 +577,7 @@ button {
 
   overflow-y: auto;
 
-  background: #FFFFFF;
+  background: var(--color-contrast-inverse);
 }
 
 /* ========================================
@@ -558,7 +601,7 @@ button {
   font-weight: 400;
   line-height: 1.4;
 
-  color: var(--text-dark);
+  color: var(--color-line-solid);
 }
 
 /* ========================================
@@ -575,7 +618,7 @@ button {
   padding: 14px 16px;
   gap: 8px;
 
-  background: #FFFFFF;
+  background: var(--color-contrast-inverse);
 }
 
 .notification-icon {
@@ -595,12 +638,12 @@ button {
 
 .medication-notification,
 .connection-notification {
-  color: var(--navy);
+  color: var(--color-primary);
 }
 
 .missed-dose-notification,
 .refill-notification {
-  color: #E58A00;
+  color: var(--color-warning);
 }
 
 /* ========================================
@@ -627,7 +670,7 @@ button {
   font-weight: 400;
   line-height: 1.35;
 
-  color: var(--navy);
+  color: var(--color-primary);
 
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -643,7 +686,7 @@ button {
   font-weight: 400;
   line-height: 1.35;
 
-  color: var(--text-muted);
+  color: var(--color-line-muted);
 
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -663,7 +706,7 @@ button {
   font-size: var(--text-sm);
   font-weight: 400;
 
-  color: var(--text-dark);
+  color: var(--color-line-solid);
 
   white-space: nowrap;
 }
@@ -674,8 +717,7 @@ button {
 
 .earlier-notifications {
   margin-top: 0;
-
-  border-top: 1px solid rgba(0, 0, 0, 0.35);
+  border-top: 1px solid var(--color-line-lowopac);
 }
 
 .earlier-notifications .notification-group-title {
@@ -697,9 +739,9 @@ button {
 
   overflow: hidden;
 
-  background: var(--sidebar-blue);
+  background: var(--color-secondary);
 
-  border: 1px solid #000000;
+  border: 1px solid var(--color-line-solid);
   border-top: 0;
 }
 
@@ -735,7 +777,7 @@ button {
   font-size: var(--text-base);
   font-weight: 400;
 
-  color: var(--navy);
+  color: var(--color-primary);
 
   transition:
     background 0.2s ease,
@@ -743,12 +785,12 @@ button {
 }
 
 .nav-link:hover {
-  background: rgba(255, 255, 255, 0.4);
+  background: var(--color-light-hover);
 }
 
 .nav-link.active {
-  background: #FFFFFF;
-  border-color: #000000;
+  background: var(--color-contrast-inverse);
+  border-color: var(--color-primary);
 }
 
 /* ========================================
@@ -766,7 +808,7 @@ button {
   padding: 12px 14px;
   gap: 8px;
 
-  border-top: 1px solid #000000;
+  border-top: 1px solid var(--color-line-solid);
 }
 
 .sidebar-user-information {
@@ -783,15 +825,13 @@ button {
 
   flex: 0 0 auto;
 
-  width: 44px;
-  height: 44px;
-
   border-radius: 50%;
 
-  background: var(--navy);
-  color: #FFFFFF;
+  color: var(--color-primary);
+  background-color: var(--color-primary-surface);
 
-  font-size: 28px;
+  font-size: 44px;
+  overflow: hidden;
 }
 
 .sidebar-user-text {
@@ -816,7 +856,7 @@ button {
 .sidebar-user-type {
   font-family: "Inter", sans-serif;
   font-size: var(--text-xs);
-  color: rgba(0, 0, 0, 0.76);
+  color: var(--color-line-muted);
 }
 
 .logout-button {
@@ -828,17 +868,17 @@ button {
   width: 42px;
   height: 42px;
 
-  border: 1px solid rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--color-line-muted);
   border-radius: 12px;
 
-  color: #1E1E1E;
+  color: var(--color-line-solid);
   font-size: var(--text-lg);
 
   transition: background 0.2s ease;
 }
 
 .logout-button:hover {
-  background: rgba(255, 255, 255, 0.5);
+  background: var(--color-light-hover);
 }
 
 /* ========================================

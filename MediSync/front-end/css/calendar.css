@@ -1,1022 +1,1100 @@
-
-/* ========================================
+/* =========================================================
    CALENDAR TABS
-   MATCH AUTHENTICATION PAGE DESIGN
-======================================== */
+========================================================= */
 
 .calendar-tabs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 90%;
+    min-height: 60px;
+    margin: 0 auto;
+    padding: 8px;
+    gap: 5px;
 
-  width: 90%;
-  min-height: 60px;
-
-  margin: 0 auto;
-  padding: 8px;
-  gap: 5px;
-
-  background: #EAEAEA;
-  border: 1px solid #999999;
-  border-radius: 16px;
+    background: var(--color-secondary-surface);
+    border: 1px solid var(--color-line-muted);
+    border-radius: 16px;
 }
 
 .calendar-tab {
-  min-width: 0;
-  padding: 8px 12px;
+    min-width: 0;
+    padding: 8px 12px;
 
-  border: 1px solid transparent;
-  border-radius: 12px;
+    border: 1px solid transparent;
+    border-radius: 12px;
 
-  background: transparent;
-  color: #999999;
+    background: transparent;
+    color: var(--color-line-muted);
 
-  font-family: "Inter", sans-serif;
-  font-size: var(--text-base);
-  font-weight: 400;
+    font-family: "Inter", sans-serif;
+    font-size: var(--text-base);
+    font-weight: 400;
 
-  cursor: pointer;
-  transition: background 0.2s ease;
+    cursor: pointer;
+    transition: background 0.2s ease;
 }
 
 .calendar-tab.active {
-  background: #FBFAFA;
-  border-color: #AAAAAA;
-  color: #000000AA;
+    background: var(--color-contrast-inverse);
+    border-color: var(--color-line-lowopac);
+    color: var(--color-line-solid);
 }
 
 .calendar-tab:hover:not(.active) {
-  background: rgba(255, 255, 255, 0.45);
+    background: var(--color-light-hover);
 }
 
 .calendar-tab:focus-visible {
-  outline: 2px solid var(--navy);
-  outline-offset: 2px;
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
 }
 
-/* ========================================
+
+/* =========================================================
    CALENDAR PANELS
-======================================== */
+========================================================= */
 
 .calendar-panel {
-  display: flex;
-  flex-direction: column;
-  margin: 0 auto;
-
-  width: 90%;
-  min-width: 0;
-  gap: 20px;
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+    min-width: 0;
+    margin: 0 auto;
+    gap: 20px;
 }
 
 .calendar-panel[hidden] {
-  display: none !important;
+    display: none !important;
 }
 
-/* ========================================
+
+/* =========================================================
    TODAY'S SCHEDULE
-======================================== */
+========================================================= */
 
 #today-panel .workspace-container {
-  display: flex;
-  flex-direction: column;
-
-  width: 100%;
-  min-width: 0;
-
-  margin: 0 auto;
-  gap: 20px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    margin: 0 auto;
+    gap: 20px;
 }
 
-/* VIEW HEADING */
+
+/* =========================================================
+   VIEW HEADING
+========================================================= */
 
 .view-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  width: 100%;
-  gap: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 12px;
 }
 
 .view-heading h1 {
-  margin: 0;
+    margin: 0;
 
-  font-family: "Manrope", sans-serif;
-  font-size: var(--text-xl);
-  font-weight: 400;
-  line-height: 1.35;
+    font-family: "Manrope", sans-serif;
+    font-size: var(--text-xl);
+    font-weight: 400;
+    line-height: 1.35;
 
-  color: var(--text-dark);
+    color: var(--color-line-solid);
 }
 
 .view-heading p {
-  margin: 4px 0 0;
+    margin: 4px 0 0;
 
-  font-family: "Inter", sans-serif;
-  font-size: var(--text-sm);
+    font-family: "Inter", sans-serif;
+    font-size: var(--text-sm);
 
-  color: var(--text-muted);
+    color: var(--color-line-muted);
 }
 
 .schedule-count {
-  padding: 7px 12px;
+    padding: 7px 12px;
 
-  border-radius: 20px;
+    border-radius: 20px;
 
-  color: var(--text-muted);
-  font-size: var(--text-sm);
-  white-space: nowrap;
+    color: var(--color-line-muted);
+    font-size: var(--text-sm);
+    white-space: nowrap;
 }
 
-/* ========================================
+/* =========================================================
    MEDICATION LIST
-======================================== */
+========================================================= */
 
 .medication-list {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  gap: 20px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 20px;
 }
 
 .medication-row {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
 
-  min-height: 120px;
-  width: 100%;
+    width: 100%;
+    min-height: 120px;
+    padding: 18px 24px;
+    gap: 24px;
 
-  padding: 18px 24px;
-  gap: 24px;
+    background: var(--color-primary-surface);
+    border: 1px solid var(--color-line-muted);
+    border-radius: 9px;
 
-  background: var(--card-bg);
-  border: 1px solid rgba(0, 0, 0, 0.22);
-  border-radius: 9px;
-
-  transition: border-color 0.2s ease;
+    transition: border-color 0.2s ease;
 }
 
 .medication-row.taken {
-  border-color: #85AFD2;
+    border-color: var(--color-accent);
 }
 
-/* MEDICATION TIME */
+
+/* =========================================================
+   MEDICATION TIME
+========================================================= */
 
 .medication-time {
-  font-family: "Poppins", sans-serif;
-  font-size: var(--text-2xl);
-  letter-spacing: -0.05em;
-  font-weight: 500;
-  white-space: nowrap;
-  color: var(--text-dark);
+    font-family: "Poppins", sans-serif;
+    font-size: var(--text-2xl);
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+
+    color: var(--color-line-solid);
 }
 
-/* MEDICATION INFORMATION */
+
+/* =========================================================
+   MEDICATION INFORMATION
+========================================================= */
 
 .medication-information {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  gap: 3px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 3px;
 }
 
 .medication-information h3 {
-  margin: 0;
+    margin: 0;
 
-  font-family: "Inter", sans-serif;
-  font-size: var(--text-base);
-  font-weight: 500;
+    font-family: "Inter", sans-serif;
+    font-size: var(--text-base);
+    font-weight: 500;
 
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    color: var(--color-line-solid);
 }
 
 .medication-information p {
-  margin: 0;
+    margin: 0;
 
-  font-family: "Inter", sans-serif;
-  font-size: var(--text-xs);
-  color: var(--text-muted);
+    font-family: "Inter", sans-serif;
+    font-size: var(--text-xs);
+
+    color: var(--color-line-muted);
 }
 
-/* ========================================
-   MEDICATION ACTION CONTAINER
-======================================== */
+
+/* =========================================================
+   MEDICATION ACTIONS
+========================================================= */
 
 .medication-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-
-  flex: 0 0 auto;
-  flex-wrap: nowrap;
-
-  gap: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    gap: 10px;
 }
 
-/* ========================================
-   NOTIFICATION CONTROL CONTAINER
-======================================== */
+
+/* =========================================================
+   NOTIFICATION CONTROL
+========================================================= */
 
 .notification-control {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-  flex: 0 0 90px;
-  width: 90px;
-  height: 48px;
+    flex: 0 0 90px;
+    width: 90px;
+    height: 48px;
+    gap: 6px;
 
-  gap: 6px;
+    border: 1px solid var(--color-line-lowopac);
+    border-radius: 9px;
 
-  border: 1px solid #999999;
-  border-radius: 9px;
-  background: #FFFFFF;
+    background: var(--color-contrast-inverse);
 }
 
 .notification-label {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-  font-size: 29px;
-  color: var(--navy);
+    font-size: 29px;
+    color: var(--color-primary);
 }
 
-/* NOTIFICATION SWITCH */
+
+/* =========================================================
+   NOTIFICATION SWITCH
+========================================================= */
 
 .notification-switch {
-  position: relative;
+    position: relative;
+    display: inline-block;
 
-  display: inline-block;
-  flex: 0 0 43px;
-
-  width: 43px;
-  height: 24px;
+    flex: 0 0 43px;
+    width: 43px;
+    height: 24px;
 }
 
 .notification-switch input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
 }
 
 .switch-slider {
-  position: absolute;
-  inset: 0;
+    position: absolute;
+    inset: 0;
 
-  background: #B8B8B8;
-  border: 1px solid #929292;
-  border-radius: 30px;
+    background: var(--color-tertiary-surface);
+    border: 1px solid var(--color-primary);
+    border-radius: 30px;
 
-  cursor: pointer;
-  transition: 0.2s ease;
+    cursor: pointer;
+    transition: 0.2s ease;
 }
 
 .switch-slider::before {
-  content: "";
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
 
-  position: absolute;
-  top: 2px;
-  left: 2px;
+    width: 18px;
+    height: 18px;
 
-  width: 18px;
-  height: 18px;
+    background: var(--color-contrast-inverse);
+    border-radius: 50%;
 
-  background: #FFFFFF;
-  border-radius: 50%;
-
-  transition: 0.2s ease;
+    transition: 0.2s ease;
 }
 
 .notification-switch input:checked + .switch-slider {
-  background: var(--navy);
-  border-color: var(--navy);
+    background: var(--color-primary);
+    border-color: var(--color-primary);
 }
 
 .notification-switch input:checked + .switch-slider::before {
-  transform: translateX(19px);
+    transform: translateX(19px);
 }
 
 .notification-switch input:focus-visible + .switch-slider {
-  outline: 2px solid var(--light-blue);
-  outline-offset: 3px;
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
 }
 
-/* ========================================
+
+/* =========================================================
    NOTE AND OTHER ICON BUTTONS
-======================================== */
+========================================================= */
 
 .medication-action-button {
-  display: grid;
-  place-items: center;
+    display: grid;
+    place-items: center;
 
-  flex: 0 0 50px;
-  width: 50px;
-  height: 48px;
+    flex: 0 0 50px;
+    width: 50px;
+    height: 48px;
 
-  border: 1px solid #999999;
-  border-radius: 9px;
+    border: 1px solid var(--color-line-lowopac);
+    border-radius: 9px;
 
-  background: #FFFFFF;
-  color: var(--navy);
+    background: var(--color-contrast-inverse);
+    color: var(--color-primary);
 
-  font-size: 25px;
-  cursor: pointer;
+    font-size: 25px;
+    cursor: pointer;
 
-  transition: background 0.2s ease;
+    transition: background 0.2s ease;
 }
 
 .medication-action-button:hover {
-  background: #EAF1F7;
+    background: var(--color-secondary-surface);
 }
 
-/* ========================================
+
+/* =========================================================
    MARK AS TAKEN BUTTON
-======================================== */
+========================================================= */
 
 .medication-status-button {
-  display: grid;
-  place-items: center;
+    display: grid;
+    place-items: center;
 
-  flex: 0 0 130px;
-  width: 130px;
-  min-width: 130px;
-  height: 48px;
+    flex: 0 0 130px;
+    width: 130px;
+    min-width: 130px;
+    height: 48px;
 
-  padding: 8px 12px;
+    padding: 8px 12px;
 
-  border: 1px solid #AFAFAF;
-  border-radius: 9px;
+    border: 1px solid var(--color-line-lowopac);
+    border-radius: 9px;
 
-  background: #EAEAEA;
-  color: #666666;
+    background: var(--color-secondary-surface);
+    color: var(--color-line-muted);
 
-  font-family: "Inter", sans-serif;
-  font-size: var(--text-base);
+    font-family: "Inter", sans-serif;
+    font-size: var(--text-base);
 
-  white-space: nowrap;
-  cursor: pointer;
+    white-space: nowrap;
+    cursor: pointer;
 
-  transition: background 0.2s ease;
+    transition: background 0.2s ease;
 }
 
 .medication-status-button.taken {
-  background: #C4D9EA;
-  border-color: #85AFD2;
-  color: var(--navy);
+    background: var(--color-secondary);
+    border-color: var(--color-accent);
+    color: var(--color-primary);
 }
 
 .medication-status-button:disabled {
-  cursor: default;
+    cursor: default;
 }
 
-/* ========================================
+
+/* =========================================================
    EMPTY SCHEDULE
-======================================== */
+========================================================= */
 
 #today-panel .workspace-container {
-  min-height: 100%;
+    min-height: 100%;
 }
 
 .empty-schedule {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 
-  width: 100%;
-  flex: 1;
+    flex: 1;
+    width: 100%;
+    min-height: 260px;
+    padding: 35px 20px;
 
-  min-height: 260px;
-  padding: 35px 20px;
+    border: 1px dashed var(--color-line-muted);
+    border-radius: 10px;
 
-  border: 1px dashed rgba(27, 75, 114, 0.35);
-  border-radius: 10px;
-
-  background: rgba(234, 241, 247, 0.3);
-  text-align: center;
+    background: var(--color-secondary-surface);
+    text-align: center;
 }
 
 .empty-schedule i {
-  margin-bottom: 12px;
-  border-radius: 50%;
-  color: var(--navy);
-  font-size: 28px;
+    margin-bottom: 12px;
+
+    border-radius: 50%;
+
+    color: var(--color-primary);
+    font-size: 28px;
 }
 
 .empty-schedule h2 {
-  margin: 0 0 7px;
-  font-family: "Manrope", sans-serif;
-  font-size: var(--text-lg);
-  font-weight: 600;
+    margin: 0 0 7px;
+
+    font-family: "Manrope", sans-serif;
+    font-size: var(--text-lg);
+    font-weight: 600;
+
+    color: var(--color-line-solid);
 }
 
 .empty-schedule p {
-  margin: 0;
+    margin: 0;
 
-  font-family: "Inter", sans-serif;
-  font-size: var(--text-sm);
-  color: var(--text-muted);
+    font-family: "Inter", sans-serif;
+    font-size: var(--text-sm);
+
+    color: var(--color-line-muted);
 }
 
-/* ========================================
-   MONTHLY CALENDAR HEADER
-======================================== */
+
+/* =========================================================
+   MONTHLY CALENDAR
+========================================================= */
+
+
+/* ---------------------------------------------------------
+   CALENDAR HEADER
+--------------------------------------------------------- */
+
 #month-panel {
-    border: 1px solid #999999;
-    border-radius: 10px;
     min-height: clamp(420px, 65dvh, 580px);
     padding: 20px 10px;
+
+    border: 1px solid var(--color-line-muted);
+    border-radius: 10px;
 }
 
 .calendar-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 
-  margin: 0 auto 12px;
-  gap: 12px;
+    width: 100%;
+    margin: 0 auto 12px;
+    gap: 12px;
 }
 
 .calendar-header h2 {
-  margin: 0;
+    margin: 0;
 
-  font-family: "Manrope", sans-serif;
-  font-size: var(--text-xl);
-  font-weight: 400;
+    font-family: "Manrope", sans-serif;
+    font-size: var(--text-xl);
+    font-weight: 400;
 
-  color: var(--text-dark);
+    color: var(--color-line-solid);
 }
 
 .calendar-header button {
-  width: 36px;
-  height: 36px;
+    width: 36px;
+    height: 36px;
 
-  border: 1px solid #D2D2D2;
-  border-radius: 50%;
+    border: 1px solid var(--color-line-lowopac);
+    border-radius: 50%;
 
-  background: #FFFFFF;
-  color: var(--navy);
+    background: var(--color-contrast-inverse);
+    color: var(--color-line-solid);
 
-  cursor: pointer;
-  transition: background 0.2s ease;
+    cursor: pointer;
+    transition: background 0.2s ease;
 }
 
 .calendar-header button:hover {
-  background: #EAF1F7;
+    background: var(--color-secondary-surface);
 }
 
-/* ========================================
+
+/* =========================================================
    MONTHLY CALENDAR GRID
-======================================== */
+========================================================= */
 
 #month-panel .calendar-weekdays,
 #month-panel .calendar-grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  width: 100%;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
 
-  margin-left: auto;
-  margin-right: auto;
-
-  gap: 5px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    gap: 5px;
 }
 
 .calendar-weekdays {
-  margin-bottom: 2px;
+    margin-bottom: 2px;
 }
 
 .calendar-weekdays span {
-  text-align: center;
+    text-align: center;
 
-  font-family: "Inter", sans-serif;
-  font-size: var(--text-xs);
-  color: var(--text-muted);
+    font-family: "Inter", sans-serif;
+    font-size: var(--text-xs);
+
+    color: var(--color-line-muted);
 }
 
+
+/* ---------------------------------------------------------
+   CALENDAR DAYS
+--------------------------------------------------------- */
+
 .calendar-day {
-  position: relative;
+    position: relative;
 
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 
-  min-width: 0;
-  min-height: 0;
+    min-width: 0;
+    min-height: 0;
+    margin: 2px 10%;
+    padding: 10px 2px;
 
-  padding: 10px 2px;
-  margin: 2px 10%;
+    border: 1px solid var(--color-line-lowopac);
+    border-radius: 4px;
 
-  border: 1px solid #DCDCDC;
-  border-radius: 4px;
+    background: var(--color-contrast-inverse);
+    color: var(--color-line-solid);
 
-  background: #FFFFFF;
-  color: var(--text-dark);
+    font-family: "Inter", sans-serif;
+    font-size: var(--text-sm);
 
-  font-family: "Inter", sans-serif;
-  font-size: var(--text-sm);
-
-  cursor: pointer;
-  transition: background 0.15s ease;
+    cursor: pointer;
+    transition: background 0.15s ease;
 }
 
 .calendar-day:hover {
-  background: #EAF1F7;
-  border-color: var(--navy);
+    background: var(--color-secondary-surface);
+    border-color: var(--color-primary);
 }
 
 .calendar-day.other-month {
-  background: #F0F0F0;
-  color: #A6A6A6;
-  border-color: #E2E2E2;
+    background: var(--color-secondary-surface);
+    color: var(--color-line-muted);
+    border-color: var(--color-line-lowopac);
 }
 
 .calendar-day.today {
-  outline: 1px solid var(--navy);
-  outline-offset: -2px;
+    outline: 1px solid var(--color-primary);
+    outline-offset: -2px;
 }
 
 .calendar-day.selected {
-  background: #C4D9EA;
-  border-color: #4579A3;
-  color: var(--navy);
-  font-weight: 600;
+    background: var(--color-secondary);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    font-weight: 600;
 }
 
 .calendar-day-number {
-  line-height: 1.2;
+    line-height: 1.2;
 }
 
-/* DATE STATUS INDICATORS */
+
+/* =========================================================
+   DATE STATUS INDICATORS
+========================================================= */
 
 .calendar-day-indicators {
-  display: flex;
-  justify-content: center;
+    display: flex;
+    justify-content: center;
 
-  min-height: 6px;
-  margin-top: 4px;
-  gap: 3px;
+    min-height: 6px;
+    margin-top: 4px;
+    gap: 3px;
 }
 
 .calendar-day-indicators i,
 .legend-dot {
-  display: inline-block;
+    display: inline-block;
 
-  width: 5px;
-  height: 5px;
+    width: 5px;
+    height: 5px;
 
-  border-radius: 50%;
+    border-radius: 50%;
 }
 
 .all-taken {
-  background: #1B4B72;
+    background: var(--color-primary);
 }
 
 .partial {
-  background: #E28A00;
+    background: var(--color-warning);
 }
 
 .missed {
-  background: #E32323;
+    background: var(--color-danger);
 }
 
 .upcoming {
-  background: #85AFD2;
+    background: var(--color-accent);
 }
 
-/* ========================================
+
+/* =========================================================
    CALENDAR LEGEND
-======================================== */
+========================================================= */
 
 .calendar-legend {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
 
-  margin-top: 13px;
-  gap: 12px;
+    margin-top: 13px;
+    gap: 12px;
 }
 
 .calendar-legend span {
-  display: flex;
-  align-items: center;
-  gap: 5px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
 
-  font-family: "Inter", sans-serif;
-  font-size: 10px;
-  color: var(--text-muted);
+    font-family: "Inter", sans-serif;
+    font-size: 10px;
+
+    color: var(--color-line-muted);
 }
 
 .legend-dot {
-  width: 8px;
-  height: 8px;
+    width: 8px;
+    height: 8px;
 }
 
-/* ========================================
+/* =========================================================
    DATE PREVIEW
-======================================== */
+========================================================= */
 
 .date-preview[hidden] {
-  display: none !important;
+    display: none !important;
 }
 
-.preview-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
 
-  margin-bottom: 12px;
+/* ---------------------------------------------------------
+   PREVIEW HEADER
+--------------------------------------------------------- */
+
+.preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 12px;
 }
 
 .preview-header h2 {
-  margin: 0;
+    margin: 0;
 
-  font-family: "Manrope", sans-serif;
-  font-size: var(--text-lg);
-  font-weight: 500;
+    font-family: "Manrope", sans-serif;
+    font-size: var(--text-lg);
+    font-weight: 500;
+
+    color: var(--color-line-solid);
 }
 
 .preview-header button {
-  display: grid;
-  place-items: center;
+    display: grid;
+    place-items: center;
 
-  width: 30px;
-  height: 30px;
+    width: 30px;
+    height: 30px;
 
-  border: 0;
-  border-radius: 50%;
+    border: 0;
+    border-radius: 50%;
 
-  background: transparent;
-  color: var(--navy);
+    background: transparent;
+    color: var(--color-primary);
 
-  cursor: pointer;
+    cursor: pointer;
 }
 
 .preview-header button:hover {
-  background: rgba(27, 75, 114, 0.08);
+    background: var(--color-light-hover);
 }
 
+
+/* =========================================================
+   PREVIEW MEDICATIONS
+========================================================= */
+
 .preview-medications {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 .preview-medication {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 
-  padding: 10px 0;
-  gap: 10px;
+    padding: 10px 0;
+    gap: 10px;
 
-  border-top: 1px solid #CCD7E0;
+    border-top: 1px solid var(--color-line-lowopac);
 }
+
+
+/* ---------------------------------------------------------
+   MEDICATION TIME
+--------------------------------------------------------- */
 
 .preview-medication-time {
-  font-family: "Poppins", sans-serif;
-  font-size: var(--text-xl);
-  white-space: nowrap;
+    font-family: "Poppins", sans-serif;
+    font-size: var(--text-xl);
+    white-space: nowrap;
+
+    color: var(--color-line-solid);
 }
 
-.preview-medication-info {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
 
-  min-width: 0;
-  gap: 2px;
+/* ---------------------------------------------------------
+   MEDICATION INFORMATION
+--------------------------------------------------------- */
+
+.preview-medication-info {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-width: 0;
+    gap: 2px;
 }
 
 .preview-medication-info strong {
-  font-size: var(--text-sm);
-  font-weight: 500;
+    font-size: var(--text-sm);
+    font-weight: 500;
+
+    color: var(--color-line-solid);
 }
 
 .preview-medication-info span {
-  font-size: var(--text-xs);
-  color: var(--text-muted);
+    font-size: var(--text-xs);
+    color: var(--color-line-muted);
 }
+
+
+/* ---------------------------------------------------------
+   EMPTY PREVIEW
+--------------------------------------------------------- */
 
 .preview-empty {
-  
-  padding: 15px 0;
-  text-align: center;
-  font-size: var(--text-sm);
-  color: var(--text-muted);
+    padding: 15px 0;
+
+    text-align: center;
+    font-size: var(--text-sm);
+
+    color: var(--color-line-muted);
 }
+
+
+/* ---------------------------------------------------------
+   MEDICATION STATUS
+--------------------------------------------------------- */
 
 .medication-preview-status {
-  flex: 0 0 auto;
+    flex: 0 0 auto;
 
-  font-size: var(--text-xs);
-  color: var(--navy);
-  text-transform: capitalize;
+    font-size: var(--text-xs);
+    color: var(--color-primary);
+    text-transform: capitalize;
 }
 
-/* ========================================
+
+/* =========================================================
    DATE HOVER PREVIEW
-======================================== */
+========================================================= */
 
 .date-hover-preview {
-  position: fixed;
-  z-index: 900;
+    position: fixed;
+    z-index: 900;
 
-  width: 300px;
-  max-width: calc(100vw - 24px);
+    width: 300px;
+    max-width: calc(100vw - 24px);
+    padding: 14px 16px;
 
-  padding: 14px 16px;
+    background: var(--color-secondary);
+    border: 1px solid var(--color-line-lowopac);
+    border-radius: 9px;
 
-  background: #EFF5FA;
-  border: 1px solid #B5C7D7;
-  border-radius: 9px;
+    box-shadow: 0 5px 18px var(--color-dark-hover);
 
-  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.16);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-
-  transition: opacity 0.15s ease;
+    transition: opacity 0.15s ease;
 }
 
 .date-hover-preview.visible {
-  opacity: 1;
-  visibility: visible;
+    opacity: 1;
+    visibility: visible;
 }
 
 .date-hover-preview h3 {
-  margin: 0 0 10px;
+    margin: 0 0 10px;
 
-  font-family: "Manrope", sans-serif;
-  font-size: var(--text-base);
-  font-weight: 600;
+    font-family: "Manrope", sans-serif;
+    font-size: var(--text-base);
+    font-weight: 600;
+
+    color: var(--color-line-solid);
 }
 
 .date-hover-preview .preview-medication {
-  padding: 8px 0;
+    padding: 8px 0;
 }
 
 .date-hover-preview .preview-medication-time {
-  font-size: var(--text-sm);
+    font-size: var(--text-sm);
 }
 
-/* ========================================
+
+/* =========================================================
    DATE PREVIEW MODAL
-======================================== */
+========================================================= */
 
 .date-preview-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1100;
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-  padding: 20px;
+    padding: 20px;
 
-  background: rgba(0, 0, 0, 0.65);
+    background: var(--color-dark-hover);
 
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 
-  transition:
-    opacity 0.2s ease,
-    visibility 0.2s ease;
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease;
 }
 
 .date-preview-overlay.open {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
 }
 
 .date-preview-modal {
-  position: relative;
+    position: relative;
 
-  width: 100%;
-  max-width: 480px;
-  max-height: 80vh;
+    width: 100%;
+    max-width: 480px;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 25px;
 
-  overflow-y: auto;
+    background: var(--color-contrast-inverse);
+    border: 1px solid var(--color-line-muted);
+    border-radius: 12px;
 
-  padding: 25px;
+    box-shadow: 0 12px 35px var(--color-dark-hover);
 
-  background: #EFF5FA;
-  border: 1px solid #B5C7D7;
-  border-radius: 12px;
-
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
-
-  transform: translateY(10px) scale(0.97);
-  transition: transform 0.2s ease;
+    transform: translateY(10px) scale(0.97);
+    transition: transform 0.2s ease;
 }
 
 .date-preview-overlay.open .date-preview-modal {
-  transform: translateY(0) scale(1);
+    transform: translateY(0) scale(1);
 }
 
 .date-preview-modal .preview-header {
-  margin-bottom: 15px;
+    margin-bottom: 15px;
 }
 
 .date-preview-modal .preview-header h2 {
-  font-family: "Manrope", sans-serif;
-  font-size: var(--text-xl);
-  font-weight: 500;
+    font-family: "Manrope", sans-serif;
+    font-size: var(--text-xl);
+    font-weight: 500;
 }
 
 .date-preview-modal .preview-medication {
-  border-top: 1px solid #CCD7E0;
+    border-top: 1px solid var(--color-line-lowopac);
 }
 
 .date-preview-modal #close-date-preview {
-  display: grid;
-  place-items: center;
+    display: grid;
+    place-items: center;
 
-  width: 32px;
-  height: 32px;
+    width: 32px;
+    height: 32px;
 
-  border: 0;
-  border-radius: 50%;
+    border: 0;
+    border-radius: 50%;
 
-  background: transparent;
-  color: var(--navy);
+    background: transparent;
+    color: var(--color-line-muted);
 
-  cursor: pointer;
+    cursor: pointer;
 }
 
 .date-preview-modal #close-date-preview:hover {
-  background: rgba(27, 75, 114, 0.08);
+    background: var(--color-light-hover);
 }
 
 .date-preview-modal .preview-empty {
-  padding: 20px 0;
+    padding: 20px 0;
 }
 
-/* MOBILE */
 
-@media (max-width: 760px) {
-  .date-preview-modal {
-    padding: 20px;
-    max-height: 85vh;
-  }
-
-  .date-hover-preview {
-    display: none;
-  }
-}
-
-/* ========================================
+/* =========================================================
    INSTRUCTIONS NOTE MODAL
-======================================== */
+========================================================= */
 
 .note-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-  padding: 20px;
+    padding: 20px;
 
-  background: rgba(0, 0, 0, 0.72);
+    background: var(--color-dark-hover);
 
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 
-  transition:
-    opacity 0.2s ease,
-    visibility 0.2s ease;
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease;
 }
 
 .note-overlay.open {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
 }
 
+
+/* ---------------------------------------------------------
+   YELLOW INSTRUCTION NOTE
+--------------------------------------------------------- */
+
 .instruction-note {
-  position: relative;
+    position: relative;
 
-  width: 100%;
-  max-width: 480px;
-  min-height: 300px;
+    width: 100%;
+    max-width: 480px;
+    min-height: 300px;
+    padding: 55px 38px 40px;
 
-  padding: 55px 38px 40px;
+    background: #FFF176;
+    color: #252525;
 
-  background: #FFF176;
-  color: #252525;
+    border: 1px solid #D3C54B;
+    border-radius: 2px;
 
-  border: 1px solid #D3C54B;
-  border-radius: 2px;
+    box-shadow: 0 12px 35px var(--color-dark-hover);
 
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+    clip-path: polygon(
+        0 0,
+        calc(100% - 48px) 0,
+        100% 48px,
+        100% 100%,
+        0 100%
+    );
 
-  clip-path: polygon(
-    0 0,
-    calc(100% - 48px) 0,
-    100% 48px,
-    100% 100%,
-    0 100%
-  );
-
-  transform: translateY(10px) scale(0.97);
-  transition: transform 0.2s ease;
+    transform: translateY(10px) scale(0.97);
+    transition: transform 0.2s ease;
 }
 
 .note-overlay.open .instruction-note {
-  transform: translateY(0) scale(1);
+    transform: translateY(0) scale(1);
 }
 
-/* FOLDED CORNER */
+
+/* ---------------------------------------------------------
+   FOLDED CORNER
+--------------------------------------------------------- */
 
 .instruction-note::after {
-  content: "";
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
 
-  position: absolute;
-  top: 0;
-  right: 0;
+    width: 48px;
+    height: 48px;
 
-  width: 48px;
-  height: 48px;
+    background: linear-gradient(
+        45deg,
+        transparent 48%,
+        var(--color-dark-hover) 49%,
+        #F5E66A 51%
+    );
 
-  background: linear-gradient(
-    45deg,
-    transparent 48%,
-    rgba(0, 0, 0, 0.2) 49%,
-    #F5E66A 51%
-  );
-
-  pointer-events: none;
+    pointer-events: none;
 }
 
-/* NOTE CONTENT */
+
+/* ---------------------------------------------------------
+   NOTE CONTENT
+--------------------------------------------------------- */
 
 .instruction-note h2 {
-  margin: 0 0 22px;
+    margin: 0 0 22px;
 
-  font-family: "Manrope", sans-serif;
-  font-size: var(--text-2xl);
-  font-weight: 500;
+    font-family: "Manrope", sans-serif;
+    font-size: var(--text-2xl);
+    font-weight: 500;
+
+    color: #252525;
 }
 
 .instruction-note p {
-  margin: 0;
+    margin: 0;
 
-  font-family: "Inter", sans-serif;
-  font-size: var(--text-lg);
-  line-height: 1.4;
+    font-family: "Inter", sans-serif;
+    font-size: var(--text-lg);
+    line-height: 1.4;
 
-  overflow-wrap: anywhere;
+    color: #252525;
+
+    overflow-wrap: anywhere;
 }
 
-/* CLOSE BUTTON */
+
+/* ---------------------------------------------------------
+   NOTE CLOSE BUTTON
+--------------------------------------------------------- */
 
 .note-close {
-  position: absolute;
-  top: 12px;
-  right: 55px;
-  z-index: 2;
+    position: absolute;
+    top: 12px;
+    right: 55px;
+    z-index: 2;
 
-  display: grid;
-  place-items: center;
+    display: grid;
+    place-items: center;
 
-  width: 32px;
-  height: 32px;
+    width: 32px;
+    height: 32px;
 
-  border: 0;
-  border-radius: 50%;
+    border: 0;
+    border-radius: 50%;
 
-  background: rgba(0, 0, 0, 0.08);
-  color: #333333;
+    background: var(--color-dark-hover);
+    color: #333333;
 
-  cursor: pointer;
+    cursor: pointer;
 }
 
 .note-close:hover {
-  background: rgba(0, 0, 0, 0.15);
+    background: var(--color-dark-hover);
 }
 
-/* PREVENT BACKGROUND SCROLL */
+
+/* =========================================================
+   MODAL SCROLL CONTROL
+========================================================= */
 
 body.modal-open {
-  overflow: hidden;
+    overflow: hidden;
 }
 
-/* ========================================
+/* =========================================================
    ACCESSIBILITY
-======================================== */
+========================================================= */
 
 .calendar-day:focus-visible,
 .calendar-header button:focus-visible,
@@ -1024,188 +1102,187 @@ body.modal-open {
 .medication-status-button:focus-visible,
 .preview-header button:focus-visible,
 .note-close:focus-visible {
-  outline: 2px solid var(--navy);
-  outline-offset: 3px;
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
 }
 
-/* ========================================
-   TABLET
-======================================== */
+
+/* =========================================================
+   TABLET RESPONSIVE DESIGN
+========================================================= */
 
 @media (max-width: 1100px) {
 
-  #today-panel .workspace-container,
-  .calendar-header,
-  #month-panel .calendar-weekdays,
-  #month-panel .calendar-grid,
-  .date-preview,
-  .empty-schedule {
-    max-width: 100%;
-  }
+    #today-panel .workspace-container,
+    .calendar-header,
+    #month-panel .calendar-weekdays,
+    #month-panel .calendar-grid,
+    .date-preview,
+    .empty-schedule {
+        max-width: 100%;
+    }
 
-  #month-panel .calendar-weekdays,
-  #month-panel .calendar-grid {
-    gap: 5px;
-  }
-  .medication-time{
-    font-size: var(--text-xl);
-  }
-  .calendar-day{
-    margin: 0;
-  }
+    #month-panel .calendar-weekdays,
+    #month-panel .calendar-grid {
+        gap: 5px;
+    }
+
+    .medication-time {
+        font-size: var(--text-xl);
+    }
+
+    .calendar-day {
+        margin: 0;
+    }
+
     .medication-row {
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 10px 14px;
-    padding: 14px;
-  }
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 10px 14px;
+        padding: 14px;
+    }
 
-  .medication-actions {
-    grid-column: 1 / -1;
+    .medication-actions {
+        grid-column: 1 / -1;
 
-    width: 100%;
-    justify-content: flex-end;
-
-    padding-top: 4px;
-  }
+        width: 100%;
+        justify-content: flex-end;
+        padding-top: 4px;
+    }
 }
 
-/* ========================================
-   MOBILE
-======================================== */
+
+/* =========================================================
+   MOBILE RESPONSIVE DESIGN
+========================================================= */
 
 @media (max-width: 760px) {
 
-  .calendar-tabs {
-    min-height: 48px;
-    padding: 6px;
-  }
+    .calendar-tabs {
+        min-height: 48px;
+        padding: 6px;
+    }
 
-  .calendar-tab {
-    padding: 7px 4px;
-    font-size: var(--text-sm);
-  }
+    .calendar-tab {
+        padding: 7px 4px;
+        font-size: var(--text-sm);
+    }
 
-  .view-heading {
-    align-items: flex-start;
-  }
+    .view-heading {
+        align-items: flex-start;
+    }
 
-  .medication-row {
-    grid-template-columns: auto auto auto;
-    gap: 10px;
-    padding: 14px;
-  }
-    .medication-time{
-    font-size: var(--text-2xl);
-  }
-
-  .medication-actions {
-    justify-content: space-between;
-
-    width: 100%;
-    padding-top: 8px;
-  }
-
-  #month-panel .calendar-day {
-    min-height: 43px;
-  }
-
-  #month-panel .calendar-weekdays,
-  #month-panel .calendar-grid {
-    gap: 4px;
-  }
-
-  .preview-medication {
-    flex-wrap: wrap;
-  }
-
-  .preview-medication-info {
-    flex: 1;
-  }
-
-  .date-preview {
-    padding: 13px;
-  }
-
-  .calendar-legend {
-    gap: 8px;
-  }
-
-  .instruction-note {
-    min-height: 260px;
-    padding: 48px 25px 30px;
-  }
-
-  .instruction-note h2 {
-    font-size: var(--text-xl);
-  }
-
-  .instruction-note p {
-    font-size: var(--text-base);
-  }
     .medication-row {
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
 
-    padding: 13px;
-    gap: 10px;
-  }
+        padding: 13px;
+        gap: 10px;
+    }
 
-  .medication-time {
-    font-size: var(--text-xl);
-  }
+    .medication-time {
+        font-size: var(--text-xl);
+    }
 
-  .medication-information {
-    min-width: 0;
-  }
+    .medication-information {
+        min-width: 0;
+    }
 
-  .medication-information h3 {
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
+    .medication-information h3 {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
 
-  .medication-actions {
-    grid-column: 1 / -1;
-    justify-content: flex-end;
+    .medication-actions {
+        grid-column: 1 / -1;
 
-    width: 100%;
-    gap: 8px;
-  }
+        justify-content: flex-end;
+        width: 100%;
+        padding-top: 8px;
+        gap: 8px;
+    }
 
+    #month-panel .calendar-day {
+        min-height: 43px;
+    }
+
+    #month-panel .calendar-weekdays,
+    #month-panel .calendar-grid {
+        gap: 4px;
+    }
+
+    .preview-medication {
+        flex-wrap: wrap;
+    }
+
+    .preview-medication-info {
+        flex: 1;
+    }
+
+    .date-preview {
+        padding: 13px;
+    }
+
+    .date-preview-modal {
+        padding: 20px;
+        max-height: 85vh;
+    }
+
+    .date-hover-preview {
+        display: none;
+    }
+
+    .calendar-legend {
+        gap: 8px;
+    }
+
+    .instruction-note {
+        min-height: 260px;
+        padding: 48px 25px 30px;
+    }
+
+    .instruction-note h2 {
+        font-size: var(--text-xl);
+    }
+
+    .instruction-note p {
+        font-size: var(--text-base);
+    }
 }
 
-/* ========================================
-   SMALL MOBILE
-======================================== */
+
+/* =========================================================
+   SMALL MOBILE RESPONSIVE DESIGN
+========================================================= */
 
 @media (max-width: 400px) {
-      .medication-row {
+
+    .medication-row {
         grid-template-columns: 120px 1fr;
-  }
+    }
 
-  #month-panel .calendar-day {
-    min-height: 37px;
-  }
+    #month-panel .calendar-day {
+        min-height: 37px;
+    }
 
-  #month-panel .calendar-weekdays,
-  #month-panel .calendar-grid {
-    gap: 3px;
-  }
+    #month-panel .calendar-weekdays,
+    #month-panel .calendar-grid {
+        gap: 3px;
+    }
 
-  .calendar-legend {
-    gap: 7px;
-  }
+    .calendar-legend {
+        gap: 7px;
+    }
 
-  .calendar-legend span {
-    font-size: 9px;
-  }
+    .calendar-legend span {
+        font-size: 9px;
+    }
 
-  .schedule-count {
-    padding: 6px 8px;
-  }
+    .schedule-count {
+        padding: 6px 8px;
+    }
 
-  .instruction-note {
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-
+    .instruction-note {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
 }

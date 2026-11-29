@@ -35,8 +35,8 @@
   height: 100%;
   padding: 0;
 
-  background: var(--gray-bg);
-  border: 1px solid rgba(30, 30, 30, 0.35);
+  background: var(--color-secondary-surface);
+  border: 1px solid var(--color-line-lowopac);
   border-top-left-radius: 10px;
   border-bottom-left-radius: 10px;
 }
@@ -54,7 +54,7 @@
   background: transparent;
   border: 1px solid transparent;
   border-right: none;
-  color: var(--navy);
+  color: var(--color-primary);
 
   font-size: var(--text-xl);
   text-decoration: none;
@@ -66,26 +66,27 @@
 
 .settings-nav-bar .pfp-select {
   min-height: 90px;
-  border-bottom-color: rgba(30, 30, 30, 0.35);
+  border-bottom-color: var(--color-line-lowopac);
   cursor: pointer;
 }
 
 .settings-nav-bar a:hover,
 .settings-nav-bar .pfp-select:hover {
-  background: rgba(255, 255, 255, 0.55);
+  background: var(--color-light-hover);
 }
 
 .settings-nav-bar a.active {
   position: relative;
   z-index: 10;
-  
+
   width: calc(100% + 1px);
   margin-right: -1px;
 
-  background: #FFFFFF;
-  border: 1px solid rgba(30, 30, 30, 0.35);
+  background: var(--color-contrast-inverse);
+  border: 1px solid var(--color-line-lowopac);
   border-right: none;
 }
+
 /* ========================================
    SETTINGS SECTIONS
 ======================================== */
@@ -96,10 +97,10 @@
   min-height: 0;
   height: 100%;
   padding-left: 24px;
-  border: 1px solid rgba(30, 30, 30, 0.35);
+  border: 1px solid var(--color-line-lowopac);
   border-left: 0;
-  border-top-right-radius:10px;
-  border-bottom-right-radius:10px;
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
   overflow-x: hidden;
   overflow-y: auto;
   scroll-behavior: smooth;
@@ -117,12 +118,12 @@
 
 .settings-content > section + section {
   padding-top: 24px;
-  border-top: 1px solid rgba(30, 30, 30, 0.35);
+  border-top: 1px solid var(--color-line-lowopac);
 }
 
 .settings-content > section h1 {
   margin: 0 0 18px;
-  color: var(--text-dark);
+  color: var(--color-line-solid);
   font-family: "Manrope", sans-serif;
   font-size: var(--text-2xl);
   font-weight: 500;
@@ -131,7 +132,7 @@
 
 .settings-content > section > p {
   margin: -8px 0 22px;
-  color: var(--text-muted);
+  color: var(--color-line-muted);
   font-size: var(--text-sm);
 }
 
@@ -157,7 +158,7 @@
 .settings-text-group .title,
 .settings-text-group h2.title {
   margin: 0;
-  color: var(--text-dark);
+  color: var(--color-line-solid);
   font-family: "Manrope", sans-serif;
   font-size: var(--text-lg);
   font-weight: 500;
@@ -167,14 +168,14 @@
 .settings-text-group .subtitle,
 .settings-text-group p.subtitle {
   margin: 0;
-  color: var(--text-muted);
+  color: var(--color-line-muted);
   font-size: var(--text-sm);
   line-height: 1.45;
 }
 
 .pi-value {
   margin: 0;
-  color: var(--text-dark);
+  color: var(--color-line-solid);
   font-family: "Manrope", sans-serif;
   font-size: var(--text-lg);
   font-weight: 500;
@@ -192,7 +193,7 @@
   background: transparent;
   border: 1px solid transparent;
   border-radius: 10px;
-  color: var(--navy);
+  color: var(--color-primary);
   font-size: var(--text-lg);
 
   transition:
@@ -201,8 +202,8 @@
 }
 
 .rs-action-button:hover {
-  background: rgba(27, 75, 114, 0.08);
-  border-color: rgba(27, 75, 114, 0.18);
+  background: var(--color-primary-surface);
+  border-color: var(--color-line-lowopac);
 }
 
 /* ========================================
@@ -217,10 +218,10 @@
   width: 100%;
   min-height: 42px;
   padding: 8px 12px;
-  background: #FFFFFF;
-  border: 1px solid rgba(30, 30, 30, 0.4);
+  background: var(--color-contrast-inverse);
+  border: 1px solid var(--color-line-lowopac);
   border-radius: 8px;
-  color: var(--text-dark);
+  color: var(--color-line-solid);
   font: inherit;
 }
 
@@ -233,20 +234,20 @@
 .settings-edit-actions button {
   min-height: 38px;
   padding: 7px 14px;
-  border: 1px solid var(--navy);
+  border: 1px solid var(--color-primary);
   border-radius: 100px;
   font: inherit;
   cursor: pointer;
 }
 
 .settings-edit-cancel {
-  background: #FFFFFF;
-  color: var(--navy);
+  background: var(--color-contrast-inverse);
+  color: var(--color-primary);
 }
 
 .settings-edit-save {
-  background: var(--navy);
-  color: #FFFFFF;
+  background: var(--color-primary);
+  color: var(--color-contrast-inverse);
 }
 
 /* ========================================
@@ -270,8 +271,8 @@
 .switch .slider {
   position: absolute;
   inset: 0;
-  background: rgba(30, 30, 30, 0.25);
-  border: 1px solid rgba(30, 30, 30, 0.25);
+  background: var(--color-tertiary-surface);
+  border: 1px solid var(--color-line-lowopac);
   border-radius: 100px;
   cursor: pointer;
   transition: background 0.2s ease;
@@ -283,15 +284,15 @@
   left: 2px;
   width: 17px;
   height: 17px;
-  background: #FFFFFF;
+  background: var(--color-contrast-inverse);
   border-radius: 50%;
   content: "";
   transition: transform 0.2s ease;
 }
 
 .switch input:checked + .slider {
-  background: var(--navy);
-  border-color: var(--navy);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
 }
 
 .switch input:checked + .slider::before {
@@ -322,10 +323,10 @@
   min-height: 170px;
   padding: 16px;
   resize: vertical;
-  background: var(--gray-bg);
-  border: 1px solid rgba(30, 30, 30, 0.35);
+  background: var(--color-secondary-surface);
+  border: 1px solid var(--color-line-lowopac);
   border-radius: 18px;
-  color: var(--text-dark);
+  color: var(--color-line-solid);
   font: inherit;
 }
 
@@ -339,7 +340,7 @@
 .submit-btn {
   min-height: 40px;
   padding: 8px 16px;
-  border: 1px solid var(--navy);
+  border: 1px solid var(--color-primary);
   border-radius: 100px;
   cursor: pointer;
 }
@@ -351,19 +352,19 @@
   width: 100%;
   padding: 5px;
   gap: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--color-line-lowopac);
   border-radius: 6px;
-  background: #FFFFFF;
+  background: var(--color-contrast-inverse);
 }
 
 .attach-btn {
   min-height: 36px;
   padding: 7px 12px;
   gap: 8px;
-  border: 1px solid #9BB7D0;
+  border: 1px solid var(--color-accent);
   border-radius: 4px;
-  background: #C4D9EA;
-  color: var(--navy);
+  background: var(--color-secondary);
+  color: var(--color-primary);
   font-size: var(--text-sm);
   cursor: pointer;
 }
@@ -371,7 +372,7 @@
 .file-name {
   min-width: 0;
   overflow: hidden;
-  color: var(--text-muted);
+  color: var(--color-line-muted);
   font-size: var(--text-xs);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -380,8 +381,8 @@
 .submit-btn {
   align-self: flex-end;
   min-width: 120px;
-  background: var(--navy);
-  color: #FFFFFF;
+  background: var(--color-primary);
+  color: var(--color-contrast-inverse);
 }
 
 /* ========================================
@@ -398,7 +399,7 @@
   justify-content: center;
   padding: 24px;
 
-  background: rgba(0, 0, 0, 0.88);
+  background: var(--color-dark-hover);
   opacity: 0;
   visibility: hidden;
   transition:
@@ -435,8 +436,8 @@
   place-items: center;
   width: min(100%, 240px);
   aspect-ratio: 1;
-  background: #FFFFFF;
-  color: var(--navy);
+  background: var(--color-contrast-inverse);
+  color: var(--color-primary);
   font-size: clamp(76px, 10vw, 120px);
 }
 
@@ -452,10 +453,10 @@
   justify-content: center;
   min-height: 42px;
   padding: 8px 18px;
-  background: var(--navy);
+  background: var(--color-primary);
   border: 0;
   border-radius: 100px;
-  color: #FFFFFF;
+  color: var(--color-contrast-inverse);
   font: inherit;
   cursor: pointer;
 }
@@ -465,10 +466,10 @@
   flex-direction: column;
   min-height: 0;
   overflow: hidden;
-  background: var(--navy);
-  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: var(--color-primary);
+  border: 1px solid var(--color-light-hover);
   border-radius: 12px;
-  color: #FFFFFF;
+  color: var(--color-contrast-inverse);
 }
 
 .settings-pfp-group {
@@ -476,7 +477,7 @@
 }
 
 .settings-pfp-group + .settings-pfp-group {
-  border-top: 1px solid rgba(255, 255, 255, 0.5);
+  border-top: 1px solid var(--color-light-hover);
 }
 
 .settings-pfp-group h2 {
@@ -498,16 +499,16 @@
   place-items: center;
   width: 64px;
   height: 64px;
-  background: #FFFFFF;
+  background: var(--color-contrast-inverse);
   border: 2px solid transparent;
-  color: var(--navy);
+  color: var(--color-primary);
   font-size: 30px;
   cursor: pointer;
 }
 
 .settings-pfp-choice[aria-pressed="true"] {
-  border-color: #F2B544;
-  box-shadow: 0 0 0 2px rgba(242, 181, 68, 0.35);
+  border-color: var(--color-warning);
+  box-shadow: 0 0 0 2px var(--color-primary-surface);
 }
 
 .settings-pfp-close {
@@ -520,7 +521,7 @@
   height: 32px;
   background: transparent;
   border: 0;
-  color: #FFFFFF;
+  color: var(--color-contrast-inverse);
   font-size: 22px;
   cursor: pointer;
 }
@@ -535,7 +536,7 @@
 .settings-pfp-footer button {
   min-height: 38px;
   padding: 7px 16px;
-  border: 1px solid #FFFFFF;
+  border: 1px solid var(--color-contrast-inverse);
   border-radius: 100px;
   font: inherit;
   cursor: pointer;
@@ -543,12 +544,12 @@
 
 .settings-pfp-cancel {
   background: transparent;
-  color: #FFFFFF;
+  color: var(--color-contrast-inverse);
 }
 
 .settings-pfp-save {
-  background: #FFFFFF;
-  color: var(--navy);
+  background: var(--color-contrast-inverse);
+  color: var(--color-primary);
 }
 
 /* ========================================

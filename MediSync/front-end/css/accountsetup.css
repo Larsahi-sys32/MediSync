@@ -1,4 +1,3 @@
-
 /* ========================================
    ACCOUNT SETUP PAGE
 ======================================== */
@@ -20,31 +19,6 @@
 
 
 /* ========================================
-   TOPBAR
-======================================== */
-
-.account-setup-topbar {
-    flex-shrink: 0;
-    height: 70px;
-
-    background: #1B4B72;
-    background-image: none;
-
-    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-    z-index: 10;
-}
-
-.account-setup-topbar .topbar-logo {
-    background: transparent;
-}
-
-.account-setup-topbar .brand {
-    color: #FFFFFF;
-}
-
-
-/* ========================================
    WORKSPACE
 ======================================== */
 
@@ -55,7 +29,6 @@
 
     display: flex;
     align-items: center;
-    justify-content: center;
 
     padding: 35px 24px;
 }
@@ -71,11 +44,11 @@
 
     padding: 38px 44px;
 
-    background: #FFFFFF;
-    border: 1px solid rgba(27, 75, 114, 0.15);
+    background: var(--color-primary-surface);
+    border: 1px solid var(--color-line-lowopac);
     border-radius: 14px;
 
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.16);
+    box-shadow: 0 12px 35px var(--color-dark-hover);
 }
 
 
@@ -94,7 +67,7 @@
 }
 
 .accsetup-step {
-    color: #467B9E;
+    color: var(--color-primary);
     font-family: 'Inter', sans-serif;
     font-size: 11px;
     font-weight: 600;
@@ -104,7 +77,7 @@
 .accsetup-heading h1 {
     margin: 0;
 
-    color: #252525;
+    color: var(--color-line-solid);
     font-family: 'Manrope', sans-serif;
     font-size: 27px;
     font-weight: 600;
@@ -113,7 +86,7 @@
 .accsetup-heading p {
     margin: 0;
 
-    color: #777777;
+    color: var(--color-line-muted);
     font-family: 'Inter', sans-serif;
     font-size: 13px;
     line-height: 1.6;
@@ -143,7 +116,7 @@
 }
 
 .field label {
-    color: #333333;
+    color: var(--color-line-solid);
     font-family: 'Inter', sans-serif;
     font-size: 13px;
     font-weight: 500;
@@ -155,11 +128,11 @@
 
     padding: 0 14px;
 
-    border: 1px solid #C8CDD2;
+    border: 1px solid var(--color-line-lowopac);
     border-radius: 6px;
 
-    background: #FFFFFF;
-    color: #252525;
+    background: var(--color-contrast-inverse);
+    color: var(--color-line-solid);
 
     font-family: 'Inter', sans-serif;
     font-size: 14px;
@@ -169,13 +142,23 @@
     box-sizing: border-box;
 }
 
+#b-date {
+    text-transform: uppercase;
+    color: var(--color-line-muted);
+}
+
+#b-date:valid::-webkit-datetime-edit {
+    color: var(--color-line-solid);
+}
+
+
 .field input::placeholder {
-    color: #A0A0A0;
+    color: var(--color-line-muted);
 }
 
 .field input:focus {
-    border-color: #1B4B72;
-    box-shadow: 0 0 0 3px rgba(27, 75, 114, 0.10);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-dark-hover);
 }
 
 
@@ -198,11 +181,11 @@
     content: "";
     flex: 1;
     height: 1px;
-    background: #E1E4E7;
+    background: var(--color-tertiary-surface);
 }
 
 .form-divider span {
-    color: #929292;
+    color: var(--color-line-muted);
     font-family: 'Inter', sans-serif;
     font-size: 10px;
     font-weight: 600;
@@ -225,25 +208,21 @@
 }
 
 .profile-preview {
-    width: 76px;
-    height: 76px;
     flex-shrink: 0;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    border: 1px solid #D5DDE3;
     border-radius: 50%;
 
-    background: #EDF4F8;
-    color: #1B4B72;
+    color: var(--color-primary);
 
     overflow: hidden;
 }
 
 .profile-preview i {
-    font-size: 47px;
+    font-size: 75px;
 }
 
 .profile-preview img {
@@ -262,7 +241,7 @@
 .profile-upload-information h3 {
     margin: 0;
 
-    color: #292929;
+    color: var(--color-line-solid);
     font-family: 'Manrope', sans-serif;
     font-size: 15px;
     font-weight: 600;
@@ -271,7 +250,7 @@
 .profile-upload-information p {
     margin: 0 0 5px;
 
-    color: #818181;
+    color: var(--color-line-muted);
     font-family: 'Inter', sans-serif;
     font-size: 12px;
 }
@@ -283,11 +262,11 @@
 
     padding: 9px 15px;
 
-    border: 1px solid #1B4B72;
+    border: 1px solid var(--color-primary);
     border-radius: 6px;
 
-    background: #FFFFFF;
-    color: #1B4B72;
+    background: var(--color-contrast-inverse);
+    color: var(--color-primary);
 
     font-family: 'Inter', sans-serif;
     font-size: 12px;
@@ -298,12 +277,12 @@
 }
 
 #pic-action-btn:hover {
-    background: #1B4B72;
-    color: #FFFFFF;
+    background: var(--color-primary);
+    color: var(--color-contrast-inverse);
 }
 
 #file-name {
-    color: #777777;
+    color: var(--color-line-muted);
     font-family: 'Inter', sans-serif;
     font-size: 11px;
 }
@@ -322,9 +301,8 @@
     gap: 15px;
 
     padding: 16px;
+    background-color: var(--color-secondary);
 
-    background: #F4F8FB;
-    border: 1px solid #DCE6ED;
     border-radius: 8px;
 }
 
@@ -335,8 +313,6 @@
 }
 
 .accessibility-icon {
-    width: 40px;
-    height: 40px;
     flex-shrink: 0;
 
     display: flex;
@@ -344,16 +320,17 @@
     justify-content: center;
 
     border-radius: 50%;
-    background: #DCEAF3;
-    color: #1B4B72;
 
-    font-size: 19px;
+    color: var(--color-primary);
+    background-color: var(--color-contrast-inverse);
+
+    font-size: 36px;
 }
 
 .accessibility-information h3 {
     margin: 0 0 4px;
 
-    color: #292929;
+    color: var(--color-line-solid);
     font-family: 'Manrope', sans-serif;
     font-size: 13px;
     font-weight: 600;
@@ -362,7 +339,7 @@
 .accessibility-information p {
     margin: 0;
 
-    color: #777777;
+    color: var(--color-line-muted);
     font-family: 'Inter', sans-serif;
     font-size: 11px;
     line-height: 1.5;
@@ -375,11 +352,11 @@
 
     padding: 9px 12px;
 
-    border: 1px solid #B8C9D5;
+    border: 1px solid var(--color-primary);
     border-radius: 6px;
 
-    background: #FFFFFF;
-    color: #1B4B72;
+    background: var(--color-contrast-inverse);
+    color: var(--color-primary);
 
     font-family: 'Inter', sans-serif;
     font-size: 12px;
@@ -392,7 +369,8 @@
 }
 
 #a11y-toggle:hover {
-    background: #E7F0F6;
+    background: var(--color-primary);
+    color: var(--color-contrast-inverse);
 }
 
 
@@ -403,7 +381,8 @@
 .form-error {
     min-height: 0;
     margin: 0;
-    color: #D92D20;
+
+    color: var(--color-danger);
     font-family: 'Inter', sans-serif;
     font-size: 12px;
 }
@@ -431,8 +410,8 @@
     border: none;
     border-radius: 6px;
 
-    background: #1B4B72;
-    color: #FFFFFF;
+    background: var(--color-primary);
+    color: var(--color-contrast-inverse);
 
     font-family: 'Manrope', sans-serif;
     font-size: 14px;
