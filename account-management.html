@@ -1,0 +1,626 @@
+
+<!-- =========================================
+     MEDISYNC ADMIN - ACCOUNT MANAGEMENT
+     HTML PAGE MODULE
+========================================= -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Account Management CSS -->
+    <link rel="stylesheet" href="../../css/admin/account-management.css">
+
+</head>
+<div class="account-management-page">
+
+    <!-- PAGE HEADING -->
+    <div class="page-heading">
+        <div>
+            <h1>Account Management</h1>
+            <p class="page-subtitle">
+                Manage registered users and account deletion requests.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- =====================================
+         USER DIRECTORY
+    ====================================== -->
+
+    <section class="content-card am-card">
+
+        <div class="card-heading">
+            <div>
+                <h2>User Directory</h2>
+                <p>View and manage registered MediSync users.</p>
+            </div>
+
+            <span class="am-total-users" id="amTotalUsers">
+                5 Registered Users
+            </span>
+        </div>
+
+
+        <!-- SEARCH AND FILTER -->
+        <div class="am-toolbar">
+
+            <div class="am-search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="search"
+                    id="amUserSearch"
+                    placeholder="Search user ID, name or email..."
+                    aria-label="Search users"
+                >
+            </div>
+
+            <div class="am-filter-box">
+                <i class="fa-solid fa-filter"></i>
+
+                <select id="amUserStatusFilter" aria-label="Filter user status">
+                    <option value="all">All Status</option>
+                    <option value="active">Active</option>
+                    <option value="suspended">Suspended</option>
+                </select>
+            </div>
+
+        </div>
+
+
+        <!-- USER TABLE -->
+        <div class="am-table-wrapper">
+
+            <table class="am-table">
+
+                <thead>
+                    <tr>
+                        <th>User ID</th>
+                        <th>Name / Email</th>
+                        <th>Age Group</th>
+                        <th>Sub-Profiles</th>
+                        <th>Status</th>
+                        <th>Date Joined</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="amUserTableBody">
+
+                    <!-- SAMPLE USER 1 -->
+                    <tr data-user-id="USR-001">
+
+                        <td>
+                            <span class="am-user-id">USR-001</span>
+                        </td>
+
+                        <td>
+                            <div class="am-user-info">
+                                <strong>Juan Dela Cruz</strong>
+                                <small>juan.delacruz@email.com</small>
+                            </div>
+                        </td>
+
+                        <td>25–34</td>
+                        <td>2</td>
+
+                        <td>
+                            <span class="am-status active">
+                                Active
+                            </span>
+                        </td>
+
+                        <td>Nov 10, 2026</td>
+
+                        <td>
+                            <div class="am-actions">
+                                <button
+                                    class="am-action-btn am-reset-btn"
+                                    type="button"
+                                    data-action="reset"
+                                    data-user-id="USR-001">
+                                    <i class="fa-solid fa-key"></i>
+                                    Reset Password
+                                </button>
+
+                                <button
+                                    class="am-action-btn am-deactivate-btn"
+                                    type="button"
+                                    data-action="deactivate"
+                                    data-user-id="USR-001">
+                                    <i class="fa-solid fa-user-slash"></i>
+                                    Deactivate
+                                </button>
+                            </div>
+                        </td>
+
+                    </tr>
+
+
+                    <!-- SAMPLE USER 2 -->
+                    <tr data-user-id="USR-002">
+
+                        <td>
+                            <span class="am-user-id">USR-002</span>
+                        </td>
+
+                        <td>
+                            <div class="am-user-info">
+                                <strong>Maria Santos</strong>
+                                <small>maria.santos@email.com</small>
+                            </div>
+                        </td>
+
+                        <td>35–44</td>
+                        <td>1</td>
+
+                        <td>
+                            <span class="am-status suspended">
+                                Suspended
+                            </span>
+                        </td>
+
+                        <td>Nov 12, 2026</td>
+
+                        <td>
+                            <div class="am-actions">
+                                <button
+                                    class="am-action-btn am-reset-btn"
+                                    type="button"
+                                    data-action="reset"
+                                    data-user-id="USR-002">
+                                    <i class="fa-solid fa-key"></i>
+                                    Reset Password
+                                </button>
+
+                                <button
+                                    class="am-action-btn am-deactivate-btn"
+                                    type="button"
+                                    data-action="deactivate"
+                                    data-user-id="USR-002">
+                                    <i class="fa-solid fa-user-slash"></i>
+                                    Deactivate
+                                </button>
+                            </div>
+                        </td>
+
+                    </tr>
+
+
+                    <!-- SAMPLE USER 3 -->
+                    <tr data-user-id="USR-003">
+
+                        <td>
+                            <span class="am-user-id">USR-003</span>
+                        </td>
+
+                        <td>
+                            <div class="am-user-info">
+                                <strong>Pedro Reyes</strong>
+                                <small>pedro.reyes@email.com</small>
+                            </div>
+                        </td>
+
+                        <td>18–24</td>
+                        <td>0</td>
+
+                        <td>
+                            <span class="am-status active">
+                                Active
+                            </span>
+                        </td>
+
+                        <td>Nov 15, 2026</td>
+
+                        <td>
+                            <div class="am-actions">
+                                <button
+                                    class="am-action-btn am-reset-btn"
+                                    type="button"
+                                    data-action="reset"
+                                    data-user-id="USR-003">
+                                    <i class="fa-solid fa-key"></i>
+                                    Reset Password
+                                </button>
+
+                                <button
+                                    class="am-action-btn am-deactivate-btn"
+                                    type="button"
+                                    data-action="deactivate"
+                                    data-user-id="USR-003">
+                                    <i class="fa-solid fa-user-slash"></i>
+                                    Deactivate
+                                </button>
+                            </div>
+                        </td>
+
+                    </tr>
+
+
+                    <!-- SAMPLE USER 4 -->
+                    <tr data-user-id="USR-004">
+
+                        <td>
+                            <span class="am-user-id">USR-004</span>
+                        </td>
+
+                        <td>
+                            <div class="am-user-info">
+                                <strong>Angela Garcia</strong>
+                                <small>angela.garcia@email.com</small>
+                            </div>
+                        </td>
+
+                        <td>25–34</td>
+                        <td>3</td>
+
+                        <td>
+                            <span class="am-status active">
+                                Active
+                            </span>
+                        </td>
+
+                        <td>Nov 18, 2026</td>
+
+                        <td>
+                            <div class="am-actions">
+                                <button
+                                    class="am-action-btn am-reset-btn"
+                                    type="button"
+                                    data-action="reset"
+                                    data-user-id="USR-004">
+                                    <i class="fa-solid fa-key"></i>
+                                    Reset Password
+                                </button>
+
+                                <button
+                                    class="am-action-btn am-deactivate-btn"
+                                    type="button"
+                                    data-action="deactivate"
+                                    data-user-id="USR-004">
+                                    <i class="fa-solid fa-user-slash"></i>
+                                    Deactivate
+                                </button>
+                            </div>
+                        </td>
+
+                    </tr>
+
+
+                    <!-- SAMPLE USER 5 -->
+                    <tr data-user-id="USR-005">
+
+                        <td>
+                            <span class="am-user-id">USR-005</span>
+                        </td>
+
+                        <td>
+                            <div class="am-user-info">
+                                <strong>Carlo Mendoza</strong>
+                                <small>carlo.mendoza@email.com</small>
+                            </div>
+                        </td>
+
+                        <td>45+</td>
+                        <td>2</td>
+
+                        <td>
+                            <span class="am-status active">
+                                Active
+                            </span>
+                        </td>
+
+                        <td>Nov 20, 2026</td>
+
+                        <td>
+                            <div class="am-actions">
+                                <button
+                                    class="am-action-btn am-reset-btn"
+                                    type="button"
+                                    data-action="reset"
+                                    data-user-id="USR-005">
+                                    <i class="fa-solid fa-key"></i>
+                                    Reset Password
+                                </button>
+
+                                <button
+                                    class="am-action-btn am-deactivate-btn"
+                                    type="button"
+                                    data-action="deactivate"
+                                    data-user-id="USR-005">
+                                    <i class="fa-solid fa-user-slash"></i>
+                                    Deactivate
+                                </button>
+                            </div>
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <div class="am-empty-state" id="amUserEmpty" hidden>
+                <i class="fa-solid fa-users"></i>
+                <strong>No users found</strong>
+                <span>Try changing your search or filter.</span>
+            </div>
+
+        </div>
+
+        <div class="am-table-footer">
+            <span id="amUserResultCount">Showing 5 users</span>
+            <span>Sample data</span>
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         ACCOUNT DELETION REQUESTS
+    ====================================== -->
+
+    <section class="content-card am-card am-deletion-card">
+
+        <div class="card-heading">
+            <div>
+                <h2>Account Deletion Requests</h2>
+                <p>
+                    Review user requests before approving account deletion.
+                </p>
+            </div>
+
+            <span class="am-pending-count" id="amPendingCount">
+                2 Pending Requests
+            </span>
+        </div>
+
+
+        <!-- DELETION TABLE -->
+        <div class="am-table-wrapper">
+
+            <table class="am-table am-deletion-table">
+
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Date Requested</th>
+                        <th>Deletion Reason</th>
+                        <th>Written Feedback</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="amDeletionTableBody">
+
+                    <!-- DELETION REQUEST 1 -->
+                    <tr data-user-id="USR-001">
+
+                        <td>
+                            <div class="am-user-info">
+                                <strong>Juan Dela Cruz</strong>
+                                <small>USR-001</small>
+                            </div>
+                        </td>
+
+                        <td>Nov 25, 2026</td>
+
+                        <td>Privacy concerns</td>
+
+                        <td>
+                            Not using the service anymore.
+                        </td>
+
+                        <td>
+                            <span class="am-status pending">
+                                Pending
+                            </span>
+                        </td>
+
+                        <td>
+                            <button
+                                class="am-action-btn am-review-btn"
+                                type="button"
+                                data-action="review"
+                                data-user-id="USR-001">
+                                <i class="fa-solid fa-eye"></i>
+                                Review Request
+                            </button>
+                        </td>
+
+                    </tr>
+
+
+                    <!-- DELETION REQUEST 2 -->
+                    <tr data-user-id="USR-004">
+
+                        <td>
+                            <div class="am-user-info">
+                                <strong>Angela Garcia</strong>
+                                <small>USR-004</small>
+                            </div>
+                        </td>
+
+                        <td>Nov 26, 2026</td>
+
+                        <td>Account no longer needed</td>
+
+                        <td>
+                            I no longer need to manage medication schedules here.
+                        </td>
+
+                        <td>
+                            <span class="am-status pending">
+                                Pending
+                            </span>
+                        </td>
+
+                        <td>
+                            <button
+                                class="am-action-btn am-review-btn"
+                                type="button"
+                                data-action="review"
+                                data-user-id="USR-004">
+                                <i class="fa-solid fa-eye"></i>
+                                Review Request
+                            </button>
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <div class="am-empty-state" id="amDeletionEmpty" hidden>
+                <i class="fa-solid fa-folder-open"></i>
+                <strong>No deletion requests</strong>
+                <span>There are currently no requests to display.</span>
+            </div>
+
+        </div>
+
+        <div class="am-table-footer">
+            <span id="amDeletionResultCount">
+                Showing 2 requests
+            </span>
+            <span>Sample data</span>
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         DEACTIVATE CONFIRMATION MODAL
+    ====================================== -->
+
+    <div class="am-modal" id="amDeactivateModal" hidden>
+
+        <div class="am-modal-backdrop" data-close-modal></div>
+
+        <div class="am-modal-content"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="amDeactivateTitle">
+
+            <div class="am-modal-icon warning-icon">
+                <i class="fa-solid fa-user-slash"></i>
+            </div>
+
+            <h2 id="amDeactivateTitle">Deactivate Account?</h2>
+
+            <p>
+                Are you sure you want to deactivate this user's account?
+                This is a frontend demonstration only.
+            </p>
+
+            <input type="hidden" id="amDeactivateUserId">
+
+            <div class="am-modal-actions">
+
+                <button
+                    type="button"
+                    class="am-modal-btn cancel-btn"
+                    data-close-modal>
+                    Cancel
+                </button>
+
+                <button
+                    type="button"
+                    class="am-modal-btn confirm-btn"
+                    id="amConfirmDeactivate">
+                    Confirm Deactivation
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         DELETION REVIEW MODAL
+    ====================================== -->
+
+    <div class="am-modal" id="amReviewModal" hidden>
+
+        <div class="am-modal-backdrop" data-close-modal></div>
+
+        <div class="am-modal-content am-review-modal-content"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="amReviewTitle">
+
+            <div class="am-modal-icon">
+                <i class="fa-solid fa-file-circle-exclamation"></i>
+            </div>
+
+            <h2 id="amReviewTitle">Review Deletion Request</h2>
+
+            <p>
+                Review the information submitted by the user.
+            </p>
+
+            <div class="am-review-details">
+
+                <div>
+                    <span>User ID</span>
+                    <strong id="amReviewUserId">—</strong>
+                </div>
+
+                <div>
+                    <span>User Name</span>
+                    <strong id="amReviewUserName">—</strong>
+                </div>
+
+                <div>
+                    <span>Date Requested</span>
+                    <strong id="amReviewDate">—</strong>
+                </div>
+
+                <div>
+                    <span>Deletion Reason</span>
+                    <strong id="amReviewReason">—</strong>
+                </div>
+
+                <div class="am-feedback-detail">
+                    <span>Written Feedback</span>
+                    <p id="amReviewFeedback">—</p>
+                </div>
+
+            </div>
+
+            <div class="am-modal-actions">
+
+                <button
+                    type="button"
+                    class="am-modal-btn cancel-btn"
+                    data-close-modal>
+                    Close
+                </button>
+
+                <button
+                    type="button"
+                    class="am-modal-btn confirm-btn"
+                    id="amApproveDeletion">
+                    <i class="fa-solid fa-check"></i>
+                    Approve Deletion
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         TOAST NOTIFICATION
+    ====================================== -->
+
+    <div class="am-toast" id="amToast" role="status" aria-live="polite"></div>
+
+</div>

@@ -1,0 +1,184 @@
+<!-- =========================================
+     MEDISYNC ADMIN - ANALYTICS WITH AI REVIEW
+     HTML PAGE MODULE
+     (Loaded into #page-analytics by dashboard.js)
+========================================= -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+       <!-- Analytics CSS -->
+    <link rel="stylesheet" href="../../css/admin/analytics.css">
+
+</head>
+<div class="analytics-page">
+
+    <!-- PAGE HEADING -->
+    <div class="page-heading">
+        <div>
+            <h1>Analytics</h1>
+            <p class="page-subtitle">
+                Understand user activity and application performance.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- Shown only if Chart.js cannot be loaded -->
+    <p class="an-chart-error" id="anChartsError" role="alert" hidden>
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        Unable to load the charts. Please check your internet connection,
+        because Chart.js is loaded from a CDN.
+    </p>
+
+
+    <!-- =====================================
+         ANALYTICS GRAPHS
+    ====================================== -->
+
+    <div class="an-grid">
+
+        <!-- 1. ACTIVE USERS GRAPH (daily vs. monthly) -->
+        <section class="content-card an-card">
+
+            <div class="card-heading">
+                <div>
+                    <h2>Active Users</h2>
+                    <p>Daily vs. monthly active users</p>
+                </div>
+
+                <span class="an-chip" id="anActiveChip">— / — Active Today</span>
+            </div>
+
+            <div class="an-chart">
+                <canvas id="anActiveUsersChart"
+                        role="img"
+                        aria-label="Line chart of daily and monthly active users"></canvas>
+            </div>
+
+        </section>
+
+
+        <!-- 2. AGE DEMOGRAPHIC GRAPH -->
+        <section class="content-card an-card">
+
+            <div class="card-heading">
+                <div>
+                    <h2>Age Demographics</h2>
+                    <p>Distribution of registered users by age group</p>
+                </div>
+
+                <span class="an-chip" id="anAgeChip">— Registered Users</span>
+            </div>
+
+            <div class="an-chart">
+                <canvas id="anAgeChart"
+                        role="img"
+                        aria-label="Bar chart of users by age group: 18 to 24, 25 to 34, 35 to 44, and 45 plus"></canvas>
+            </div>
+
+        </section>
+
+
+        <!-- 3. APP-WIDE ADHERENCE GRAPH -->
+        <section class="content-card an-card">
+
+            <div class="card-heading">
+                <div>
+                    <h2>App-Wide Adherence</h2>
+                    <p>Aggregated percentage of doses marked Taken vs. Missed</p>
+                </div>
+
+                <span class="an-chip" id="anAdherenceChip">— Taken</span>
+            </div>
+
+            <div class="an-chart">
+                <canvas id="anAdherenceChart"
+                        role="img"
+                        aria-label="Doughnut chart of doses marked Taken versus Missed"></canvas>
+            </div>
+
+        </section>
+
+
+        <!-- 4. ACCOUNT DELETION REASONS GRAPH -->
+        <section class="content-card an-card">
+
+            <div class="card-heading">
+                <div>
+                    <h2>Account Deletion Reasons</h2>
+                    <p>Why users deleted their accounts</p>
+                </div>
+
+                <span class="an-chip" id="anDeletionChip">— Requests</span>
+            </div>
+
+            <div class="an-chart">
+                <canvas id="anDeletionChart"
+                        role="img"
+                        aria-label="Pie chart of account deletion reasons"></canvas>
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- =====================================
+         UNIVERSAL AI DATA REVIEW BOX
+    ====================================== -->
+
+    <section class="content-card an-ai-card">
+
+        <div class="card-heading">
+            <div>
+                <div class="an-ai-title">
+                    <i class="fa-solid fa-brain"></i>
+                    <h2>Universal AI Data Review</h2>
+                </div>
+
+                <p>
+                    Reads all analytics metrics and deletion feedback together,
+                    then summarizes the key patterns, trends, and findings across
+                    the whole dataset. Factual data analysis only.
+                </p>
+            </div>
+
+            <span class="an-chip an-model-chip">
+                <i class="fa-solid fa-bolt"></i>
+                gemini-3.5-flash-lite
+            </span>
+        </div>
+
+        <button class="primary-button an-generate-btn"
+                id="anGenerateReview"
+                type="button">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>Generate AI Review</span>
+        </button>
+
+        <!-- AI GENERATED RESULT -->
+        <div class="an-ai-result"
+             id="anAIResult"
+             aria-live="polite"
+             hidden>
+
+            <div class="an-ai-result-heading">
+                <h3>AI Analytics Summary</h3>
+                <span class="an-ai-time" id="anAITime"></span>
+            </div>
+
+            <div id="anAIContent"></div>
+
+            <p class="an-ai-note">
+                <i class="fa-solid fa-circle-info"></i>
+                Frontend demo: this summary is generated from the sample data
+                shown on this page. The live Gemini connection will be added
+                later with the backend.
+            </p>
+
+        </div>
+
+    </section>
+
+</div>

@@ -1,0 +1,626 @@
+/* =========================================
+   MEDISYNC ADMIN - BUG REPORTS
+   Blue and White Theme
+   Fonts: Poppins (headings), Manrope (labels,
+   buttons), Inter (body text)
+========================================= */
+
+
+/* =========================================
+   1. BUG REPORTS VARIABLES
+   (Colors come from :root in admindashboard.css)
+========================================= */
+
+.bug-reports-page {
+    --br-font-heading: "Poppins", "Segoe UI", Arial, sans-serif;
+    --br-font-label: "Manrope", "Segoe UI", Arial, sans-serif;
+    --br-font-body: "Inter", "Segoe UI", Arial, sans-serif;
+
+    width: 100%;
+
+    color: var(--text-dark);
+    font-family: var(--br-font-body);
+}
+
+
+/* =========================================
+   2. PAGE HEADING AND CARD HEADING
+========================================= */
+
+.bug-reports-page .page-heading h1 {
+    font-family: var(--br-font-heading);
+    font-weight: 700;
+}
+
+.bug-reports-page .page-subtitle,
+.bug-reports-page .card-heading p {
+    font-family: var(--br-font-body);
+}
+
+.bug-reports-page .card-heading h2 {
+    font-family: var(--br-font-heading);
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.br-chip {
+    padding: 9px 13px;
+
+    background: var(--primary-light);
+    color: var(--primary);
+
+    border-radius: 9px;
+
+    font-family: var(--br-font-label);
+    font-size: 12px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   3. FILTER BAR  (All, Today, Open, In Progress, Resolved)
+========================================= */
+
+.br-filter-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 9px;
+
+    margin-bottom: 20px;
+}
+
+.br-filter-btn {
+    padding: 9px 15px;
+
+    background: var(--white);
+    color: var(--text-medium);
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    font-family: var(--br-font-label);
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: 0.2s ease;
+}
+
+.br-filter-btn:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.br-filter-btn.active {
+    background: var(--primary);
+    color: var(--white);
+
+    border-color: var(--primary);
+}
+
+
+/* =========================================
+   4. SEARCH
+========================================= */
+
+.br-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 14px;
+
+    margin-bottom: 20px;
+}
+
+.br-search-box {
+    width: min(400px, 100%);
+    min-height: 43px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 0 14px;
+
+    background: #F8FBFD;
+    color: var(--text-light);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    transition: border-color 0.2s ease;
+}
+
+.br-search-box:focus-within {
+    border-color: var(--primary);
+}
+
+.br-search-box input {
+    width: 100%;
+    min-height: 41px;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+    color: var(--text-dark);
+
+    font-family: var(--br-font-body);
+    font-size: 13px;
+}
+
+.br-search-box input::placeholder {
+    color: #9AAAB7;
+}
+
+
+/* =========================================
+   5. TICKET TABLE
+========================================= */
+
+.br-table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+.br-table {
+    width: 100%;
+    min-width: 940px;
+
+    border-collapse: collapse;
+
+    text-align: left;
+}
+
+.br-table th {
+    padding: 15px 14px;
+
+    background: #EDF5FA;
+    color: var(--primary);
+
+    font-family: var(--br-font-label);
+    font-size: 12px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.br-table td {
+    padding: 16px 14px;
+
+    border-top: 1px solid #EDF1F5;
+
+    color: var(--text-medium);
+
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.br-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.br-table tbody tr:hover {
+    background: #F8FBFD;
+}
+
+.br-ticket-id {
+    color: var(--primary);
+
+    font-family: var(--br-font-label);
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.br-user-name {
+    color: var(--text-dark);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.br-datetime {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    min-width: 105px;
+}
+
+.br-date {
+    color: var(--text-dark);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.br-time {
+    color: var(--text-light);
+
+    font-size: 11px;
+}
+
+.br-description {
+    min-width: 260px;
+
+    color: var(--text-dark);
+
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   6. VIEW SCREENSHOT BUTTON
+========================================= */
+
+.br-view-btn {
+    min-height: 34px;
+
+    padding: 8px 12px;
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    background: var(--primary-light);
+    color: var(--primary);
+
+    border: 1px solid #D7E7F2;
+    border-radius: 7px;
+
+    font-family: var(--br-font-label);
+    font-size: 11px;
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    transition: 0.2s ease;
+}
+
+.br-view-btn:hover {
+    background: #D9EAF6;
+}
+
+
+/* =========================================
+   7. STATUS DROPDOWN  (color changes with status)
+========================================= */
+
+.br-status-select {
+    min-width: 135px;
+    min-height: 38px;
+
+    padding: 8px 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    font-family: var(--br-font-label);
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.br-status-select.br-status-open {
+    background: var(--warning-bg);
+    color: var(--warning);
+
+    border-color: #F1DDB5;
+}
+
+.br-status-select.br-status-in-progress {
+    background: var(--primary-light);
+    color: var(--primary);
+
+    border-color: #D7E7F2;
+}
+
+.br-status-select.br-status-resolved {
+    background: var(--success-bg);
+    color: var(--success);
+
+    border-color: #CBE6DA;
+}
+
+
+/* =========================================
+   8. TABLE FOOTER AND EMPTY STATE
+========================================= */
+
+.br-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 14px 2px 0;
+
+    color: var(--text-light);
+
+    font-size: 11px;
+}
+
+.br-empty-state {
+    min-height: 170px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    color: var(--text-medium);
+
+    text-align: center;
+}
+
+.br-empty-state[hidden] {
+    display: none;
+}
+
+.br-empty-state i {
+    color: #A8C4D8;
+    font-size: 30px;
+}
+
+.br-empty-state strong {
+    color: var(--primary);
+
+    font-family: var(--br-font-label);
+    font-size: 14px;
+}
+
+.br-empty-state span {
+    font-size: 12px;
+}
+
+
+/* =========================================
+   9. SCREENSHOT MODAL
+========================================= */
+
+.br-modal {
+    position: fixed;
+    inset: 0;
+
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+}
+
+.br-modal[hidden] {
+    display: none;
+}
+
+.br-modal-backdrop {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(20, 43, 61, 0.48);
+
+    backdrop-filter: blur(3px);
+}
+
+.br-modal-content {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 520px;
+
+    max-height: 90vh;
+    overflow-y: auto;
+
+    padding: 32px;
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 17px;
+
+    box-shadow: 0 15px 45px rgba(20, 43, 61, 0.18);
+
+    text-align: center;
+
+    animation: brModalAppear 0.2s ease;
+}
+
+@keyframes brModalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.br-modal-close {
+    position: absolute;
+    top: 16px;
+    right: 17px;
+
+    width: 32px;
+    height: 32px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #F0F5F8;
+    color: var(--text-medium);
+
+    font-size: 15px;
+
+    transition: background 0.2s ease;
+}
+
+.br-modal-close:hover {
+    background: #E1EBF2;
+}
+
+.br-modal-content h2 {
+    margin-bottom: 10px;
+
+    color: var(--primary);
+
+    font-family: var(--br-font-heading);
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.br-modal-content > p {
+    margin-bottom: 20px;
+
+    color: var(--text-medium);
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.br-attachment-preview {
+    min-height: 220px;
+
+    padding: 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    background: #F3F8FC;
+    color: var(--text-medium);
+
+    border: 1px dashed #B7CCDC;
+    border-radius: 12px;
+}
+
+.br-attachment-preview i {
+    color: #8AA9BF;
+    font-size: 45px;
+}
+
+.br-attachment-preview p {
+    max-width: 330px;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.br-attachment-preview img {
+    max-width: 100%;
+    max-height: 60vh;
+
+    border-radius: 8px;
+}
+
+
+/* =========================================
+   10. TOAST NOTIFICATION
+========================================= */
+
+.br-toast {
+    position: fixed;
+
+    right: 25px;
+    bottom: 25px;
+
+    z-index: 1100;
+
+    max-width: 350px;
+
+    padding: 14px 19px;
+
+    background: var(--primary);
+    color: var(--white);
+
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    box-shadow: 0 6px 20px rgba(20, 43, 61, 0.18);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(12px);
+
+    transition: 0.25s ease;
+}
+
+.br-toast.show {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   11. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .bug-reports-page .page-heading h1 {
+        font-size: 27px;
+    }
+
+    .bug-reports-page .card-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .br-modal-content {
+        padding: 25px 18px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .bug-reports-page .page-heading h1 {
+        font-size: 24px;
+    }
+
+    .br-table-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .br-toast {
+        left: 15px;
+        right: 15px;
+        bottom: 15px;
+
+        max-width: none;
+    }
+
+}

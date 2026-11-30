@@ -1,0 +1,807 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediSync | Admin Dashboard</title>
+
+    <!-- Font Awesome Icons -->
+
+     <!-- Google Fonts: Inter, Manrope, Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Admin Dashboard CSS -->
+    <link rel="stylesheet" href="../../css/admin/admindashboard.css">
+
+    <!-- Account Management CSS -->
+    <link rel="stylesheet" href="../../css/admin/account-management.css">
+
+    <!-- Analytics CSS -->
+    <link rel="stylesheet" href="../../css/admin/analytics.css">
+
+    <!-- Bug Reports CSS -->
+    <link rel="stylesheet" href="../../css/admin/bug-reports.css">
+
+</head>
+
+<body>
+
+    <div class="admin-app">
+
+        <!-- =================================
+             TOPBAR
+        ================================== -->
+
+        <header class="topbar">
+
+            <div class="topbar-logo">
+                MediSync
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="topbar-admin" id="topbarAdminName">
+                    
+                </div>
+
+                <button class="notification-button"
+                    id="notificationButton"
+                    type="button"
+                    aria-label="Notifications">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span class="notification-count">4</span>
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================
+             SIDEBAR
+        ================================== -->
+
+        <aside class="sidebar">
+
+            <nav class="sidebar-navigation">
+
+                <button class="nav-link active"
+                    data-page="dashboard"
+                    type="button">
+
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard Overview</span>
+
+                </button>
+
+
+                <button class="nav-link"
+                    data-page="accounts"
+                    type="button">
+
+                    <i class="fa-solid fa-users"></i>
+                    <span>Account Management</span>
+
+                </button>
+
+
+                <button class="nav-link"
+                    data-page="analytics"
+                    type="button">
+
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Analytics</span>
+
+                </button>
+
+
+                <button class="nav-link"
+                    data-page="bugs"
+                    type="button">
+
+                    <i class="fa-solid fa-bug"></i>
+                    <span>Bug Reports</span>
+
+                    <span class="nav-badge">4</span>
+
+                </button>
+
+
+                <button class="nav-link"
+                    data-page="settings"
+                    type="button">
+
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+
+                </button>
+
+            </nav>
+
+
+            <!-- SIDEBAR ADMIN PROFILE -->
+
+            <div class="sidebar-bottom">
+
+                <div class="admin-profile">
+
+                    <div class="admin-avatar">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+
+                    <div class="profile-copy">
+
+                        <strong id="adminName">
+                            Admin Name
+                        </strong>
+
+                        <span id="adminRole">
+                            Administrator
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <button class="logout-button"
+                    id="logoutButton"
+                    type="button"
+                    aria-label="Logout">
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =================================
+             MAIN CONTENT
+        ================================== -->
+
+        <main class="main-content">
+
+
+            <!-- =================================
+                 PAGE 1: DASHBOARD OVERVIEW
+            ================================== -->
+
+            <section class="page-section active"
+                id="page-dashboard">
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <h1>Dashboard Overview</h1>
+
+                        <p class="page-subtitle">
+                            Monitor your application and manage system activity.
+                        </p>
+
+                    </div>
+
+                    <div class="date-chip">
+
+                        <i class="fa-regular fa-calendar"></i>
+
+                        <span id="todayDate">Loading date...</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- KPI CARDS -->
+
+                <div class="kpi-grid">
+
+
+                    <!-- ACTIVE USERS -->
+
+                    <div class="kpi-card">
+
+                        <div class="kpi-icon">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+
+                        <p class="kpi-label">Active Users</p>
+
+                        <h2 id="activeUsersCount">10 / 100</h2>
+
+                        <span class="kpi-description">
+                            Currently active accounts
+                        </span>
+
+                    </div>
+
+
+                    <!-- BUG REPORTS -->
+
+                    <div class="kpi-card">
+
+                        <div class="kpi-icon">
+                            <i class="fa-solid fa-bug"></i>
+                        </div>
+
+                        <p class="kpi-label">
+                            Bug Reports Received Today
+                        </p>
+
+                        <h2 id="bugReportsToday">04</h2>
+
+                        <span class="kpi-description">
+                            Reports submitted today
+                        </span>
+
+                    </div>
+
+
+                    <!-- PENDING DELETIONS -->
+
+                    <div class="kpi-card">
+
+                        <div class="kpi-icon">
+                            <i class="fa-solid fa-user-minus"></i>
+                        </div>
+
+                        <p class="kpi-label">
+                            Pending Account Deletions
+                        </p>
+
+                        <h2 id="pendingDeletions">02</h2>
+
+                        <span class="kpi-description">
+                            Requests awaiting review
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RECENT ACTIVITY -->
+
+                <div class="content-card activity-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h2>Recent System Activity</h2>
+
+                            <p>
+                                Latest signups and tickets submitted today
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="activity-list" id="activityList">
+
+
+                        <div class="activity-item">
+
+                            <div class="activity-icon">
+                                <i class="fa-solid fa-user-plus"></i>
+                            </div>
+
+                            <div class="activity-details">
+
+                                <strong>New user registered</strong>
+
+                                <p>A new account was created.</p>
+
+                            </div>
+
+                            <span class="activity-time">
+                                10 min ago
+                            </span>
+
+                        </div>
+
+
+                        <div class="activity-item">
+
+                            <div class="activity-icon">
+                                <i class="fa-solid fa-pills"></i>
+                            </div>
+
+                            <div class="activity-details">
+
+                                <strong>Medication schedule updated</strong>
+
+                                <p>A user updated their medication plan.</p>
+
+                            </div>
+
+                            <span class="activity-time">
+                                35 min ago
+                            </span>
+
+                        </div>
+
+
+                        <div class="activity-item">
+
+                            <div class="activity-icon">
+                                <i class="fa-solid fa-bug"></i>
+                            </div>
+
+                            <div class="activity-details">
+
+                                <strong>New bug report submitted</strong>
+
+                                <p>A report is waiting for review.</p>
+
+                            </div>
+
+                            <span class="activity-time">
+                                1 hr ago
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+         <!-- =================================
+                 PAGE 2: ACCOUNT MANAGEMENT
+            ================================== -->
+
+            <section class="page-section"
+                id="page-accounts"
+                data-module="account-management.html">
+            </section>
+
+
+            <!-- =================================
+                 PAGE 3: ANALYTICS
+            ================================== -->
+
+            <section class="page-section"
+                id="page-analytics"
+                data-module="analytics.html">
+            </section>
+
+
+            <!-- =================================
+                 PAGE 4: BUG REPORTS
+            ================================== -->
+
+            <section class="page-section"
+                id="page-bugs"
+                data-module="bug-reports.html">
+            </section>
+
+
+
+            <!-- =================================
+                 PAGE 5: SETTINGS
+            ================================== -->
+
+            <section class="page-section"
+                id="page-settings">
+
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <h1>Settings</h1>
+
+                        <p class="page-subtitle">
+                            Manage your administrator profile and preferences.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ADMIN PROFILE SETTINGS -->
+
+                <div class="content-card settings-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h2>Administrator Profile</h2>
+
+                            <p>
+                                View your administrator account information.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="settings-form">
+
+
+                        <div class="form-group">
+
+                            <label for="settingsAdminName">
+                                Full Name
+                            </label>
+
+                            <input type="text"
+                                id="settingsAdminName"
+                                placeholder="Administrator name">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="settingsAdminEmail">
+                                Email Address
+                            </label>
+
+                            <input type="email"
+                                id="settingsAdminEmail"
+                                placeholder="admin@medisync.com">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="settingsAdminID">
+                                Admin User ID
+                            </label>
+
+                            <input type="text"
+                                id="settingsAdminID"
+                                placeholder="Admin ID"
+                                readonly>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="settingsAdminRole">
+                                Account Role
+                            </label>
+
+                            <input type="text"
+                                id="settingsAdminRole"
+                                value="Administrator"
+                                readonly>
+
+                        </div>
+
+
+                        <button class="primary-button"
+                            id="saveAdminSettings"
+                            type="button">
+
+                            <i class="fa-solid fa-floppy-disk"></i>
+
+                            Save Changes
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SYSTEM PREFERENCES -->
+
+                <div class="content-card settings-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h2>System Preferences</h2>
+
+                            <p>
+                                Manage your dashboard preferences.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="preference-item">
+
+                        <div>
+
+                            <strong>Notifications</strong>
+
+                            <p>
+                                Receive administrator notifications.
+                            </p>
+
+                        </div>
+
+                        <label class="toggle-switch">
+
+                            <input type="checkbox"
+                                id="notificationPreference"
+                                checked>
+
+                            <span class="toggle-slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="preference-item">
+
+                        <div>
+
+                            <strong>Email Updates</strong>
+
+                            <p>
+                                Receive important system updates through email.
+                            </p>
+
+                        </div>
+
+                        <label class="toggle-switch">
+
+                            <input type="checkbox"
+                                id="emailPreference"
+                                checked>
+
+                            <span class="toggle-slider"></span>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+
+        <!-- =================================
+             MODALS
+        ================================== -->
+
+
+        <!-- DEACTIVATE CONFIRMATION MODAL -->
+
+        <div class="modal-overlay"
+            id="deactivateModal"
+            hidden>
+
+            <div class="modal-content">
+
+                <button class="modal-close"
+                    type="button"
+                    data-close-modal="deactivateModal"
+                    aria-label="Close">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+
+                <div class="modal-icon warning-icon">
+                    <i class="fa-solid fa-user-slash"></i>
+                </div>
+
+
+                <h2>Deactivate Account?</h2>
+
+                <p>
+                    Are you sure you want to deactivate this user account?
+                    This action will restrict the user's access.
+                </p>
+
+
+                <input type="hidden" id="deactivateUserId">
+
+
+                <div class="modal-actions">
+
+                    <button class="secondary-button"
+                        type="button"
+                        data-close-modal="deactivateModal">
+
+                        Cancel
+
+                    </button>
+
+
+                    <button class="danger-button"
+                        id="confirmDeactivate"
+                        type="button">
+
+                        Confirm Deactivation
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ACCOUNT DELETION REVIEW MODAL -->
+
+        <div class="modal-overlay"
+            id="deletionModal"
+            hidden>
+
+            <div class="modal-content">
+
+                <button class="modal-close"
+                    type="button"
+                    data-close-modal="deletionModal"
+                    aria-label="Close">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+
+                <div class="modal-icon warning-icon">
+                    <i class="fa-solid fa-trash-can"></i>
+                </div>
+
+
+                <h2>Review Deletion Request</h2>
+
+                <div class="deletion-details">
+
+                    <p>
+                        <strong>User ID:</strong>
+                        <span id="deletionUserId">USR-001</span>
+                    </p>
+
+                    <p>
+                        <strong>Reason:</strong>
+                        <span id="deletionReason">Privacy concerns</span>
+                    </p>
+
+                    <p>
+                        <strong>Feedback:</strong>
+                        <span id="deletionFeedback">
+                            User feedback will appear here.
+                        </span>
+                    </p>
+
+                </div>
+
+
+                <p>
+                    Review the information before approving permanent account deletion.
+                </p>
+
+
+                <div class="modal-actions">
+
+                    <button class="secondary-button"
+                        type="button"
+                        data-close-modal="deletionModal">
+
+                        Cancel
+
+                    </button>
+
+
+                    <button class="danger-button"
+                        id="approveDeletion"
+                        type="button">
+
+                        Approve Deletion
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ATTACHMENT MODAL -->
+
+        <div class="modal-overlay"
+            id="attachmentModal"
+            hidden>
+
+            <div class="modal-content">
+
+                <button class="modal-close"
+                    type="button"
+                    data-close-modal="attachmentModal"
+                    aria-label="Close">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+
+                <h2>Bug Report Attachment</h2>
+
+                <p id="attachmentTicketId">
+                    Ticket ID: BUG-001
+                </p>
+
+
+                <div class="attachment-preview"
+                    id="attachmentPreview">
+
+                    <i class="fa-regular fa-image"></i>
+
+                    <p>
+                        No screenshot available.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- TOAST NOTIFICATION -->
+
+        <div class="toast"
+            id="toast"
+            aria-live="polite">
+
+            Message
+
+        </div>
+
+
+    </div>
+
+
+   <!-- Dashboard JavaScript -->
+    <script src="../../js/admin/dashboard.js" defer></script>
+
+    <!-- Account Management JavaScript -->
+    <script src="../../js/admin/account-management.js" defer></script>
+
+    <!-- Analytics JavaScript -->
+    <script src="../../js/admin/analytics.js" defer></script>
+
+    <!-- Bug Reports JavaScript -->
+    <script src="../../js/admin/bug-reports.js" defer></script>
+
+
+</body>
+
+</html>

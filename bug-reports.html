@@ -1,0 +1,452 @@
+<!-- =========================================
+     MEDISYNC ADMIN - BUG REPORTS
+     HTML PAGE MODULE
+     (Loaded into #page-bugs by dashboard.js)
+========================================= -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bug Reports CSS -->
+<link rel="stylesheet" href="../../css/admin/bug-reports.css">
+
+</head>
+<div class="bug-reports-page">
+
+    <!-- PAGE HEADING -->
+    <div class="page-heading">
+        <div>
+            <h1>Bug Reports</h1>
+            <p class="page-subtitle">
+                Review and manage issues reported by MediSync users.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- =====================================
+         BUG REPORT TICKETS
+    ====================================== -->
+
+    <section class="content-card br-card">
+
+        <div class="card-heading">
+            <div>
+                <h2>Bug Report Tickets</h2>
+                <p>Track submitted issues and their current status.</p>
+            </div>
+
+            <span class="br-chip" id="brTotalChip">6 Tickets</span>
+        </div>
+
+
+        <!-- FILTER BAR -->
+        <div class="br-filter-bar" role="group" aria-label="Filter bug reports">
+
+            <button class="br-filter-btn active"
+                    type="button"
+                    data-bug-filter="all"
+                    aria-pressed="true">
+                All Reports
+            </button>
+
+            <button class="br-filter-btn"
+                    type="button"
+                    data-bug-filter="today"
+                    aria-pressed="false">
+                Today
+            </button>
+
+            <button class="br-filter-btn"
+                    type="button"
+                    data-bug-filter="open"
+                    aria-pressed="false">
+                Open
+            </button>
+
+            <button class="br-filter-btn"
+                    type="button"
+                    data-bug-filter="in-progress"
+                    aria-pressed="false">
+                In Progress
+            </button>
+
+            <button class="br-filter-btn"
+                    type="button"
+                    data-bug-filter="resolved"
+                    aria-pressed="false">
+                Resolved
+            </button>
+
+        </div>
+
+
+        <!-- SEARCH -->
+        <div class="br-toolbar">
+
+            <div class="br-search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="search"
+                       id="brSearch"
+                       placeholder="Search ticket ID or username..."
+                       aria-label="Search bug reports">
+            </div>
+
+        </div>
+
+
+        <!-- TICKET TABLE -->
+        <div class="br-table-wrapper">
+
+            <table class="br-table">
+
+                <thead>
+                    <tr>
+                        <th>Ticket ID</th>
+                        <th>User Name</th>
+                        <th>Date / Time</th>
+                        <th>Description / Scenario</th>
+                        <th>Attachment</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="brTableBody">
+
+                    <!-- TICKET BUG-006 -->
+                    <tr data-status="open"
+                        data-day-offset="0"
+                        data-time="9:42 AM">
+
+                        <td>
+                            <span class="br-ticket-id">BUG-006</span>
+                        </td>
+
+                        <td>
+                            <strong class="br-user-name">Juan Dela Cruz</strong>
+                        </td>
+
+                        <td>
+                            <div class="br-datetime">
+                                <strong class="br-date">Today</strong>
+                                <small class="br-time">9:42 AM</small>
+                            </div>
+                        </td>
+
+                        <td class="br-description">
+                            Medication reminder does not appear at the scheduled time.
+                        </td>
+
+                        <td>
+                            <button class="br-view-btn"
+                                    type="button"
+                                    data-action="view-screenshot"
+                                    data-ticket-id="BUG-006">
+                                <i class="fa-regular fa-image"></i>
+                                View Screenshot
+                            </button>
+                        </td>
+
+                        <td>
+                            <select class="br-status-select br-status-open"
+                                    data-ticket-id="BUG-006"
+                                    aria-label="Status of BUG-006">
+                                    <option value="open" selected>Open</option>
+                                    <option value="in-progress">In Progress</option>
+                                    <option value="resolved">Resolved</option>
+                            </select>
+                        </td>
+
+                    </tr>
+
+
+                    <!-- TICKET BUG-005 -->
+                    <tr data-status="open"
+                        data-day-offset="0"
+                        data-time="8:15 AM">
+
+                        <td>
+                            <span class="br-ticket-id">BUG-005</span>
+                        </td>
+
+                        <td>
+                            <strong class="br-user-name">Pedro Reyes</strong>
+                        </td>
+
+                        <td>
+                            <div class="br-datetime">
+                                <strong class="br-date">Today</strong>
+                                <small class="br-time">8:15 AM</small>
+                            </div>
+                        </td>
+
+                        <td class="br-description">
+                            Unable to add a new sub-profile. Clicking the Save button does nothing.
+                        </td>
+
+                        <td>
+                            <button class="br-view-btn"
+                                    type="button"
+                                    data-action="view-screenshot"
+                                    data-ticket-id="BUG-005">
+                                <i class="fa-regular fa-image"></i>
+                                View Screenshot
+                            </button>
+                        </td>
+
+                        <td>
+                            <select class="br-status-select br-status-open"
+                                    data-ticket-id="BUG-005"
+                                    aria-label="Status of BUG-005">
+                                    <option value="open" selected>Open</option>
+                                    <option value="in-progress">In Progress</option>
+                                    <option value="resolved">Resolved</option>
+                            </select>
+                        </td>
+
+                    </tr>
+
+
+                    <!-- TICKET BUG-004 -->
+                    <tr data-status="in-progress"
+                        data-day-offset="0"
+                        data-time="7:30 AM">
+
+                        <td>
+                            <span class="br-ticket-id">BUG-004</span>
+                        </td>
+
+                        <td>
+                            <strong class="br-user-name">Angela Garcia</strong>
+                        </td>
+
+                        <td>
+                            <div class="br-datetime">
+                                <strong class="br-date">Today</strong>
+                                <small class="br-time">7:30 AM</small>
+                            </div>
+                        </td>
+
+                        <td class="br-description">
+                            Changes to the medication schedule are not saved after clicking Update.
+                        </td>
+
+                        <td>
+                            <button class="br-view-btn"
+                                    type="button"
+                                    data-action="view-screenshot"
+                                    data-ticket-id="BUG-004">
+                                <i class="fa-regular fa-image"></i>
+                                View Screenshot
+                            </button>
+                        </td>
+
+                        <td>
+                            <select class="br-status-select br-status-in-progress"
+                                    data-ticket-id="BUG-004"
+                                    aria-label="Status of BUG-004">
+                                    <option value="open">Open</option>
+                                    <option value="in-progress" selected>In Progress</option>
+                                    <option value="resolved">Resolved</option>
+                            </select>
+                        </td>
+
+                    </tr>
+
+
+                    <!-- TICKET BUG-003 -->
+                    <tr data-status="resolved"
+                        data-day-offset="0"
+                        data-time="6:05 AM">
+
+                        <td>
+                            <span class="br-ticket-id">BUG-003</span>
+                        </td>
+
+                        <td>
+                            <strong class="br-user-name">Carlo Mendoza</strong>
+                        </td>
+
+                        <td>
+                            <div class="br-datetime">
+                                <strong class="br-date">Today</strong>
+                                <small class="br-time">6:05 AM</small>
+                            </div>
+                        </td>
+
+                        <td class="br-description">
+                            Adherence percentage shows 0% even after marking doses as Taken.
+                        </td>
+
+                        <td>
+                            <button class="br-view-btn"
+                                    type="button"
+                                    data-action="view-screenshot"
+                                    data-ticket-id="BUG-003">
+                                <i class="fa-regular fa-image"></i>
+                                View Screenshot
+                            </button>
+                        </td>
+
+                        <td>
+                            <select class="br-status-select br-status-resolved"
+                                    data-ticket-id="BUG-003"
+                                    aria-label="Status of BUG-003">
+                                    <option value="open">Open</option>
+                                    <option value="in-progress">In Progress</option>
+                                    <option value="resolved" selected>Resolved</option>
+                            </select>
+                        </td>
+
+                    </tr>
+
+
+                    <!-- TICKET BUG-002 -->
+                    <tr data-status="in-progress"
+                        data-day-offset="1"
+                        data-time="4:20 PM">
+
+                        <td>
+                            <span class="br-ticket-id">BUG-002</span>
+                        </td>
+
+                        <td>
+                            <strong class="br-user-name">Maria Santos</strong>
+                        </td>
+
+                        <td>
+                            <div class="br-datetime">
+                                <strong class="br-date">Yesterday</strong>
+                                <small class="br-time">4:20 PM</small>
+                            </div>
+                        </td>
+
+                        <td class="br-description">
+                            Dates appear in the wrong order on the medication history page.
+                        </td>
+
+                        <td>
+                            <button class="br-view-btn"
+                                    type="button"
+                                    data-action="view-screenshot"
+                                    data-ticket-id="BUG-002">
+                                <i class="fa-regular fa-image"></i>
+                                View Screenshot
+                            </button>
+                        </td>
+
+                        <td>
+                            <select class="br-status-select br-status-in-progress"
+                                    data-ticket-id="BUG-002"
+                                    aria-label="Status of BUG-002">
+                                    <option value="open">Open</option>
+                                    <option value="in-progress" selected>In Progress</option>
+                                    <option value="resolved">Resolved</option>
+                            </select>
+                        </td>
+
+                    </tr>
+
+
+                    <!-- TICKET BUG-001 -->
+                    <tr data-status="resolved"
+                        data-day-offset="2"
+                        data-time="11:10 AM">
+
+                        <td>
+                            <span class="br-ticket-id">BUG-001</span>
+                        </td>
+
+                        <td>
+                            <strong class="br-user-name">Juan Dela Cruz</strong>
+                        </td>
+
+                        <td>
+                            <div class="br-datetime">
+                                <strong class="br-date">2 days ago</strong>
+                                <small class="br-time">11:10 AM</small>
+                            </div>
+                        </td>
+
+                        <td class="br-description">
+                            Cannot log in after resetting the password.
+                        </td>
+
+                        <td>
+                            <button class="br-view-btn"
+                                    type="button"
+                                    data-action="view-screenshot"
+                                    data-ticket-id="BUG-001">
+                                <i class="fa-regular fa-image"></i>
+                                View Screenshot
+                            </button>
+                        </td>
+
+                        <td>
+                            <select class="br-status-select br-status-resolved"
+                                    data-ticket-id="BUG-001"
+                                    aria-label="Status of BUG-001">
+                                    <option value="open">Open</option>
+                                    <option value="in-progress">In Progress</option>
+                                    <option value="resolved" selected>Resolved</option>
+                            </select>
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <div class="br-empty-state" id="brEmpty" hidden>
+                <i class="fa-solid fa-bug"></i>
+                <strong>No bug reports found</strong>
+                <span>Try changing your search or filter.</span>
+            </div>
+
+        </div>
+
+        <div class="br-table-footer">
+            <span id="brResultCount">Showing 6 of 6 tickets</span>
+            <span>Sample data</span>
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         SCREENSHOT (ATTACHMENT) MODAL
+    ====================================== -->
+
+    <div class="br-modal" id="brAttachmentModal" hidden>
+
+        <div class="br-modal-backdrop" data-close-modal="brAttachmentModal"></div>
+
+        <div class="br-modal-content"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="brAttachmentTitle">
+
+            <button class="br-modal-close"
+                    type="button"
+                    data-close-modal="brAttachmentModal"
+                    aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h2 id="brAttachmentTitle">Bug Report Attachment</h2>
+
+            <p id="brAttachmentTicket">Ticket ID: —</p>
+
+            <div class="br-attachment-preview" id="brAttachmentPreview"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="br-toast" id="brToast" role="status" aria-live="polite"></div>
+
+</div>
