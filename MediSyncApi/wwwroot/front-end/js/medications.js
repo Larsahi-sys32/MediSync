@@ -1832,7 +1832,16 @@ if (!m) return;
  const dates=`<div class="form-row">${detailsField('Start Date','startDate',m.startDate,'date',null,'',true)}${detailsField('End Date','endDate',m.endDate,'date')}</div>`;
  const body=[`${nameField}${strengthForm}${doseField}${quantityField}`,`${scheduleChoice}${scheduleFields}${detailsReminderRows(m)}${dates}`,`${detailsField('Prescribing Doctor','prescribingDoctor',m.prescribingDoctor)}${detailsField('Additional Instructions','instructions',m.instructions,'textarea')}`,detailsImageStep(m)];
  detailsStepContent.innerHTML=`<div class="details-step-content"><header class="header-row"><h2>${detailsLabels[detailsStep]}</h2><div class="step-nav"><button type="button" class="step-arrow" id="details-prev" ${detailsStep===0?'disabled':''} aria-label="Previous step"><i class="fa-solid fa-chevron-left"></i></button><button type="button" class="step-arrow" id="details-next" ${detailsStep===3?'disabled':''} aria-label="Next step"><i class="fa-solid fa-chevron-right"></i></button></div></header><div class="form-fields details-fields">${body[detailsStep]}</div></div>`;
- detailsDots.forEach((d,i)=>d.classList.toggle('active',i===detailsStep));
+detailsStepContent.querySelectorAll(
+  'input[name="details-scheduleType"]'
+).forEach(radio => {
+  radio.addEventListener("change", () => {
+    if (radio.checked) {
+      m.scheduleType = radio.value;
+      detailsRender();
+    }
+  });
+}); 
  detailsDots.forEach((d,i)=>{d.onclick=()=>{detailsStep=i;detailsRender();};});
  document.getElementById('details-prev').onclick=()=>{if(detailsStep>0){detailsStep--;detailsRender();}};
  document.getElementById('details-next').onclick=()=>{if(detailsStep<3){detailsStep++;detailsRender();}};
@@ -1853,119 +1862,119 @@ document.getElementById('details-save-edit')?.addEventListener('click', async ()
     }
   });
 
-  updatedMedication.reminderTimes = [
-    ...detailsStepContent.querySelectorAll('[data-details-reminder]')
-  ].map(el => el.value).filter(Boolean);
+    updatedMedication.reminderTimes = [
+      ...detailsStepContent.querySelectorAll('[data-details-reminder]')
+    ].map(el => el.value).filter(Boolean);
 
-  const reminderDate =
-    updatedMedication.startDate || new Date().toISOString().slice(0, 10);
+    const reminderDate =
+      updatedMedication.startDate || new Date().toISOString().slice(0, 10);
 
-  const firstReminder =
-    updatedMedication.reminderTimes[0] || "00:00";
+    const firstReminder =
+      updatedMedication.reminderTimes[0] || "00:00";
 
- 
-const payload = {
-  name: updatedMedication.name,
-  dosage: updatedMedication.doseAmount,
-  instructions: updatedMedication.instructions,
-  reminderTime: `${reminderDate}T${firstReminder}:00`,
-  isActive: updatedMedication.status !== "inactive",
-  strength: updatedMedication.strength,
-  form: updatedMedication.form,
-  doseAmount: updatedMedication.doseAmount,
-  quantityAvailable: updatedMedication.quantityAvailable === ""
-    ? null
-    : Number(updatedMedication.quantityAvailable),
-  scheduleType: updatedMedication.scheduleType,
-  frequency: updatedMedication.frequency,
-  takeEvery: updatedMedication.takeEvery
-    ? Number.parseInt(updatedMedication.takeEvery, 10)
-    : null,
-  reminderTimes: updatedMedication.reminderTimes,
-  startDate: updatedMedication.startDate || null,
-  endDate: updatedMedication.endDate || null,
-  prescribingDoctor: updatedMedication.prescribingDoctor,
-  image: updatedMedication.image?.type === "upload"
-    ? updatedMedication.image.data
-    : JSON.stringify(updatedMedication.image)
-};
-
-  try {
-    const response = await fetch(`/api/Medicines/${m.id}`, {
-      method: "PUT",
-      credentials: "same-origin",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(payload)
-    });
-
-    if (!response.ok) {
-      throw new Error(`Unable to update medication (${response.status}).`);
-    }
-
-    await loadMedications();
-
-    detailsEditing = false;
-    detailsOriginal = null;
-
-    detailsRender();
-
-    alert("Medication updated successfully!");
-
-  } catch (error) {
-    console.error("Error updating medication:", error);
-    alert("Unable to update medication. Please try again.");
-  }
-});
-
- document.getElementById('details-delete')?.addEventListener('click',()=>detailsShowDeleteDialog(m));
-document.getElementById('details-status').onclick = async () => {
-
-  const newStatus =
-    m.status === "inactive" ? "active" : "inactive";
-
-  const reminderDate =
-    m.startDate || new Date().toISOString().slice(0, 10);
-
-  const firstReminder =
-    m.reminderTimes?.[0] || "00:00";
-
+  
   const payload = {
-    name: m.name,
-    dosage: m.doseAmount,
-    instructions: m.instructions,
+    name: updatedMedication.name,
+    dosage: updatedMedication.doseAmount,
+    instructions: updatedMedication.instructions,
     reminderTime: `${reminderDate}T${firstReminder}:00`,
-    isActive: newStatus === "active",
-    strength: m.strength,
-    form: m.form,
-    doseAmount: m.doseAmount,
-    quantityAvailable: m.quantityAvailable === ""
+    isActive: updatedMedication.status !== "inactive",
+    strength: updatedMedication.strength,
+    form: updatedMedication.form,
+    doseAmount: updatedMedication.doseAmount,
+    quantityAvailable: updatedMedication.quantityAvailable === ""
       ? null
-      : Number(m.quantityAvailable),
-    scheduleType: m.scheduleType,
-    frequency: m.frequency,
-    takeEvery: m.takeEvery
-      ? Number.parseInt(m.takeEvery, 10)
+      : Number(updatedMedication.quantityAvailable),
+    scheduleType: updatedMedication.scheduleType,
+    frequency: updatedMedication.frequency,
+    takeEvery: updatedMedication.takeEvery
+      ? Number.parseInt(updatedMedication.takeEvery, 10)
       : null,
-    reminderTimes: m.reminderTimes || [],
-    startDate: m.startDate || null,
-    endDate: m.endDate || null,
-    prescribingDoctor: m.prescribingDoctor,
-    image: m.image?.type === "upload"
-      ? m.image.data
-      : JSON.stringify(m.image)
+    reminderTimes: updatedMedication.reminderTimes,
+    startDate: updatedMedication.startDate || null,
+    endDate: updatedMedication.endDate || null,
+    prescribingDoctor: updatedMedication.prescribingDoctor,
+    image: updatedMedication.image?.type === "upload"
+      ? updatedMedication.image.data
+      : JSON.stringify(updatedMedication.image)
   };
 
-  try {
-    const response = await fetch(`/api/Medicines/${m.id}`, {
-      method: "PUT",
-      credentials: "same-origin",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(payload)
-    });
+    try {
+      const response = await fetch(`/api/Medicines/${m.id}`, {
+        method: "PUT",
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      if (!response.ok) {
+        throw new Error(`Unable to update medication (${response.status}).`);
+      }
+
+      await loadMedications();
+
+      detailsEditing = false;
+      detailsOriginal = null;
+
+      detailsRender();
+
+      alert("Medication updated successfully!");
+
+    } catch (error) {
+      console.error("Error updating medication:", error);
+      alert("Unable to update medication. Please try again.");
+    }
+  });
+
+  document.getElementById('details-delete')?.addEventListener('click',()=>detailsShowDeleteDialog(m));
+  document.getElementById('details-status').onclick = async () => {
+
+    const newStatus =
+      m.status === "inactive" ? "active" : "inactive";
+
+    const reminderDate =
+      m.startDate || new Date().toISOString().slice(0, 10);
+
+    const firstReminder =
+      m.reminderTimes?.[0] || "00:00";
+
+    const payload = {
+      name: m.name,
+      dosage: m.doseAmount,
+      instructions: m.instructions,
+      reminderTime: `${reminderDate}T${firstReminder}:00`,
+      isActive: newStatus === "active",
+      strength: m.strength,
+      form: m.form,
+      doseAmount: m.doseAmount,
+      quantityAvailable: m.quantityAvailable === ""
+        ? null
+        : Number(m.quantityAvailable),
+      scheduleType: m.scheduleType,
+      frequency: m.frequency,
+      takeEvery: m.takeEvery
+        ? Number.parseInt(m.takeEvery, 10)
+        : null,
+      reminderTimes: m.reminderTimes || [],
+      startDate: m.startDate || null,
+      endDate: m.endDate || null,
+      prescribingDoctor: m.prescribingDoctor,
+      image: m.image?.type === "upload"
+        ? m.image.data
+        : JSON.stringify(m.image)
+    };
+
+    try {
+      const response = await fetch(`/api/Medicines/${m.id}`, {
+        method: "PUT",
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
 
     if (!response.ok) {
       throw new Error(`Unable to update status (${response.status}).`);

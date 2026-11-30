@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MediSyncApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ab18ed520b68c62d301e2d99780856462b6aa42c")]
 [assembly: System.Reflection.AssemblyProductAttribute("MediSyncApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MediSyncApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
