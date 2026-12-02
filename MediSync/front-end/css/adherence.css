@@ -118,7 +118,8 @@
 .report-cards-container {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2px;
+  gap: 8px;
+  margin-bottom: 18px;
 }
 
 .report-card {
@@ -233,7 +234,7 @@
 }
 
 .rdh-overlay-opener:hover {
-  color: var(--color-accent);
+  opacity: 80%;
 }
 
 .dose-history-list {

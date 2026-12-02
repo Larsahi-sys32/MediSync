@@ -144,7 +144,7 @@
 }
 
 .details-link:hover {
-  color: var(--color-accent);
+  opacity: 80%;
 }
 
 .details-link span {

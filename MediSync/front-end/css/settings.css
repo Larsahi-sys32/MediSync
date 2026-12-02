@@ -636,3 +636,417 @@
     transition: none;
   }
 }
+
+
+/* ========================================
+   SETTINGS SUBPAGE
+======================================== */
+
+/* SUBPAGE NAVIGATION */
+
+.settings-subpage-top {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.settings-subpage-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 7px 14px;
+  gap: 9px;
+
+  background: transparent;
+  border: 1px solid var(--color-line-lowopac);
+  border-radius: 8px;
+
+  color: var(--color-primary);
+  font-family: "Inter", sans-serif;
+  font-size: var(--text-sm);
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.settings-subpage-back:hover {
+  background: var(--color-secondary-surface);
+  border-color: var(--color-primary);
+}
+
+/* SUBPAGE HEADING */
+
+.settings-content > section.settings-subpage .settings-subpage-heading {
+  width: 100%;
+  margin-bottom: 28px;
+}
+
+.settings-content > section.settings-subpage h1.settings-subpage-title {
+  margin: 0 0 8px;
+
+  color: var(--color-line-solid);
+  font-family: "Manrope", sans-serif;
+  font-size: var(--text-2xl);
+  font-weight: 500;
+}
+
+.settings-content > section.settings-subpage p.settings-subpage-description {
+  margin: 0;
+
+  color: var(--color-line-muted);
+  font-size: var(--text-sm);
+}
+
+/* ========================================
+   CHANGE PASSWORD
+======================================== */
+
+.settings-subpage-body {
+  width: 100%;
+}
+
+.settings-subpage-body .settings-field {
+  width: 100%;
+  margin: 0 auto 22px;
+}
+
+.settings-subpage-body .settings-field label {
+  display: block;
+  margin-bottom: 8px;
+
+  color: var(--color-line-solid);
+  font-family: "Manrope", sans-serif;
+  font-size: var(--text-base);
+  font-weight: 500;
+}
+
+.settings-subpage-body .settings-field input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+
+  background: var(--color-contrast-inverse);
+  border: 1px solid var(--color-line-lowopac);
+  border-radius: 8px;
+
+  color: var(--color-line-solid);
+  font: inherit;
+}
+
+.settings-subpage-body .settings-field input:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.settings-subpage-body .settings-field-error {
+  margin: 6px 0 0;
+  color: var(--color-danger);
+  font-size: var(--text-xs);
+}
+
+.settings-subpage-actions {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  margin: 28px auto 0;
+}
+
+.settings-subpage-actions button {
+  min-height: 44px;
+  padding: 9px 24px;
+
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: 100px;
+
+  color: var(--color-contrast-inverse);
+  font: inherit;
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.settings-subpage-actions button:hover {
+  background: var(--color-primary-hover);
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+  .settings-subpage-body .settings-field {
+    margin-bottom: 18px;
+  }
+
+  .settings-subpage-actions {
+    margin-top: 24px;
+  }
+}
+
+
+/* ========================================
+   TWO-FACTOR AUTHENTICATION
+======================================== */
+
+.settings-subpage-body .settings-row {
+  width: 100%;
+}
+
+.settings-subpage-body .settings-row .rs-action-button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  min-width: 42px;
+  min-height: 42px;
+  padding: 6px 10px;
+
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  color: var(--color-primary);
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.settings-subpage-body .settings-row .rs-action-button:hover {
+  background: var(--color-primary-surface);
+  border-color: var(--color-line-lowopac);
+}
+
+@media (max-width: 760px) {
+  .settings-subpage-body .settings-row {
+    gap: 14px;
+  }
+}
+
+/* ========================================
+   ACCOUNT MANAGEMENT MODALS
+======================================== */
+
+.settings-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+
+  background: var(--color-dark-hover);
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s ease;
+}
+
+.settings-modal-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.settings-modal {
+  width: min(480px, 100%);
+  padding: 26px;
+
+  background: var(--color-contrast-inverse);
+  border: 1px solid var(--color-line-lowopac);
+  border-radius: 14px;
+  color: var(--color-line-solid);
+}
+
+/* MODAL HEADER */
+
+.settings-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.settings-modal-header h2 {
+  margin: 0 0 6px;
+  font-family: "Manrope", sans-serif;
+  font-size: var(--text-xl);
+  font-weight: 500;
+}
+
+.settings-modal-header p {
+  margin: 0;
+  color: var(--color-line-muted);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.settings-modal-close {
+  flex: 0 0 auto;
+  background: transparent;
+  border: 0;
+  color: var(--color-line-muted);
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* MODAL BODY */
+
+.settings-modal-body {
+  width: 100%;
+}
+
+.settings-modal-note {
+  margin: 0 0 22px;
+  color: var(--color-line-muted);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.settings-modal-body .settings-field {
+  margin-bottom: 0;
+}
+
+.settings-modal-body .settings-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  margin-top: 8px;
+
+  background: var(--color-contrast-inverse);
+  border: 1px solid var(--color-line-lowopac);
+  border-radius: 8px;
+
+  color: var(--color-line-solid);
+  font: inherit;
+}
+
+/* MODAL FOOTER */
+
+.settings-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 26px;
+  gap: 10px;
+}
+
+.settings-modal-footer button {
+  min-height: 42px;
+  padding: 8px 18px;
+
+  border: 1px solid transparent;
+  border-radius: 100px;
+
+  font: inherit;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.settings-modal-secondary {
+  background: transparent;
+  border-color: var(--color-line-lowopac) !important;
+  color: var(--color-primary);
+}
+
+.settings-modal-secondary:hover {
+  background: var(--color-secondary-surface);
+}
+
+.settings-modal-primary {
+  background: var(--color-primary);
+  color: var(--color-contrast-inverse);
+}
+
+.settings-modal-primary:hover {
+  background: var(--color-primary-hover);
+}
+
+.settings-modal-primary.is-danger {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.settings-modal-primary.is-danger:hover {
+  opacity: 0.9;
+}
+
+.settings-modal-footer button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.settings-modal-success {
+  margin: 0 0 12px;
+  color: var(--color-primary);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+/* ========================================
+   ACCOUNT MANAGEMENT ACTION BUTTONS
+======================================== */
+
+.settings-subpage-body .settings-row .rs-action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 116px;
+  min-width: 116px;
+  min-height: 42px;
+  padding: 8px 12px;
+  gap: 9px;
+
+  font-family: "Inter", sans-serif;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.settings-subpage-body .settings-row .rs-action-button.is-danger {
+  color: var(--color-danger);
+}
+
+.settings-subpage-body .settings-row .rs-action-button.is-danger:hover {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  color: var(--color-contrast-inverse);
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+  .settings-modal-overlay {
+    padding: 16px;
+  }
+
+  .settings-modal {
+    padding: 22px 18px;
+  }
+
+  .settings-modal-footer {
+    gap: 8px;
+  }
+
+  .settings-subpage-body .settings-row .rs-action-button {
+    flex-basis: 108px;
+    min-width: 108px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-modal-overlay,
+  .settings-modal-footer button,
+  .settings-subpage-body .settings-row .rs-action-button {
+    transition: none;
+  }
+}

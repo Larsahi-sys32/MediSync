@@ -22,6 +22,7 @@
   --color-danger: #B84F68;
   --color-warning: #C18D36;
 
+  --color-white-shadow: rgba(255, 255, 255, 0.9);
   --color-light-hover: rgba(255, 255, 255, 0.4);
   --color-dark-hover: rgba(0, 0, 0, 0.2);
   --color-primary-hover: #143B5B;
@@ -48,6 +49,7 @@
     --color-danger: #E47D91;
     --color-warning: #E4B85F;
 
+    --color-white-shadow: rgba(255, 255, 255, 0.12);
     /* Hover Colors */
     --color-light-hover: rgba(255, 255, 255, 0.12);
     --color-dark-hover: rgba(0, 0, 0, 0.3);
@@ -245,6 +247,9 @@ button {
   font-size: 25px;
 }
 
+.notification-button:hover{
+  opacity: 75%;
+}
 /* ========================================
    PROFILE SELECTOR
 ======================================== */
@@ -337,6 +342,10 @@ button {
 
 .profile-selector[open] .dropdown-arrow {
   transform: rotate(180deg);
+}
+
+.profile-selector-button:hover{
+  background-color: var(--color-secondary);
 }
 
 /* ========================================
