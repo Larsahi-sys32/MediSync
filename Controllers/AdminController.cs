@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Security.Claims;
+using System.Text.RegularExpressions;
 using MediSyncApi.Data;
 using MediSyncApi.DTOs;
 using MediSyncApi.Models;
@@ -28,6 +29,12 @@ public class AdminController : ControllerBase
     private readonly IWebHostEnvironment _environment;
     private readonly PasswordHasher<User> _passwordHasher = new();
 
+    // The only User ID format the admin login accepts: ADMIN-### (the same ID
+    // the dashboard shows: "ADMIN-" + the account's ID number, at least 3 digits).
+    private static readonly Regex AdminUserIdPattern = new(
+        @"^ADMIN-(\d{3,9})$",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
     public AdminController(
         MediSyncContext context,
         IWebHostEnvironment environment)
@@ -41,16 +48,28 @@ public class AdminController : ControllerBase
     // ------------------------------------------------------------
 
     // POST: api/Admin/login
-    // Same email + password as the user login, but only Admin accounts get in
-    // and no session is created for anyone else.
+    // Signs in with an ADMIN-### User ID and a password. Emails (Gmail etc.)
+    // are not accepted here. Only Admin accounts get in and no session is
+    // created for anyone else.
     [HttpPost("login")]
     [AllowAnonymous]
     public async Task<IActionResult> Login(AdminLoginDto dto)
     {
-        var userId = dto.UserId.Trim().ToLowerInvariant();
+        var match = AdminUserIdPattern.Match(dto.UserId.Trim());
+
+        if (!match.Success)
+        {
+            return BadRequest(new
+            {
+                message = "User ID must be in the format ADMIN-### " +
+                          "(for example, ADMIN-001)."
+            });
+        }
+
+        var adminId = int.Parse(match.Groups[1].Value);
 
         var user = await _context.Users
-            .FirstOrDefaultAsync(u => u.Email == userId);
+            .FirstOrDefaultAsync(u => u.Id == adminId && u.Role == "Admin");
 
         // One message for every failure, so the form never reveals
         // which User IDs exist or which ones are admins.

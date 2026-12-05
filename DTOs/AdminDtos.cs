@@ -4,7 +4,7 @@ namespace MediSyncApi.DTOs;
 
 public class AdminLoginDto
 {
-    // The admin User ID. This can be an email or a simple name like "admin123".
+    // The admin User ID in the format ADMIN-### (for example, ADMIN-001).
     [Required]
     public string UserId { get; set; } = string.Empty;
 

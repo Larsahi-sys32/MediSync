@@ -1,0 +1,149 @@
+/* ========================================
+   ADMIN LOGIN PAGE
+   Same layout and sizes as the user login page (global.css + index.css),
+   but with the dark navy theme. Only the colors and the top bar are
+   different, so the two pages stay consistent.
+======================================== */
+
+body.admin-login {
+  /* index.css reads these colors, so changing them re-colors the page */
+  --auth-navy: #ffffff;
+  --auth-eyebrow: #83add4;
+  --auth-body-text: #d3dfea;
+  --auth-label: #ffffff;
+  --auth-field-bg: #0d2136;
+  --auth-field-border: rgba(255, 255, 255, 0.7);
+
+  background: #1b4b72;
+}
+
+.admin-login .global-page {
+  background: #1b4b72;
+}
+
+/* ----- Top bar: white logo block + stripes on the navy page ----- */
+
+.admin-login .topbar {
+  overflow: hidden;
+  border: none;
+  box-shadow: none;
+  background: #1b4b72;
+}
+
+.admin-login .topbar-art {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 690 71' preserveAspectRatio='none'%3E%3Cpolygon points='0,0 490,0 456,71 0,71' fill='%23ffffff'/%3E%3Cpolygon points='490,0 553,0 520,71 456,71' fill='%23c4d9ea'/%3E%3Cpolygon points='553,0 620,0 585,71 520,71' fill='%2385afd2'/%3E%3Cpolygon points='620,0 688,0 650,71 585,71' fill='%234a7ba7'/%3E%3Cline x1='390' y1='0' x2='390' y2='71' stroke='%23dfe6ec' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left top;
+  background-size: 690px 100%;
+
+  pointer-events: none;
+}
+
+.admin-login .topbar-logo,
+.admin-login .topbar-actions {
+  position: relative;
+  z-index: 1;
+}
+
+.admin-login .topbar-logo {
+  flex: 0 0 auto;
+  width: auto;
+  background: transparent;
+}
+
+.admin-login .brand {
+  color: var(--color-primary);
+}
+
+.admin-login .topbar-actions {
+  flex: 1;
+  width: auto;
+  background: none;
+}
+
+/* ----- Form ----- */
+
+#admin-form {
+  padding-top: 20px;
+}
+
+/* One tab only ("Admin Login"), so it fills the whole tab bar */
+.admin-login .auth-tabs {
+  grid-template-columns: 1fr;
+  background: rgba(13, 33, 54, 0.45);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.admin-login .admin-tabs .auth-tab {
+  display: grid;
+  place-items: center;
+
+  background: #0d2136;
+  border-color: rgba(255, 255, 255, 0.85);
+  color: #ffffff;
+  cursor: default;
+}
+
+.admin-login .field input {
+  color: #ffffff;
+}
+
+.admin-login .field input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.admin-login .field input:focus {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(133, 175, 210, 0.45);
+}
+
+.admin-login .form-error {
+  color: #ffb3c1;
+}
+
+/* Only the "Forgot Password?" link is in this row, so keep it on the right
+   like the user login page */
+.admin-login .password-actions-row {
+  justify-content: flex-end;
+}
+
+.admin-login .submit-button {
+  background: #ffffff;
+  color: #1b4b72;
+}
+
+.admin-login .submit-button:not(:disabled):hover {
+  background: #c4d9ea;
+}
+
+.admin-login .submit-button:disabled {
+  background: #ffffff;
+  opacity: 0.7;
+}
+
+/* "Back to User Login" link under the Login button */
+.admin-back-row {
+  display: flex;
+  justify-content: center;
+
+  margin-top: 18px;
+
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+}
+
+.admin-back-row a {
+  color: var(--auth-navy);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.admin-back-row a:hover {
+  opacity: 0.78;
+}

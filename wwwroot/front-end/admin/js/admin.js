@@ -8,6 +8,10 @@ const { apiFetch } = window.MediSyncAdmin;
 
 const DASHBOARD_PAGE = window.MediSyncAdmin.ADMIN_ROOT + "/html/dashboard.html";
 
+// The only User ID format accepted: ADMIN-### (for example, ADMIN-001).
+// Emails such as Gmail addresses are not allowed here.
+const ADMIN_ID_PATTERN = /^ADMIN-\d{3,9}$/i;
+
 // Show / hide password
 document.querySelectorAll(".eye-toggle").forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -16,8 +20,8 @@ document.querySelectorAll(".eye-toggle").forEach((btn) => {
     const show = input.type === "password";
 
     input.type = show ? "text" : "password";
-    icon.classList.toggle("fa-eye", show);
-    icon.classList.toggle("fa-eye-slash", !show);
+    icon.classList.toggle("fa-eye", !show);
+    icon.classList.toggle("fa-eye-slash", show);
     btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
   });
 });
@@ -46,6 +50,12 @@ form.addEventListener("submit", async (e) => {
     return;
   }
 
+  if (!ADMIN_ID_PATTERN.test(userId)) {
+    errorEl.textContent =
+      "User ID must be in the format ADMIN-### (for example, ADMIN-001).";
+    return;
+  }
+
   submitButton.disabled = true;
   submitButton.textContent = "Logging in...";
 
@@ -53,7 +63,7 @@ form.addEventListener("submit", async (e) => {
     await apiFetch("/api/Admin/login", {
       method: "POST",
       allowUnauthorized: true,
-      body: JSON.stringify({ userId, password: password.value })
+      body: JSON.stringify({ userId: userId.toUpperCase(), password: password.value })
     });
 
     window.location.href = DASHBOARD_PAGE;
