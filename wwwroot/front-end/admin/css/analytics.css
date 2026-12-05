@@ -1,0 +1,320 @@
+/* =========================================
+   MEDISYNC ADMIN - ANALYTICS WITH AI REVIEW
+   Blue and White Theme
+   Fonts: Poppins (headings), Manrope (labels,
+   numbers, buttons), Inter (body text)
+========================================= */
+
+
+/* =========================================
+   1. ANALYTICS VARIABLES
+   (Colors come from :root in admindashboard.css)
+========================================= */
+
+.analytics-page {
+    --an-font-heading: "Poppins", "Segoe UI", Arial, sans-serif;
+    --an-font-label: "Manrope", "Segoe UI", Arial, sans-serif;
+    --an-font-body: "Inter", "Segoe UI", Arial, sans-serif;
+
+    width: 100%;
+
+    color: var(--text-dark);
+    font-family: var(--an-font-body);
+}
+
+
+/* =========================================
+   2. PAGE HEADING
+========================================= */
+
+.analytics-page .page-heading h1 {
+    font-family: var(--an-font-heading);
+    font-weight: 700;
+}
+
+.analytics-page .page-subtitle {
+    font-family: var(--an-font-body);
+}
+
+
+/* =========================================
+   3. CARD HEADINGS
+========================================= */
+
+.analytics-page .card-heading h2 {
+    font-family: var(--an-font-heading);
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.analytics-page .card-heading p {
+    font-family: var(--an-font-body);
+}
+
+
+/* LABEL CHIPS (10 / 100 Active Today, 78% Taken, etc.) */
+
+.an-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 9px 13px;
+
+    background: var(--primary-light);
+    color: var(--primary);
+
+    border-radius: 9px;
+
+    font-family: var(--an-font-label);
+    font-size: 12px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   4. CHART GRID
+========================================= */
+
+.an-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+
+    margin-bottom: 25px;
+}
+
+.an-card {
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+.an-chart {
+    position: relative;
+
+    width: 100%;
+    height: 290px;
+}
+
+.an-chart-error {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 20px;
+    padding: 14px 18px;
+
+    background: var(--danger-bg);
+    color: var(--danger);
+
+    border: 1px solid #F2DADA;
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.an-chart-error[hidden] {
+    display: none;
+}
+
+
+/* =========================================
+   5. UNIVERSAL AI DATA REVIEW
+========================================= */
+
+.an-ai-card {
+    border-top: 4px solid var(--primary);
+}
+
+.an-ai-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 7px;
+}
+
+.an-ai-title i {
+    color: var(--primary);
+    font-size: 21px;
+}
+
+.an-ai-title h2 {
+    margin-bottom: 0;
+}
+
+.an-model-chip {
+    align-self: flex-start;
+}
+
+.an-generate-btn {
+    font-family: var(--an-font-label);
+    font-weight: 700;
+}
+
+.an-generate-btn:disabled {
+    opacity: 0.75;
+    cursor: not-allowed;
+}
+
+.an-generate-btn:disabled:hover {
+    background: var(--primary);
+}
+
+
+/* AI RESULT BOX */
+
+.an-ai-result {
+    margin-top: 22px;
+    padding: 22px;
+
+    background: #F1F7FB;
+
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+.an-ai-result[hidden] {
+    display: none;
+}
+
+.an-ai-result-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 8px 15px;
+
+    margin-bottom: 6px;
+}
+
+.an-ai-result-heading h3 {
+    color: var(--primary);
+
+    font-family: var(--an-font-heading);
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.an-ai-time {
+    color: var(--text-light);
+
+    font-family: var(--an-font-label);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.an-ai-section {
+    padding: 14px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.an-ai-section:last-of-type {
+    border-bottom: none;
+}
+
+.an-ai-section h4 {
+    margin-bottom: 6px;
+
+    color: var(--primary);
+
+    font-family: var(--an-font-label);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.an-ai-section p {
+    margin-bottom: 6px;
+
+    color: var(--text-medium);
+
+    font-family: var(--an-font-body);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.an-ai-section p:last-child {
+    margin-bottom: 0;
+}
+
+.an-ai-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+
+    margin-top: 6px;
+    padding-top: 14px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--text-light);
+
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.an-ai-note i {
+    margin-top: 2px;
+}
+
+
+/* =========================================
+   6. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .an-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .an-chart {
+        height: 270px;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .analytics-page .card-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .analytics-page .page-heading h1 {
+        font-size: 27px;
+    }
+
+    .an-chart {
+        height: 245px;
+    }
+
+    .an-ai-result {
+        padding: 17px;
+    }
+
+    .an-generate-btn {
+        width: 100%;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .analytics-page .page-heading h1 {
+        font-size: 24px;
+    }
+
+    .an-chart {
+        height: 230px;
+    }
+
+}

@@ -1,0 +1,634 @@
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\appsettings.Development.json
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\appsettings.json
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\MediSyncApi.staticwebassets.runtime.json
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\MediSyncApi.staticwebassets.endpoints.json
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\MediSyncApi.exe
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\MediSyncApi.deps.json
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\MediSyncApi.runtimeconfig.json
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\MediSyncApi.runtimeconfig.dev.json
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\MediSyncApi.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\MediSyncApi.pdb
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\Humanizer.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.AspNetCore.OpenApi.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.Bcl.Cryptography.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.Build.Framework.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.CodeAnalysis.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.CodeAnalysis.CSharp.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.CodeAnalysis.Workspaces.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.CodeAnalysis.ExternalAccess.RazorCompiler.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.Contracts.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.Data.Sqlite.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.EntityFrameworkCore.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.EntityFrameworkCore.Design.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.EntityFrameworkCore.Relational.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.EntityFrameworkCore.Sqlite.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.Extensions.DependencyModel.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.IdentityModel.Logging.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.IdentityModel.Protocols.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.IdentityModel.Tokens.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.NET.StringTools.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.OpenApi.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.VisualStudio.SolutionPersistence.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\Mono.TextTemplating.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\SQLitePCLRaw.batteries_v2.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\SQLitePCLRaw.core.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\SQLitePCLRaw.provider.e_sqlite3.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\System.CodeDom.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\System.Composition.AttributedModel.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\System.Composition.Convention.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\System.Composition.Hosting.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\System.Composition.Runtime.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\System.Composition.TypedParts.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\cs\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\de\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\es\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\fr\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\it\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\ja\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\ko\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\pl\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\ru\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\tr\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\cs\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\de\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\es\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\fr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\it\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\ja\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\ko\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\pl\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\pt-BR\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\ru\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\tr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\cs\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\de\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\es\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\fr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\it\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\ja\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\ko\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\pl\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\ru\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\cs\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\de\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\es\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\fr\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\it\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\ja\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\ko\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\pl\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\ru\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\android-arm\native\libe_sqlite3.so
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\android-arm64\native\libe_sqlite3.so
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\android-x64\native\libe_sqlite3.so
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\android-x86\native\libe_sqlite3.so
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\browser-wasm\nativeassets\net9.0\e_sqlite3.a
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\ios-arm\native\e_sqlite3.a
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\ios-arm64\native\e_sqlite3.a
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\iossimulator-arm64\native\e_sqlite3.a
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\iossimulator-x64\native\e_sqlite3.a
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\linux-arm\native\libe_sqlite3.so
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\linux-arm64\native\libe_sqlite3.so
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\linux-armel\native\libe_sqlite3.so
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\linux-mips64\native\libe_sqlite3.so
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\linux-musl-arm\native\libe_sqlite3.so
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\linux-musl-arm64\native\libe_sqlite3.so
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\linux-musl-riscv64\native\libe_sqlite3.so
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\linux-musl-s390x\native\libe_sqlite3.so
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\linux-musl-x64\native\libe_sqlite3.so
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\linux-ppc64le\native\libe_sqlite3.so
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\linux-riscv64\native\libe_sqlite3.so
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\linux-s390x\native\libe_sqlite3.so
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\linux-x64\native\libe_sqlite3.so
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\linux-x86\native\libe_sqlite3.so
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\maccatalyst-arm64\native\libe_sqlite3.dylib
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\maccatalyst-x64\native\libe_sqlite3.dylib
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\osx-arm64\native\libe_sqlite3.dylib
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\osx-x64\native\libe_sqlite3.dylib
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\win-arm64\native\e_sqlite3.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\win-x64\native\e_sqlite3.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\win-x86\native\e_sqlite3.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\MediSyncApi.csproj.AssemblyReference.cache
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.lib.module.js
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.js
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.Config.js
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\HotReload\browser-tools-key.public.json
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\HotReload\browser-tools-key.private.json
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\rpswa.dswa.cache.json
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\MediSyncApi.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\MediSyncApi.AssemblyInfoInputs.cache
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\MediSyncApi.AssemblyInfo.cs
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\MediSyncApi.csproj.CoreCompileInputs.cache
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\MediSyncApi.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\MediSyncApi.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\rjimswa.dswa.cache.json
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\rjsmrazor.dswa.cache.json
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\rjsmcshtml.dswa.cache.json
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\jsmodules\jsmodules.build.manifest.json
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\scopedcss\scopedcss.cache
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\scopedcss\bundle\MediSyncApi.styles.css
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\yhqmge1dtk-{0}-tchfgznwy8-tchfgznwy8.gz
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\7xtz5popur-{0}-xg80xj6g7f-xg80xj6g7f.gz
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\ryqthvirv0-{0}-v1vy2to33n-v1vy2to33n.gz
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\5hzs38koxx-{0}-ysew0n4kjn-ysew0n4kjn.gz
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\staticwebassets.build.json
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\staticwebassets.build.json.cache
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\staticwebassets.development.json
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\staticwebassets.build.endpoints.json
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\swae.build.ex.cache
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\MediSync.BDFF5F27.Up2Date
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\MediSyncApi.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\refint\MediSyncApi.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\MediSyncApi.pdb
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\MediSyncApi.genruntimeconfig.cache
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\ref\MediSyncApi.dll
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\6t0t1klcj3-{0}-ucswwlo7wa-ucswwlo7wa.gz
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\s8gobpyxfg-{0}-97h1x9bpuo-97h1x9bpuo.gz
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\iee836r9md-{0}-4s8smlugl9-4s8smlugl9.gz
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\hkk8g3dmqa-{0}-zscsjhzqdq-zscsjhzqdq.gz
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\uz02504nbr-{0}-0nninfvevt-0nninfvevt.gz
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\eo60ojrx0x-{0}-s6ddpjve4r-s6ddpjve4r.gz
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\6a36qjqpyb-{0}-5ipweew5fc-5ipweew5fc.gz
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\1bpfutb8yp-{0}-s4yuhcekr9-s4yuhcekr9.gz
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\lcaqvvye7d-{0}-00xuj6liqk-00xuj6liqk.gz
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\gefvf0akxh-{0}-xpooh21y41-xpooh21y41.gz
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\3oabq78cy7-{0}-7rrjfckry4-7rrjfckry4.gz
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\61lb8tiosf-{0}-l3iwh0ms0g-l3iwh0ms0g.gz
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\0xxdkm8331-{0}-ybh93sdfrz-ybh93sdfrz.gz
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\q2r0atlp42-{0}-oyg9b3d3v2-oyg9b3d3v2.gz
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\012lsxjusk-{0}-ni8puui0cn-ni8puui0cn.gz
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\3lazenaopg-{0}-iacvb1hyow-iacvb1hyow.gz
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\8pr908au9z-{0}-dmfe189933-dmfe189933.gz
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\r5t7l29rdr-{0}-pel3206lwo-pel3206lwo.gz
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\zdim6e8x55-{0}-yhxdtb6533-yhxdtb6533.gz
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\MediSyncApi.sourcelink.json
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\h0og0uayqj-{0}-pnzaxxwywq-pnzaxxwywq.gz
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\yagmpiaw2w-{0}-82qxyjifcn-82qxyjifcn.gz
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\9yge6z6aql-{0}-4dmpgvatrm-4dmpgvatrm.gz
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\1ehtzjhdxm-{0}-9v1jf341rs-9v1jf341rs.gz
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\f4dny8ho9u-{0}-iyfz7u0lau-iyfz7u0lau.gz
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\ugjyjt75bh-{0}-vlf1fix5bs-vlf1fix5bs.gz
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\3icr0b5e48-{0}-l8sflxu0wa-l8sflxu0wa.gz
+C:\Users\Desktop\Documents\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\rpe7ysuecx-{0}-5m1m1a3n6y-5m1m1a3n6y.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\appsettings.Development.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\appsettings.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\MediSyncApi.staticwebassets.runtime.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\MediSyncApi.staticwebassets.endpoints.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\MediSyncApi.exe
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\MediSyncApi.deps.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\MediSyncApi.runtimeconfig.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\MediSyncApi.runtimeconfig.dev.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\MediSyncApi.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\MediSyncApi.pdb
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\Humanizer.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.AspNetCore.OpenApi.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.Bcl.Cryptography.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.Build.Framework.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.CodeAnalysis.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.CodeAnalysis.CSharp.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.CodeAnalysis.Workspaces.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.CodeAnalysis.ExternalAccess.RazorCompiler.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.Contracts.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.Data.Sqlite.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.EntityFrameworkCore.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.EntityFrameworkCore.Design.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.EntityFrameworkCore.Relational.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.EntityFrameworkCore.Sqlite.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.Extensions.DependencyModel.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.IdentityModel.Logging.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.IdentityModel.Protocols.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.IdentityModel.Tokens.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.NET.StringTools.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.OpenApi.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\Microsoft.VisualStudio.SolutionPersistence.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\Mono.TextTemplating.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\SQLitePCLRaw.batteries_v2.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\SQLitePCLRaw.core.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\SQLitePCLRaw.provider.e_sqlite3.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\System.CodeDom.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\System.Composition.AttributedModel.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\System.Composition.Convention.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\System.Composition.Hosting.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\System.Composition.Runtime.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\System.Composition.TypedParts.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\cs\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\de\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\es\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\fr\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\it\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\ja\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\ko\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\pl\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\ru\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\tr\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\cs\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\de\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\es\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\fr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\it\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\ja\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\ko\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\pl\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\pt-BR\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\ru\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\tr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\cs\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\de\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\es\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\fr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\it\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\ja\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\ko\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\pl\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\ru\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\cs\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\de\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\es\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\fr\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\it\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\ja\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\ko\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\pl\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\ru\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\android-arm\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\android-arm64\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\android-x64\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\android-x86\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\browser-wasm\nativeassets\net9.0\e_sqlite3.a
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\ios-arm\native\e_sqlite3.a
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\ios-arm64\native\e_sqlite3.a
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\iossimulator-arm64\native\e_sqlite3.a
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\iossimulator-x64\native\e_sqlite3.a
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\linux-arm\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\linux-arm64\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\linux-armel\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\linux-mips64\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\linux-musl-arm\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\linux-musl-arm64\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\linux-musl-riscv64\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\linux-musl-s390x\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\linux-musl-x64\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\linux-ppc64le\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\linux-riscv64\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\linux-s390x\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\linux-x64\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\linux-x86\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\maccatalyst-arm64\native\libe_sqlite3.dylib
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\maccatalyst-x64\native\libe_sqlite3.dylib
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\osx-arm64\native\libe_sqlite3.dylib
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\osx-x64\native\libe_sqlite3.dylib
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\win-arm64\native\e_sqlite3.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\win-x64\native\e_sqlite3.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\bin\Debug\net11.0\runtimes\win-x86\native\e_sqlite3.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\MediSyncApi.csproj.AssemblyReference.cache
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.lib.module.js
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.js
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.Config.js
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\HotReload\browser-tools-key.public.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\HotReload\browser-tools-key.private.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\rpswa.dswa.cache.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\MediSyncApi.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\MediSyncApi.AssemblyInfoInputs.cache
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\MediSyncApi.AssemblyInfo.cs
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\MediSyncApi.csproj.CoreCompileInputs.cache
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\MediSyncApi.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\MediSyncApi.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\rjimswa.dswa.cache.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\rjsmrazor.dswa.cache.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\rjsmcshtml.dswa.cache.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\jsmodules\jsmodules.build.manifest.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\scopedcss\scopedcss.cache
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\scopedcss\bundle\MediSyncApi.styles.css
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\yhqmge1dtk-{0}-tchfgznwy8-tchfgznwy8.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\7xtz5popur-{0}-xg80xj6g7f-xg80xj6g7f.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\6t0t1klcj3-{0}-yhobx2g59t-yhobx2g59t.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\s8gobpyxfg-{0}-0g0pycoutk-0g0pycoutk.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\iee836r9md-{0}-9vgjl4jnpx-9vgjl4jnpx.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\hkk8g3dmqa-{0}-j7k32eisfq-j7k32eisfq.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\uz02504nbr-{0}-iszfe2z84j-iszfe2z84j.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\eo60ojrx0x-{0}-s6ddpjve4r-s6ddpjve4r.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\zdim6e8x55-{0}-348r4w6buj-348r4w6buj.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\ugjyjt75bh-{0}-dfsmy2zx2n-dfsmy2zx2n.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\3lazenaopg-{0}-qbx1p3pze0-qbx1p3pze0.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\9yge6z6aql-{0}-wkk6fj74kf-wkk6fj74kf.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\1ehtzjhdxm-{0}-kwtlieuz7c-kwtlieuz7c.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\6a36qjqpyb-{0}-5ipweew5fc-5ipweew5fc.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\1bpfutb8yp-{0}-lm9eij5nya-lm9eij5nya.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\q2r0atlp42-{0}-oyg9b3d3v2-oyg9b3d3v2.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\r5t7l29rdr-{0}-z6c53n9zla-z6c53n9zla.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\lcaqvvye7d-{0}-mhz3odpwao-mhz3odpwao.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\3icr0b5e48-{0}-ccgl2c5ayb-ccgl2c5ayb.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\gefvf0akxh-{0}-oa5a7p25m3-oa5a7p25m3.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\h0og0uayqj-{0}-pjpc4hp2n5-pjpc4hp2n5.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\rpe7ysuecx-{0}-jdn2f5b2bf-jdn2f5b2bf.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\012lsxjusk-{0}-611sr1v616-611sr1v616.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\f4dny8ho9u-{0}-2vix7kjmx5-2vix7kjmx5.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\3oabq78cy7-{0}-bqpdqzlilm-bqpdqzlilm.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\yagmpiaw2w-{0}-iquc93wyk2-iquc93wyk2.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\61lb8tiosf-{0}-6tvn3ybzfj-6tvn3ybzfj.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\0xxdkm8331-{0}-jpobeypldd-jpobeypldd.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\8pr908au9z-{0}-jz0p7h1mit-jz0p7h1mit.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\ryqthvirv0-{0}-v1vy2to33n-v1vy2to33n.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\compressed\5hzs38koxx-{0}-ysew0n4kjn-ysew0n4kjn.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\staticwebassets.build.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\staticwebassets.build.json.cache
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\staticwebassets.development.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\staticwebassets.build.endpoints.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\swae.build.ex.cache
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\MediSync.BDFF5F27.Up2Date
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\MediSyncApi.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\refint\MediSyncApi.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\MediSyncApi.pdb
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\MediSyncApi.genruntimeconfig.cache
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSync\MediSyncApi\obj\Debug\net11.0\ref\MediSyncApi.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\appsettings.Development.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\appsettings.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\MediSyncApi.staticwebassets.runtime.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\MediSyncApi.staticwebassets.endpoints.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\MediSyncApi.exe
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\MediSyncApi.deps.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\MediSyncApi.runtimeconfig.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\MediSyncApi.runtimeconfig.dev.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\MediSyncApi.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\MediSyncApi.pdb
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\Humanizer.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\Microsoft.AspNetCore.OpenApi.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\Microsoft.Bcl.Cryptography.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\Microsoft.Build.Framework.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\Microsoft.CodeAnalysis.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\Microsoft.CodeAnalysis.CSharp.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\Microsoft.CodeAnalysis.Workspaces.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\Microsoft.CodeAnalysis.ExternalAccess.RazorCompiler.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.Contracts.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\Microsoft.Data.Sqlite.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\Microsoft.EntityFrameworkCore.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\Microsoft.EntityFrameworkCore.Design.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\Microsoft.EntityFrameworkCore.Relational.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\Microsoft.EntityFrameworkCore.Sqlite.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\Microsoft.Extensions.DependencyModel.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\Microsoft.IdentityModel.Logging.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\Microsoft.IdentityModel.Protocols.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\Microsoft.IdentityModel.Tokens.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\Microsoft.NET.StringTools.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\Microsoft.OpenApi.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\Microsoft.VisualStudio.SolutionPersistence.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\Mono.TextTemplating.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\SQLitePCLRaw.batteries_v2.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\SQLitePCLRaw.core.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\SQLitePCLRaw.provider.e_sqlite3.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\System.CodeDom.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\System.Composition.AttributedModel.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\System.Composition.Convention.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\System.Composition.Hosting.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\System.Composition.Runtime.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\System.Composition.TypedParts.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\cs\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\de\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\es\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\fr\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\it\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\ja\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\ko\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\pl\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\ru\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\tr\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\cs\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\de\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\es\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\fr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\it\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\ja\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\ko\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\pl\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\pt-BR\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\ru\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\tr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\cs\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\de\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\es\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\fr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\it\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\ja\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\ko\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\pl\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\ru\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\cs\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\de\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\es\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\fr\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\it\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\ja\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\ko\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\pl\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\ru\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\runtimes\android-arm\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\runtimes\android-arm64\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\runtimes\android-x64\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\runtimes\android-x86\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\runtimes\browser-wasm\nativeassets\net9.0\e_sqlite3.a
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\runtimes\ios-arm\native\e_sqlite3.a
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\runtimes\ios-arm64\native\e_sqlite3.a
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\runtimes\iossimulator-arm64\native\e_sqlite3.a
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\runtimes\iossimulator-x64\native\e_sqlite3.a
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\runtimes\linux-arm\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\runtimes\linux-arm64\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\runtimes\linux-armel\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\runtimes\linux-mips64\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\runtimes\linux-musl-arm\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\runtimes\linux-musl-arm64\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\runtimes\linux-musl-riscv64\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\runtimes\linux-musl-s390x\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\runtimes\linux-musl-x64\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\runtimes\linux-ppc64le\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\runtimes\linux-riscv64\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\runtimes\linux-s390x\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\runtimes\linux-x64\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\runtimes\linux-x86\native\libe_sqlite3.so
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\runtimes\maccatalyst-arm64\native\libe_sqlite3.dylib
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\runtimes\maccatalyst-x64\native\libe_sqlite3.dylib
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\runtimes\osx-arm64\native\libe_sqlite3.dylib
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\runtimes\osx-x64\native\libe_sqlite3.dylib
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\runtimes\win-arm64\native\e_sqlite3.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\runtimes\win-x64\native\e_sqlite3.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\bin\Debug\net11.0\runtimes\win-x86\native\e_sqlite3.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\MediSyncApi.csproj.AssemblyReference.cache
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.lib.module.js
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.js
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.Config.js
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\HotReload\browser-tools-key.public.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\HotReload\browser-tools-key.private.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\rpswa.dswa.cache.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\MediSyncApi.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\MediSyncApi.AssemblyInfoInputs.cache
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\MediSyncApi.AssemblyInfo.cs
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\MediSyncApi.csproj.CoreCompileInputs.cache
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\MediSyncApi.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\MediSyncApi.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\rjimswa.dswa.cache.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\rjsmrazor.dswa.cache.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\rjsmcshtml.dswa.cache.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\jsmodules\jsmodules.build.manifest.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\scopedcss\scopedcss.cache
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\scopedcss\bundle\MediSyncApi.styles.css
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\yhqmge1dtk-{0}-tchfgznwy8-tchfgznwy8.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\7xtz5popur-{0}-xg80xj6g7f-xg80xj6g7f.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\6t0t1klcj3-{0}-yhobx2g59t-yhobx2g59t.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\s8gobpyxfg-{0}-0g0pycoutk-0g0pycoutk.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\iee836r9md-{0}-9vgjl4jnpx-9vgjl4jnpx.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\hkk8g3dmqa-{0}-j7k32eisfq-j7k32eisfq.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\uz02504nbr-{0}-t6t7rovh8o-t6t7rovh8o.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\eo60ojrx0x-{0}-s6ddpjve4r-s6ddpjve4r.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\zdim6e8x55-{0}-348r4w6buj-348r4w6buj.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\3lazenaopg-{0}-kmklid6dhe-kmklid6dhe.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\9yge6z6aql-{0}-kf82tbgcyd-kf82tbgcyd.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\1ehtzjhdxm-{0}-wt7cdvx66d-wt7cdvx66d.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\6a36qjqpyb-{0}-5ipweew5fc-5ipweew5fc.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\1bpfutb8yp-{0}-slgh7zmguw-slgh7zmguw.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\r5t7l29rdr-{0}-w5cwo0rug8-w5cwo0rug8.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\lcaqvvye7d-{0}-k4thw801fu-k4thw801fu.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\gefvf0akxh-{0}-oa5a7p25m3-oa5a7p25m3.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\h0og0uayqj-{0}-pjpc4hp2n5-pjpc4hp2n5.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\rpe7ysuecx-{0}-jdn2f5b2bf-jdn2f5b2bf.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\f4dny8ho9u-{0}-2vix7kjmx5-2vix7kjmx5.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\3oabq78cy7-{0}-bqpdqzlilm-bqpdqzlilm.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\yagmpiaw2w-{0}-iquc93wyk2-iquc93wyk2.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\61lb8tiosf-{0}-6tvn3ybzfj-6tvn3ybzfj.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\0xxdkm8331-{0}-jpobeypldd-jpobeypldd.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\8pr908au9z-{0}-gdav6gcjoq-gdav6gcjoq.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\ryqthvirv0-{0}-v1vy2to33n-v1vy2to33n.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\5hzs38koxx-{0}-ysew0n4kjn-ysew0n4kjn.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\staticwebassets.build.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\staticwebassets.build.json.cache
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\staticwebassets.development.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\staticwebassets.build.endpoints.json
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\swae.build.ex.cache
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\MediSync.BDFF5F27.Up2Date
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\MediSyncApi.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\refint\MediSyncApi.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\MediSyncApi.pdb
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\MediSyncApi.genruntimeconfig.cache
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\ref\MediSyncApi.dll
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\ugjyjt75bh-{0}-ex0t66chlt-ex0t66chlt.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\3icr0b5e48-{0}-lzx9j3pgtp-lzx9j3pgtp.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\ug8hdt8kdw-{0}-pdvx00nhdq-pdvx00nhdq.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\smp6bbhw7m-{0}-y07hh34rqn-y07hh34rqn.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\cppzg419h9-{0}-z9m6008vrh-z9m6008vrh.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\2183zvsjr5-{0}-ielkvy8kgi-ielkvy8kgi.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\cgr7ibic9t-{0}-y5ym2daoa9-y5ym2daoa9.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\6xaox7ygb3-{0}-2ocx20vf03-2ocx20vf03.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\pptviykvpw-{0}-7k0pnxrslq-7k0pnxrslq.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\n1osbm1z9e-{0}-9sxygoreo3-9sxygoreo3.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\9eafo52h8g-{0}-yp706uciqa-yp706uciqa.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\meuh3hcswc-{0}-hj1neuaxph-hj1neuaxph.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\0jhu0ofzo7-{0}-7qrcmjp0qc-7qrcmjp0qc.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\igo2wmdeij-{0}-447e1rrt7r-447e1rrt7r.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\2fip0ony2g-{0}-bs9llxq4jp-bs9llxq4jp.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\fpty2x6iof-{0}-p9vkmy9bf9-p9vkmy9bf9.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\votjrj9f03-{0}-71mu6lzunu-71mu6lzunu.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\nbap5mrrlh-{0}-yz34jukpiu-yz34jukpiu.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\isgvw7su1z-{0}-gjhq4xmrx3-gjhq4xmrx3.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\q2r0atlp42-{0}-xy2iytmpq4-xy2iytmpq4.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\alybwgrsw9-{0}-nysdeb9dgu-nysdeb9dgu.gz
+C:\Users\ASUS TUF\OneDrive\Desktop\MediSyncApi\obj\Debug\net11.0\compressed\012lsxjusk-{0}-611sr1v616-611sr1v616.gz
