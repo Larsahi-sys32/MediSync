@@ -1073,3 +1073,25 @@ button {
   }
 
 }
+
+/* ========================================
+   VARIABLE ALIASES (used across pages but were never defined)
+======================================== */
+
+:root,
+:root .dark {
+  --navy: var(--color-primary);
+  --text-dark: var(--color-line-solid);
+  --text-muted: var(--color-line-muted);
+  --gray-bg: var(--color-secondary-surface);
+}
+
+/* Reduce Animations setting */
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

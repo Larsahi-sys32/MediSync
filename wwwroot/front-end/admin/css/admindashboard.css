@@ -1311,3 +1311,149 @@ button.logout-button {
   color: #637D91;
   font-size: 14px;
 }
+
+
+/* =========================================
+   21. NOTIFICATIONS DRAWER
+   (drawer, panel and item styles come from global.css)
+========================================= */
+
+/* notifications are links that jump to the matching admin page */
+a.notification-item {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.notification-item:hover {
+  background: var(--color-light-hover);
+}
+
+.notification-item.unread {
+  background: color-mix(in srgb, var(--color-primary) 8%, var(--color-contrast-inverse));
+}
+
+.notification-item.unread .notification-information h4 {
+  font-weight: 500;
+}
+
+.bug-notification {
+  color: var(--color-danger);
+}
+
+.deletion-notification {
+  color: var(--color-warning);
+}
+
+.notifications-status {
+  padding: 24px 18px;
+
+  font-family: "Manrope", sans-serif;
+  font-size: var(--text-base);
+  text-align: center;
+  color: var(--color-line-muted);
+}
+
+
+/* =========================================
+   22. CLICKABLE DASHBOARD CARDS
+========================================= */
+
+.kpi-card-clickable {
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.kpi-card-clickable:hover {
+  background: var(--color-light-hover);
+  border-color: var(--color-primary);
+}
+
+
+/* =========================================
+   23. CARD DETAILS MODALS
+========================================= */
+
+.modal-content.modal-wide {
+  max-width: 560px;
+}
+
+.kpi-modal-list {
+  display: flex;
+  flex-direction: column;
+
+  margin-bottom: 4px;
+  gap: 10px;
+
+  list-style: none;
+  text-align: left;
+}
+
+.kpi-modal-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  padding: 12px 16px;
+  gap: 16px;
+
+  background: var(--color-primary-surface);
+  border: 1px solid var(--color-line-lowopac);
+  border-radius: 10px;
+}
+
+.kpi-modal-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+
+  gap: 2px;
+}
+
+.kpi-modal-main strong {
+  font-family: "Inter", sans-serif;
+  font-size: var(--text-base);
+  font-weight: 400;
+  color: var(--color-line-solid);
+}
+
+.kpi-modal-main span {
+  font-family: "Manrope", sans-serif;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  color: var(--color-line-muted);
+  overflow-wrap: anywhere;
+}
+
+.kpi-modal-meta {
+  flex: 0 0 auto;
+
+  font-family: "Manrope", sans-serif;
+  font-size: var(--text-sm);
+  color: var(--color-line-muted);
+  white-space: nowrap;
+}
+
+.kpi-modal-status {
+  padding: 24px 12px;
+
+  font-family: "Manrope", sans-serif;
+  font-size: var(--text-sm);
+  text-align: center;
+  color: var(--color-line-muted);
+}
+
+@media (max-width: 760px) {
+
+  .kpi-modal-item {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .kpi-modal-meta {
+    white-space: normal;
+  }
+}

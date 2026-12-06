@@ -56,6 +56,8 @@
                     id="notificationButton"
                     type="button"
                     aria-label="Notifications"
+                    aria-expanded="false"
+                    aria-controls="notificationsOverlay"
                     title="Notifications">
 
                     <i class="fa-solid fa-bell"></i>
@@ -158,18 +160,7 @@
                     </div>
 
 
-                    <div style="display:flex;align-items:center;gap:4px;">
-
-                        <a class="logout-button"
-                            href="/front-end/html/index.html"
-                            aria-label="Go to the user site"
-                            title="Go to the user site">
-
-                            <i class="fa-solid fa-user"></i>
-
-                        </a>
-
-                        <button class="logout-button"
+                    <button class="logout-button"
                             id="logoutButton"
                             type="button"
                             aria-label="Logout"
@@ -178,8 +169,6 @@
                             <i class="fa-solid fa-right-from-bracket"></i>
 
                         </button>
-
-                    </div>
 
                 </div>
 
@@ -230,7 +219,12 @@
 
                         <!-- ACTIVE USERS -->
 
-                        <div class="kpi-card">
+                        <div class="kpi-card kpi-card-clickable"
+                            role="button"
+                            tabindex="0"
+                            data-kpi-modal="activeUsersModal"
+                            aria-haspopup="dialog"
+                            aria-label="View active users">
 
                             <div class="kpi-icon">
                                 <i class="fa-solid fa-users"></i>
@@ -249,7 +243,12 @@
 
                         <!-- BUG REPORTS -->
 
-                        <div class="kpi-card">
+                        <div class="kpi-card kpi-card-clickable"
+                            role="button"
+                            tabindex="0"
+                            data-kpi-modal="bugReportsModal"
+                            aria-haspopup="dialog"
+                            aria-label="View bug reports received today">
 
                             <div class="kpi-icon">
                                 <i class="fa-solid fa-bug"></i>
@@ -270,7 +269,12 @@
 
                         <!-- PENDING DELETIONS -->
 
-                        <div class="kpi-card">
+                        <div class="kpi-card kpi-card-clickable"
+                            role="button"
+                            tabindex="0"
+                            data-kpi-modal="pendingDeletionsModal"
+                            aria-haspopup="dialog"
+                            aria-label="View pending account deletions">
 
                             <div class="kpi-icon">
                                 <i class="fa-solid fa-user-minus"></i>
@@ -431,7 +435,8 @@
                                 <input type="text"
                                     id="settingsAdminID"
                                     placeholder="Admin ID"
-                                    readonly>
+                                    readonly
+                                    aria-readonly="true">
 
                             </div>
 
@@ -445,7 +450,8 @@
                                 <input type="text"
                                     id="settingsAdminRole"
                                     value="Administrator"
-                                    readonly>
+                                    readonly
+                                    aria-readonly="true">
 
                             </div>
 
@@ -545,9 +551,228 @@
 
 
         <!-- =================================
+             NOTIFICATIONS DRAWER (right side)
+        ================================== -->
+
+        <div class="notifications-overlay"
+            id="notificationsOverlay"
+            aria-hidden="true">
+
+            <section class="notifications-panel"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="notificationsTitle">
+
+                <header class="notifications-header">
+
+                    <h2 id="notificationsTitle">Notifications</h2>
+
+                    <button class="notifications-header-icon"
+                        id="notificationsClose"
+                        type="button"
+                        aria-label="Close notifications">
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                    </button>
+
+                </header>
+
+
+                <div class="notifications-content">
+
+                    <section class="notification-group">
+
+                        <h3 class="notification-group-title">Needs attention</h3>
+
+                        <div id="notificationsList"></div>
+
+                    </section>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- =================================
              MODALS
         ================================== -->
 
+
+        <!-- ACTIVE USERS MODAL -->
+
+        <div class="modal-overlay kpi-modal"
+            id="activeUsersModal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="activeUsersModalTitle"
+            hidden>
+
+            <div class="modal-content modal-wide">
+
+                <button class="modal-close"
+                    type="button"
+                    data-close-modal="activeUsersModal"
+                    aria-label="Close">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+
+                <div class="modal-icon ">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+
+                <h2 id="activeUsersModalTitle">Active Users</h2>
+
+                <p>Accounts that have been active today.</p>
+
+
+                <ul class="kpi-modal-list"></ul>
+
+
+                <div class="modal-actions">
+
+                    <button class="secondary-button"
+                        type="button"
+                        data-close-modal="activeUsersModal">
+
+                        Close
+
+                    </button>
+
+                    <button class="primary-button"
+                        type="button"
+                        data-go-page="accounts">
+
+                        View All Users
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- BUG REPORTS RECEIVED TODAY MODAL -->
+
+        <div class="modal-overlay kpi-modal"
+            id="bugReportsModal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="bugReportsModalTitle"
+            hidden>
+
+            <div class="modal-content modal-wide">
+
+                <button class="modal-close"
+                    type="button"
+                    data-close-modal="bugReportsModal"
+                    aria-label="Close">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+
+                <div class="modal-icon warning-icon">
+                    <i class="fa-solid fa-bug"></i>
+                </div>
+
+
+                <h2 id="bugReportsModalTitle">Bug Reports Received Today</h2>
+
+                <p>Tickets submitted by users today.</p>
+
+
+                <ul class="kpi-modal-list"></ul>
+
+
+                <div class="modal-actions">
+
+                    <button class="secondary-button"
+                        type="button"
+                        data-close-modal="bugReportsModal">
+
+                        Close
+
+                    </button>
+
+                    <button class="primary-button"
+                        type="button"
+                        data-go-page="bugs">
+
+                        View Bug Reports
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PENDING ACCOUNT DELETIONS MODAL -->
+
+        <div class="modal-overlay kpi-modal"
+            id="pendingDeletionsModal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="pendingDeletionsModalTitle"
+            hidden>
+
+            <div class="modal-content modal-wide">
+
+                <button class="modal-close"
+                    type="button"
+                    data-close-modal="pendingDeletionsModal"
+                    aria-label="Close">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+
+                <div class="modal-icon warning-icon">
+                    <i class="fa-solid fa-user-minus"></i>
+                </div>
+
+
+                <h2 id="pendingDeletionsModalTitle">Pending Account Deletions</h2>
+
+                <p>Deletion requests waiting for your review.</p>
+
+
+                <ul class="kpi-modal-list"></ul>
+
+
+                <div class="modal-actions">
+
+                    <button class="secondary-button"
+                        type="button"
+                        data-close-modal="pendingDeletionsModal">
+
+                        Close
+
+                    </button>
+
+                    <button class="primary-button"
+                        type="button"
+                        data-go-page="accounts">
+
+                        Review Requests
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
 
         <!-- TOAST NOTIFICATION -->
 
@@ -577,6 +802,9 @@
 
     <!-- Bug Reports JavaScript -->
     <script src="../js/bug-reports.js" defer></script>
+
+    <!-- Notifications drawer + dashboard card modals -->
+    <script src="../js/admin-ui.js" defer></script>
 
 
 </body>

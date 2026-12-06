@@ -612,36 +612,6 @@ document.addEventListener("DOMContentLoaded", () => {
       },
     },
 
-    "Delete Account": {
-      title: "Delete Account",
-      description: "This permanently removes your account and all medication records.",
-      build(body, footer) {
-        body.innerHTML = `
-          <p class="settings-modal-note">
-            This action cannot be undone. To confirm, type <strong>DELETE</strong> below.
-          </p>
-          <div class="settings-field">
-            <label for="delete-confirm">Confirmation</label>
-            <input type="text" id="delete-confirm" autocomplete="off" placeholder="DELETE">
-          </div>
-        `;
-
-        addFooterButton("Cancel", "settings-modal-secondary", closeModal);
-        const confirmBtn = addFooterButton(
-          "Delete account",
-          "settings-modal-primary is-danger",
-          () => {
-            // Mock only: no backend, so just return to the login page.
-            window.location.href = "index.html";
-          }
-        );
-        confirmBtn.disabled = true;
-
-        body.querySelector("#delete-confirm").addEventListener("input", event => {
-          confirmBtn.disabled = event.target.value.trim() !== "DELETE";
-        });
-      },
-    },
   };
 
   /* ========================================

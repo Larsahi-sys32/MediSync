@@ -483,27 +483,9 @@ if (emailPreference) {
 // 9. NOTIFICATIONS
 // =====================================================
 
-const notificationButton = document.getElementById("notificationButton");
-
-if (notificationButton) {
-
-    notificationButton.addEventListener("click", function () {
-
-        const { openBugReports, pendingDeletions } = attentionSummary;
-
-        if (openBugReports + pendingDeletions === 0) {
-            showToast("You are all caught up.");
-            return;
-        }
-
-        showToast(
-            `${openBugReports} open bug report${openBugReports === 1 ? "" : "s"}, ` +
-            `${pendingDeletions} pending deletion request${pendingDeletions === 1 ? "" : "s"}.`
-        );
-
-    });
-
-}
+// The bell opens the right-side notifications drawer, which is
+// handled in admin-ui.js. The red count on the bell is set above,
+// in refreshDashboard().
 
 
 // =====================================================
