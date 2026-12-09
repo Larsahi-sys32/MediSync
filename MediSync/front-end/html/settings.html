@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en" data-font-size="medium">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>MediSync | Profile</title>
+  <title>MediSync | Settings</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +19,9 @@
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
   >
   <link rel="stylesheet" href="/front-end/css/global.css">
+  <link rel="stylesheet" href="/front-end/css/shell.css">
   <link rel="stylesheet" href="/front-end/css/settings.css">
+  <link rel="stylesheet" href="/front-end/css/subsettings.css">
 </head>
 
 <body>
@@ -31,7 +32,7 @@
     <header class="topbar">
 
       <div class="topbar-logo">
-        <div class="brand">MediSync</div>
+        <a class="brand" href="dashboard.html" aria-label="MediSync - go to Dashboard">MediSync</a>
       </div>
 
       <div class="topbar-actions">   
@@ -79,114 +80,7 @@
 
             <!-- NOTIFICATIONS CONTENT -->
             <div class="notifications-content">
-
-              <!-- TODAY -->
-              <section class="notification-group">
-
-                <h3 class="notification-group-title">
-                  Today
-                </h3>
-
-                <!-- MEDICATION REMINDER -->
-                <article class="notification-item">
-
-                  <i class="fa-solid fa-clock-rotate-left notification-icon medication-notification"></i>
-
-                  <div class="notification-information">
-
-                    <h4>Medication Reminder</h4>
-
-                    <p>
-                      Medication_name to be taken 10 min...
-                    </p>
-
-                  </div>
-
-                  <span class="notification-time">
-                    7:50 AM
-                  </span>
-
-                </article>
-
-              </section>
-
-
-              <!-- EARLIER THIS WEEK -->
-              <section class="notification-group earlier-notifications">
-
-                <h3 class="notification-group-title">
-                  Earlier This Week
-                </h3>
-
-                <!-- MISSED DOSE -->
-                <article class="notification-item">
-
-                  <i class="fa-solid fa-circle-question notification-icon missed-dose-notification"></i>
-
-                  <div class="notification-information">
-
-                    <h4>Missed Dose</h4>
-
-                    <p>
-                      You missed your Medication A dose
-                    </p>
-
-                  </div>
-
-                  <span class="notification-time">
-                    1D ago
-                  </span>
-
-                </article>
-
-
-                <!-- REFILL REMINDER -->
-                <article class="notification-item">
-
-                  <i class="fa-solid fa-arrows-rotate notification-icon refill-notification"></i>
-
-                  <div class="notification-information">
-
-                    <h4>Refill Reminder</h4>
-
-                    <p>
-                      Your Medication C runs out in 10 days
-                    </p>
-
-                  </div>
-
-                  <span class="notification-time">
-                    5D ago
-                  </span>
-
-                </article>
-
-
-                <!-- CONNECTION REQUEST -->
-                <article class="notification-item">
-
-                  <i class="fa-solid fa-handshake notification-icon connection-notification"></i>
-
-                  <div class="notification-information">
-
-                    <h4>Connection Request</h4>
-
-                    <p>
-                      Marvin Gersalia wants to look over you
-                    </p>
-
-                  </div>
-
-                  <span class="notification-time">
-                    5D ago
-                  </span>
-
-                </article>
-
-              </section>
-
             </div>
-
           </section>
         </div>
 
@@ -401,6 +295,33 @@
               </label>
             </button>
           </div>
+
+          <div class="settings-row">
+            <div class="settings-text-group">
+              <h2 class="title">Missed-dose grace period</h2>
+              <p class="subtitle">How long after a reminder a dose can still be recorded before it counts as missed</p>
+            </div>
+
+            <select class="settings-inline-select" id="grace-period-select" aria-label="Missed-dose grace period"></select>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-text-group">
+              <h2 class="title">Browser notifications</h2>
+              <p class="subtitle" id="browser-notification-status">Checking...</p>
+            </div>
+
+            <button type="button" class="settings-inline-action" id="browser-notification-button" hidden>Enable</button>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-text-group">
+              <h2 class="title">Reset demo data</h2>
+              <p class="subtitle">Restore the sample medications, dose history and connections (frontend demo only)</p>
+            </div>
+
+            <button type="button" class="settings-inline-action" id="reset-demo-button">Reset</button>
+          </div>
         </section>
 
         <section id="priv-sec">
@@ -462,17 +383,16 @@
               <p class="subtitle">Adjust text size to your liking</p>
             </div>
 
-            <div class="rs-action-toggle-group" role="radiogroup" aria-label="Theme selection">
+            <div class="rs-action-toggle-group rs-text-size-control" role="radiogroup" aria-label="Text size">
               <input type="radio" id="opt-1" name="three-way" value="small">
-              <label for="opt-1">Small</label>
+              <label for="opt-1"><span class="text-size-label-full">Small</span><span class="text-size-label-short" aria-hidden="true">S</span></label>
 
               <input type="radio" id="opt-2" name="three-way" value="medium" checked>
-              <label for="opt-2">Medium</label>
+              <label for="opt-2"><span class="text-size-label-full">Medium</span><span class="text-size-label-short" aria-hidden="true">M</span></label>
 
               <input type="radio" id="opt-3" name="three-way" value="large">
-              <label for="opt-3">Large</label>
+              <label for="opt-3"><span class="text-size-label-full">Large</span><span class="text-size-label-short" aria-hidden="true">L</span></label>
 
-              <span class="slider"></span>
             </div>
           </div>
 
@@ -552,16 +472,26 @@
               <textarea name="message" rows="4" placeholder="What went wrong, and where?" required></textarea>
 
 
-                <!-- Label acts as the clickable button for the hidden file input -->
-                  <div class="attach-container">
-                    <label for="image-upload" class="attach-btn">
-                    Attach Image <i class="fa-solid fa-paperclip"></i>
-                  </label>
-                  <span id="file-name-text" class="file-name">No file chosen</span>
-                  <input type="file" id="image-upload" name="image-upload" accept="image/*" hidden>
+                <div class="bug-attachment-area">
+                  <div class="attach-container" id="primary-attachment-row">
+                    <label for="image-upload" class="attach-btn" id="initial-attach-label">
+                      Attach Image <i class="fa-solid fa-paperclip" aria-hidden="true"></i>
+                    </label>
+                    <span id="file-name-text" class="file-name">No file chosen</span>
+                    <input type="file" id="image-upload" name="image-upload[]" accept="image/*" hidden>
                   </div>
 
-                <button type="submit" class="submit-btn">Report</button>
+                  <ul class="attachment-file-list" id="attachment-file-list"
+                    aria-live="polite" hidden></ul>
+
+                  <div class="bug-report-actions">
+                    <button type="button" class="attach-more-btn" id="attach-more-btn" hidden>
+                      <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                      Attach another image
+                    </button>
+                    <button type="submit" class="submit-btn">Report</button>
+                  </div>
+                </div>
 
             </form>
 
@@ -573,9 +503,16 @@
 
   </div>
 
+  <script src="../js/schedule.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/shell.js"></script>
+  <script src="../js/dose-ui.js"></script>
+  <script src="../js/profile-selector.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/reminders.js"></script>
+  <script src="../js/settings-preferences.js"></script>
   <script src="../js/settings.js" defer></script>
   <script src="../js/settings-subpages.js" defer></script>
-  <script src="../js/notifications.js"></script>
   
 </body>
 </html>

@@ -20,6 +20,7 @@
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
   >
   <link rel="stylesheet" href="/front-end/css/global.css">
+  <link rel="stylesheet" href="/front-end/css/shell.css">
   <link rel="stylesheet" href="/front-end/css/adherence.css">
 </head>
 
@@ -31,7 +32,7 @@
     <header class="topbar">
 
       <div class="topbar-logo">
-        <div class="brand">MediSync</div>
+        <a class="brand" href="dashboard.html" aria-label="MediSync - go to Dashboard">MediSync</a>
       </div>
 
       <div class="topbar-actions">
@@ -138,114 +139,7 @@
 
             <!-- NOTIFICATIONS CONTENT -->
             <div class="notifications-content">
-
-              <!-- TODAY -->
-              <section class="notification-group">
-
-                <h3 class="notification-group-title">
-                  Today
-                </h3>
-
-                <!-- MEDICATION REMINDER -->
-                <article class="notification-item">
-
-                  <i class="fa-solid fa-clock-rotate-left notification-icon medication-notification"></i>
-
-                  <div class="notification-information">
-
-                    <h4>Medication Reminder</h4>
-
-                    <p>
-                      Medication_name to be taken 10 min...
-                    </p>
-
-                  </div>
-
-                  <span class="notification-time">
-                    7:50 AM
-                  </span>
-
-                </article>
-
-              </section>
-
-
-              <!-- EARLIER THIS WEEK -->
-              <section class="notification-group earlier-notifications">
-
-                <h3 class="notification-group-title">
-                  Earlier This Week
-                </h3>
-
-                <!-- MISSED DOSE -->
-                <article class="notification-item">
-
-                  <i class="fa-solid fa-circle-question notification-icon missed-dose-notification"></i>
-
-                  <div class="notification-information">
-
-                    <h4>Missed Dose</h4>
-
-                    <p>
-                      You missed your Medication A dose
-                    </p>
-
-                  </div>
-
-                  <span class="notification-time">
-                    1D ago
-                  </span>
-
-                </article>
-
-
-                <!-- REFILL REMINDER -->
-                <article class="notification-item">
-
-                  <i class="fa-solid fa-arrows-rotate notification-icon refill-notification"></i>
-
-                  <div class="notification-information">
-
-                    <h4>Refill Reminder</h4>
-
-                    <p>
-                      Your Medication C runs out in 10 days
-                    </p>
-
-                  </div>
-
-                  <span class="notification-time">
-                    5D ago
-                  </span>
-
-                </article>
-
-
-                <!-- CONNECTION REQUEST -->
-                <article class="notification-item">
-
-                  <i class="fa-solid fa-handshake notification-icon connection-notification"></i>
-
-                  <div class="notification-information">
-
-                    <h4>Connection Request</h4>
-
-                    <p>
-                      Marvin Gersalia wants to look over you
-                    </p>
-
-                  </div>
-
-                  <span class="notification-time">
-                    5D ago
-                  </span>
-
-                </article>
-
-              </section>
-
             </div>
-
           </section>
         </div>
 
@@ -354,87 +248,32 @@
           </select>
         </label>
 
-        <button type="button" id="exportbtn">
-          <i class="fa-solid fa-download"></i>
-          Export
-        </button>
+        <div class="export-menu" id="export-menu">
+          <button type="button" id="exportbtn" aria-haspopup="menu" aria-expanded="false" aria-controls="export-menu-list">
+            <i class="fa-solid fa-download"></i>
+            Export As
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="export-menu-list" id="export-menu-list" role="menu" hidden>
+            <button type="button" role="menuitem" data-export="pdf">
+              <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> PDF
+            </button>
+            <button type="button" role="menuitem" data-export="xlsx">
+              <i class="fa-solid fa-file-excel" aria-hidden="true"></i> Excel (.xlsx)
+            </button>
+          </div>
+        </div>
 
       </div>
     </div>
 
 
+    <p class="export-restricted" id="export-restricted" hidden></p>
+
     <!-- REPORT CARDS -->
-    <div class="report-cards-container">
-
-      <!-- ADHERENCE RATE -->
-      <article class="report-card"
-                      data-history-filter="all"
-                      tabindex="0"
-                      role="button"
-                      aria-label="View all doses">
-        <span class="report-card-label">Adherence Rate</span>
-
-        <h2 class="report-card-value">85%</h2>
-
-        <div class="adherence-progress">
-          <div class="adherence-progress-fill"></div>
-        </div>
-
-        <p class="report-card-description">
-          Doses taken on schedule
-        </p>
-      </article>
-
-
-      <!-- TAKEN -->
-      <article class="report-card"
-                      data-history-filter="taken"
-                      tabindex="0"
-                      role="button"
-                      aria-label="View taken doses">
-        <span class="report-card-label">Taken</span>
-
-        <h2 class="report-card-value">17</h2>
-
-        <p class="report-card-description">
-          Recorded doses
-        </p>
-      </article>
-
-
-      <!-- MISSED -->
-      <article class="report-card"
-                      data-history-filter="missed"
-                      tabindex="0"
-                      role="button"
-                      aria-label="View missed doses">
-        <span class="report-card-label">Missed</span>
-
-        <h2 class="report-card-value missed-value">2</h2>
-
-        <p class="report-card-description">
-          Uncompleted doses
-        </p>
-      </article>
-
-
-      <!-- LATE -->
-      <article class="report-card"
-                      data-history-filter="late"
-                      tabindex="0"
-                      role="button"
-                      aria-label="View late doses">
-        <span class="report-card-label">Late</span>
-
-        <h2 class="report-card-value late-value">1</h2>
-
-        <p class="report-card-description">
-          Taken later than scheduled
-        </p>
-      </article>
-
+    <div class="report-cards-container is-extended" id="report-cards">
+      <!-- Report cards are calculated and rendered by adherence.js -->
     </div>
-
 
     <!-- RECENT DOSE HISTORY -->
     <section class="dose-history-container">
@@ -452,71 +291,8 @@
       </div>
 
       <div class="dose-history-list" id="dose-history-list">
-
-        <!-- HISTORY ROW 1 -->
-        <div class="dose-history-row" data-status="taken">
-
-          <div class="his-left-side">
-            <i class="fa-solid fa-prescription-bottle-medical"></i>
-
-            <div class="dose-history-information">
-              <span class="dose-med-name">Vitamin C</span>
-              <span class="dose-time">8:00 AM • 1 min ago</span>
-            </div>
-          </div>
-
-          <div class="his-right-side">
-            <span class="dose-status taken-status">Taken</span>
-          </div>
-
-        </div>
-
-
-        <!-- HISTORY ROW 2 -->
-        <div class="dose-history-row" data-status="missed">
-
-          <div class="his-left-side">
-            <i class="fa-solid fa-prescription-bottle-medical"></i>
-
-            <div class="dose-history-information">
-              <span class="dose-med-name">Vitamin B</span>
-              <span class="dose-time">8:00 PM • 12 hrs ago</span>
-            </div>
-          </div>
-
-          <div class="his-right-side">
-            <span class="dose-status missed-status">Missed</span>
-          </div>
-
-        </div>
-
-
-        <!-- HISTORY ROW 3 -->
-        <div class="dose-history-row" data-status="late">
-
-          <div class="his-left-side">
-            <i class="fa-solid fa-prescription-bottle-medical"></i>
-
-            <div class="dose-history-information">
-              <span class="dose-med-name">Vitamin D</span>
-              <span class="dose-time">2:00 PM • 1 day ago</span>
-            </div>
-          </div>
-
-          <div class="his-right-side">
-
-            <span class="recorded-by">
-              recorded by MJ Fenol
-            </span>
-
-            <span class="dose-status late-status">Late</span>
-
-          </div>
-
-        </div>
-
+        <!-- Dose history is rendered by adherence.js -->
       </div>
-
     </section>
 
   </div>
@@ -527,11 +303,16 @@
     </div>
 
   </div>
-
-
+  <script src="../js/schedule.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/shell.js"></script>
+  <script src="../js/dose-ui.js"></script>
   <script src="../js/profile-selector.js"></script>
   <script src="../js/notifications.js"></script>
-  <script src="/js/adherence.js" defer></script>
+  <script src="../js/reminders.js"></script>
+  <script src="../js/adherence-report.js"></script>
+  <script src="../js/dose-history.js"></script>
+  <script src="../js/adherence.js"></script>
 
 </body>
 </html>

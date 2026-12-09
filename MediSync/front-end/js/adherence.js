@@ -1,319 +1,276 @@
-
 /* ========================================
-   ADHERENCE PAGE INTERACTIONS
+   MEDISYNC - ADHERENCE PAGE
+
+   All numbers come from MSReport.computeReport(), which reads
+   the shared dose records for the selected profile (and the
+   shared grace period), so this page always agrees with the
+   Calendar and Dashboard and matches the exported files.
 ======================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  /* ========================================
-     REPORT PERIOD
-  ======================================== */
+  const Store = window.MediSync;
+  const Report = window.MSReport;
+  const History = window.MSDoseHistory;
+  const escapeHTML = Store.ui.escapeHTML;
 
   const periodSelect = document.getElementById("report-period");
   const reportDateRange = document.getElementById("report-date-range");
-
-  function formatDate(date) {
-    return date.toLocaleDateString("en-US", {
-      month: "long",
-      day: "numeric"
-    });
-  }
-
-  function getPeriodRange(period) {
-    const today = new Date();
-    const start = new Date(today);
-    const end = new Date(today);
-
-    switch (period) {
-      case "today":
-        break;
-
-      case "this-week": {
-        const day = today.getDay();
-        const difference = day === 0 ? 6 : day - 1;
-
-        start.setDate(today.getDate() - difference);
-        end.setDate(start.getDate() + 6);
-        break;
-      }
-
-      case "this-month":
-        start.setDate(1);
-        end.setMonth(today.getMonth() + 1, 0);
-        break;
-
-      case "this-year":
-        start.setMonth(0, 1);
-        end.setMonth(11, 31);
-        break;
-
-      case "all-time":
-        return "Showing all recorded medication reports";
-
-      default:
-        return "";
-    }
-
-    if (period === "today") {
-      return `Showing reports for ${formatDate(today)}`;
-    }
-
-    return `Showing reports from ${formatDate(start)} to ${formatDate(end)}`;
-  }
-
-  function updateReportPeriod() {
-    if (!periodSelect || !reportDateRange) return;
-
-    reportDateRange.textContent = getPeriodRange(periodSelect.value);
-  }
-
-  if (periodSelect) {
-    periodSelect.addEventListener("change", updateReportPeriod);
-    updateReportPeriod();
-  }
-
-
-  /* ========================================
-     EXPORT REPORT
-  ======================================== */
-
-  const exportButton = document.getElementById("exportbtn");
-
-  if (exportButton) {
-    exportButton.addEventListener("click", () => {
-
-      const reportCards = document.querySelectorAll(".report-card");
-
-      const reportData = [
-        ["Medication Report"],
-        ["Period", periodSelect?.selectedOptions[0]?.textContent || "This Week"],
-        [reportDateRange?.textContent || ""],
-        [],
-        ["Category", "Value", "Description"]
-      ];
-
-      reportCards.forEach(card => {
-        const label = card.querySelector(".report-card-label")?.textContent.trim();
-        const value = card.querySelector(".report-card-value")?.textContent.trim();
-        const description = card.querySelector(".report-card-description")?.textContent.trim();
-
-        reportData.push([label, value, description]);
-      });
-
-      reportData.push([]);
-      reportData.push(["Recent Dose History"]);
-
-      reportData.push([
-        "Medication",
-        "Scheduled Time",
-        "Status",
-        "Recorded By"
-      ]);
-
-      document.querySelectorAll("#dose-history-list .dose-history-row").forEach(row => {
-        const name = row.querySelector(".dose-med-name")?.textContent.trim();
-        const time = row.querySelector(".dose-time")?.textContent.trim();
-        const status = row.querySelector(".dose-status")?.textContent.trim();
-        const recordedBy = row.querySelector(".recorded-by")?.textContent.trim() || "Self";
-
-        reportData.push([name, time, status, recordedBy]);
-      });
-
-      const csv = reportData.map(row =>
-        row.map(value => {
-          const escaped = String(value ?? "").replace(/"/g, '""');
-          return `"${escaped}"`;
-        }).join(",")
-      ).join("\n");
-
-      const blob = new Blob([csv], {
-        type: "text/csv;charset=utf-8;"
-      });
-
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-
-      link.href = url;
-      link.download = "MediSync-Medication-Report.csv";
-
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-
-      URL.revokeObjectURL(url);
-    });
-  }
-
-
-  /* ========================================
-     VIEW ALL DOSE HISTORY
-  ======================================== */
-
-  const viewAllButton = document.getElementById("view-all-history");
+  const cardsContainer = document.getElementById("report-cards");
   const historyList = document.getElementById("dose-history-list");
+  const viewAllButton = document.getElementById("view-all-history");
+  const exportButton = document.getElementById("exportbtn");
+  const exportMenu = document.getElementById("export-menu");
+  const exportMenuList = document.getElementById("export-menu-list");
+  const exportRestricted = document.getElementById("export-restricted");
+  const pageContent = document.querySelector(".adherence-page-content");
 
-  if (!viewAllButton || !historyList) return;
+  let report = null;
+  let accessLevel = "manage";
 
-  const overlay = document.createElement("div");
-  overlay.className = "dose-history-overlay";
+  function profileId() {
+    return Store.getCurrentProfileId();
+  }
 
-  overlay.setAttribute("aria-hidden", "true");
+  /* ========================================
+     REPORT CARDS
+  ======================================== */
 
-  overlay.innerHTML = `
-    <div class="dose-history-dialog"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="dose-history-title">
+  function cardHTML(card) {
+    return `
+      <article class="report-card" data-history-filter="${escapeHTML(card.filter)}" data-card-title="${escapeHTML(card.label)}"
+               tabindex="0" role="button" aria-label="View ${escapeHTML(card.label)} dose history">
+        <span class="report-card-label">${escapeHTML(card.label)}</span>
+        <h2 class="report-card-value ${escapeHTML(card.tone || "")}">${escapeHTML(card.value)}</h2>
 
-      <div class="dose-history-dialog-header">
+        ${
+          card.progress !== undefined
+            ? `<div class="adherence-progress"><div class="adherence-progress-fill" style="width:${card.progress}%"></div></div>`
+            : ""
+        }
 
-        <div class="dose-history-heading">
-          <h2 id="dose-history-title">Dose History</h2>
-          <p id="dose-history-period">This Week</p>
-        </div>
+        <p class="report-card-description">${escapeHTML(card.description)}</p>
+      </article>
+    `;
+  }
 
-        <button
-          type="button"
-          class="dose-history-close"
-          aria-label="Close dose history"
-        >
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+  function medicationCardHTML() {
+    const rows = report.medications.filter(item => item.resolved > 0);
 
-      </div>
+    return `
+      <article class="report-card medication-adherence-card" aria-label="Medication-specific adherence">
+        <span class="report-card-label">Medication-Specific Adherence</span>
 
-      <div class="dose-history-dialog-content"></div>
+        ${
+          rows.length
+            ? `<ul class="medication-adherence-list">
+                ${rows.map(item => `
+                  <li>
+                    <button type="button" class="med-adherence-row" data-history-med="${escapeHTML(item.name)}"
+                            aria-label="${escapeHTML(item.name)}: ${item.rate}% adherence. View doses.">
+                      <span class="med-adherence-label">
+                        <span>${escapeHTML(item.name)}</span>
+                        <strong>${item.rate}%</strong>
+                      </span>
+                      <span class="med-adherence-bar"><span style="width:${item.rate}%"></span></span>
+                    </button>
+                  </li>
+                `).join("")}
+              </ul>`
+            : '<p class="report-card-description">No recorded doses in this period yet.</p>'
+        }
+      </article>
+    `;
+  }
 
-    </div>
-  `;
+  /* ========================================
+     RENDER PAGE
+  ======================================== */
 
-  document.body.appendChild(overlay);
+  function renderExportState() {
+    const allowed = Store.canExport(profileId());
 
-  const dialogContent = overlay.querySelector(
-    ".dose-history-dialog-content"
-  );
+    exportButton.setAttribute("aria-disabled", String(!allowed));
+    exportButton.title = allowed ? "" : "You do not have permission to export adherence reports.";
 
-  const closeButton = overlay.querySelector(".dose-history-close");
+    exportRestricted.hidden = allowed;
 
-/* ========================================
-   DOSE HISTORY FILTERING
-======================================== */
+    if (!allowed) {
+      exportRestricted.innerHTML = `
+        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+        <span>You do not have permission to export adherence reports for ${escapeHTML(Store.getProfile(profileId())?.name || "this profile")}.</span>
+      `;
 
-const dialogTitle = overlay.querySelector(
-  "#dose-history-title"
-);
-const dialogPeriod = overlay.querySelector(
-  "#dose-history-period"
-);
+      closeExportMenu();
+    }
+  }
 
-function openHistoryOverlay(filter = "all", title = "Dose History") {
+  function render() {
+    accessLevel = Store.shell.applyAccess("reports");
 
-  dialogContent.innerHTML = "";
-  dialogTitle.textContent = title;
+    if (accessLevel === "disabled") {
+      cardsContainer.innerHTML = "";
+      historyList.innerHTML = "";
+      History.close();
+      return;
+    }
 
-  const selectedPeriod = periodSelect?.selectedOptions[0]?.textContent || "This Week";
-  dialogPeriod.textContent = selectedPeriod;
+    report = Report.computeReport(profileId(), periodSelect.value);
 
-  const rows = [...historyList.querySelectorAll(".dose-history-row")];
+    reportDateRange.textContent = report.rangeText;
 
-  const filteredRows = rows.filter(row => {
-    const status = row.dataset.status;
+    cardsContainer.innerHTML = report.cards.map(cardHTML).join("") + medicationCardHTML();
 
-    return filter === "all" || status === filter;
+    const recent = report.history.filter(dose => ["taken", "late", "missed"].includes(dose.status)).slice(0, 6);
+
+    historyList.innerHTML = recent.length
+      ? recent.map(History.rowHTML).join("")
+      : '<div class="dose-history-empty">No doses have been recorded for this period yet.</div>';
+
+    renderExportState();
+
+    History.refresh();
+  }
+
+  /* ========================================
+     EXPORT AS (PDF / EXCEL)
+  ======================================== */
+
+  function closeExportMenu() {
+    exportMenuList.hidden = true;
+    exportButton.setAttribute("aria-expanded", "false");
+  }
+
+  exportButton.addEventListener("click", () => {
+    // Enforced again here and inside the export functions.
+    if (!Store.canExport(profileId())) {
+      Store.ui.toast("You do not have permission to export adherence reports for this profile.", { type: "error" });
+      return;
+    }
+
+    const open = exportMenuList.hidden;
+
+    exportMenuList.hidden = !open;
+    exportButton.setAttribute("aria-expanded", String(open));
   });
 
-  if (filteredRows.length === 0) {
-    dialogContent.innerHTML = `
-      <div class="dose-history-empty">
-        No dose records found for this category.
-      </div>
-    `;
-  } else {
-    const filteredList = document.createElement("div");
-    filteredList.className = "dose-history-list";
+  document.addEventListener("click", event => {
+    if (!exportMenu.contains(event.target)) closeExportMenu();
+  });
 
-    filteredRows.forEach(row => {
-      filteredList.appendChild(row.cloneNode(true));
-    });
+  exportMenuList.addEventListener("click", async event => {
+    const choice = event.target.closest("[data-export]");
 
-    dialogContent.appendChild(filteredList);
-  }
+    if (!choice) return;
 
-  overlay.classList.add("is-open");
-  overlay.setAttribute("aria-hidden", "false");
+    closeExportMenu();
 
-  document.body.style.overflow = "hidden";
-  closeButton.focus();
-}
+    if (!Store.canExport(profileId()) || accessLevel === "disabled") {
+      Store.ui.toast("You do not have permission to export adherence reports for this profile.", { type: "error" });
+      return;
+    }
 
-function closeHistoryOverlay() {
-  overlay.classList.remove("is-open");
-  overlay.setAttribute("aria-hidden", "true");
+    // Always export what is currently displayed.
+    const current = Report.computeReport(profileId(), periodSelect.value);
 
-  document.body.style.overflow = "";
-  viewAllButton.focus();
-}
+    Store.ui.toast("Preparing your report...", { duration: 1800 });
 
+    try {
+      if (choice.dataset.export === "pdf") await Report.exportPDF(current);
+      else await Report.exportExcel(current);
 
-/* VIEW ALL */
+      Store.ui.toast("Report downloaded.", { type: "success" });
+    } catch (error) {
+      console.error(error);
 
-viewAllButton.addEventListener("click", () => {
-  openHistoryOverlay("all", "Dose History");
-});
-
-
-/* REPORT CARDS */
-
-const reportCards = document.querySelectorAll(
-  ".report-card[data-history-filter]"
-);
-
-reportCards.forEach(card => {
-
-  function handleCardClick() {
-    const filter = card.dataset.historyFilter;
-
-    const titles = {
-      all: "Adherence Rate - Dose History",
-      taken: "Taken Doses",
-      missed: "Missed Doses",
-      late: "Late Doses"
-    };
-
-    openHistoryOverlay(
-      filter,
-      titles[filter] || "Dose History"
-    );
-  }
-
-  card.addEventListener("click", handleCardClick);
-
-  card.addEventListener("keydown", event => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      handleCardClick();
+      Store.ui.toast(
+        /permission/i.test(error.message)
+          ? error.message
+          : "The export library could not be loaded. Check your internet connection and try again.",
+        { type: "error", duration: 6000 }
+      );
     }
   });
 
-});
+  /* ========================================
+     DOSE HISTORY DIALOG (shared with the Dashboard)
+  ======================================== */
 
+  function openHistoryOverlay(filter = "all", title = "Dose History", returnFocus = null) {
+    if (accessLevel === "disabled") return;
 
-/* CLOSE OVERLAY */
-
-closeButton.addEventListener("click", closeHistoryOverlay);
-
-overlay.addEventListener("click", event => {
-  if (event.target === overlay) {
-    closeHistoryOverlay();
-  }
-});
-
-document.addEventListener("keydown", event => {
-  if (
-    event.key === "Escape" &&
-    overlay.classList.contains("is-open")
-  ) {
-    closeHistoryOverlay();
-  }
+    History.open({
+      getReport: () => Report.computeReport(profileId(), periodSelect.value),
+      filter,
+      title,
+      returnFocus
     });
+  }
+
+  viewAllButton.addEventListener("click", () => openHistoryOverlay("all", "Dose History", viewAllButton));
+
+  pageContent.addEventListener("click", event => {
+    const medicationRow = event.target.closest("[data-history-med]");
+
+    if (medicationRow) {
+      openHistoryOverlay(`med:${medicationRow.dataset.historyMed}`, `${medicationRow.dataset.historyMed} - Dose History`, medicationRow);
+      return;
+    }
+
+    const card = event.target.closest(".report-card[data-history-filter]");
+
+    if (card) {
+      openHistoryOverlay(card.dataset.historyFilter, `${card.dataset.cardTitle} - Dose History`, card);
+    }
+  });
+
+  pageContent.addEventListener("keydown", event => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+
+    const card = event.target.closest(".report-card[data-history-filter]");
+
+    if (!card) return;
+
+    event.preventDefault();
+    openHistoryOverlay(card.dataset.historyFilter, `${card.dataset.cardTitle} - Dose History`, card);
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !exportMenuList.hidden) {
+      closeExportMenu();
+      exportButton.focus();
+    }
+  });
+
+  /* ========================================
+     REFRESH TRIGGERS + HINTS
+  ======================================== */
+
+  periodSelect.addEventListener("change", render);
+
+  document.addEventListener("medisync:profilechange", () => {
+    History.close();
+    render();
+  });
+
+  document.addEventListener("medisync:datachange", render);
+
+  // Dose statuses change with the clock (Due -> Missed).
+  setInterval(() => {
+    if (!document.activeElement || !document.activeElement.matches("[data-status-select]")) render();
+  }, 30000);
+
+  function handleHint() {
+    const hint = Store.nav.consumeHint("adherence");
+
+    if (hint && hint.period && [...periodSelect.options].some(option => option.value === hint.period)) {
+      periodSelect.value = hint.period;
+      render();
+    }
+  }
+
+  document.addEventListener("medisync:applyhint", handleHint);
+
+  render();
+  handleHint();
 });

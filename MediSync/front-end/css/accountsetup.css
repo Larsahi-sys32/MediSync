@@ -210,6 +210,9 @@
 .profile-preview {
     flex-shrink: 0;
 
+    width: 75px;
+    height: 75px;
+
     display: flex;
     align-items: center;
     justify-content: center;

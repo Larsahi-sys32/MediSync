@@ -203,7 +203,7 @@ button {
   flex: 0 0 var(--sidebar-width);
 }
 
-.brand {
+a.brand[href]{
   color: var(--color-contrast-inverse);
 
   font-family: "Manrope", sans-serif;
@@ -540,7 +540,7 @@ button {
   flex: 0 0 auto;
 
   width: 100%;
-  min-height: 72px;
+  min-height: 88px;
 
   padding: 12px 18px;
 
@@ -639,6 +639,7 @@ button {
   width: 24px;
 
   font-size: 21px;
+  margin: 0px 10px;
 }
 
 /* ========================================
@@ -710,6 +711,7 @@ button {
   align-self: flex-start;
 
   margin-top: 3px;
+  margin-right: 14px;
 
   font-family: "Inter", sans-serif;
   font-size: var(--text-sm);
@@ -929,6 +931,10 @@ button {
     gap: 14px;
   }
 
+  .notifications-header {
+    min-height: 76px;
+  }
+
   .sidebar-navigation {
     padding: 28px 12px 16px;
     gap: 12px;
@@ -1061,7 +1067,7 @@ button {
   }
 
   .notifications-header {
-    min-height: 72px;
+    min-height: 70px;
     padding: 12px 16px;
   }
 

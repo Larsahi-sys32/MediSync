@@ -20,6 +20,7 @@
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
   >
   <link rel="stylesheet" href="/front-end/css/global.css">
+  <link rel="stylesheet" href="/front-end/css/shell.css">
   <link rel="stylesheet" href="/front-end/css/dashboard.css">
 </head>
 
@@ -31,7 +32,7 @@
     <header class="topbar"> 
 
       <div class="topbar-logo">
-        <div class="brand">MediSync</div>
+        <a class="brand" href="dashboard.html" aria-label="MediSync - go to Dashboard">MediSync</a>
       </div>
 
       <div class="topbar-actions">
@@ -138,114 +139,7 @@
 
             <!-- NOTIFICATIONS CONTENT -->
             <div class="notifications-content">
-
-              <!-- TODAY -->
-              <section class="notification-group">
-
-                <h3 class="notification-group-title">
-                  Today
-                </h3>
-
-                <!-- MEDICATION REMINDER -->
-                <article class="notification-item">
-
-                  <i class="fa-solid fa-clock-rotate-left notification-icon medication-notification"></i>
-
-                  <div class="notification-information">
-
-                    <h4>Medication Reminder</h4>
-
-                    <p>
-                      Medication_name to be taken 10 min...
-                    </p>
-
-                  </div>
-
-                  <span class="notification-time">
-                    7:50 AM
-                  </span>
-
-                </article>
-
-              </section>
-
-
-              <!-- EARLIER THIS WEEK -->
-              <section class="notification-group earlier-notifications">
-
-                <h3 class="notification-group-title">
-                  Earlier This Week
-                </h3>
-
-                <!-- MISSED DOSE -->
-                <article class="notification-item">
-
-                  <i class="fa-solid fa-circle-question notification-icon missed-dose-notification"></i>
-
-                  <div class="notification-information">
-
-                    <h4>Missed Dose</h4>
-
-                    <p>
-                      You missed your Medication A dose
-                    </p>
-
-                  </div>
-
-                  <span class="notification-time">
-                    1D ago
-                  </span>
-
-                </article>
-
-
-                <!-- REFILL REMINDER -->
-                <article class="notification-item">
-
-                  <i class="fa-solid fa-arrows-rotate notification-icon refill-notification"></i>
-
-                  <div class="notification-information">
-
-                    <h4>Refill Reminder</h4>
-
-                    <p>
-                      Your Medication C runs out in 10 days
-                    </p>
-
-                  </div>
-
-                  <span class="notification-time">
-                    5D ago
-                  </span>
-
-                </article>
-
-
-                <!-- CONNECTION REQUEST -->
-                <article class="notification-item">
-
-                  <i class="fa-solid fa-handshake notification-icon connection-notification"></i>
-
-                  <div class="notification-information">
-
-                    <h4>Connection Request</h4>
-
-                    <p>
-                      Marvin Gersalia wants to look over you
-                    </p>
-
-                  </div>
-
-                  <span class="notification-time">
-                    5D ago
-                  </span>
-
-                </article>
-
-              </section>
-
             </div>
-
           </section>
         </div>
       </div>
@@ -491,8 +385,15 @@
     </div>
 
   </div>
-
-<script src="../js/profile-selector.js"></script>
-<script src="../js/notifications.js"></script>
+<script src="../js/schedule.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/shell.js"></script>
+  <script src="../js/dose-ui.js"></script>
+  <script src="../js/profile-selector.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/reminders.js"></script>
+  <script src="../js/adherence-report.js"></script>
+  <script src="../js/dose-history.js"></script>
+  <script src="../js/dashboard.js"></script>
 </body>
 </html>

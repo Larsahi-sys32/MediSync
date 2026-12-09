@@ -1,6 +1,18 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
+    // FINISH: the form has no backend yet, so continue to the dashboard.
+    // Replace the redirect with the profile-setup API call when it exists.
+    const setupForm = document.getElementById("accsetup-form");
+
+    if (setupForm) {
+        setupForm.addEventListener("submit", event => {
+            event.preventDefault();
+
+            window.location.href = "dashboard.html";
+        });
+    }
+
     const pictureInput = document.getElementById("profile-pic");
     const pictureButton = document.getElementById("pic-action-btn");
     const picturePreview = document.getElementById("profile-preview");

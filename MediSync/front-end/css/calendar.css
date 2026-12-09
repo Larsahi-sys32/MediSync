@@ -153,7 +153,7 @@
 }
 
 .medication-row.taken {
-    border-color: var(--color-accent);
+    border: 2px solid var(--color-accent);
 }
 
 
@@ -241,6 +241,10 @@
     background: var(--color-contrast-inverse);
 }
 
+.notification-icon {
+  margin: 0;
+}
+
 .notification-label {
     display: flex;
     align-items: center;
@@ -259,8 +263,8 @@
     position: relative;
     display: inline-block;
 
-    flex: 0 0 43px;
-    width: 43px;
+    flex: 0 0 42px;
+    width: 42px;
     height: 24px;
 }
 
@@ -329,7 +333,7 @@
     border-radius: 9px;
 
     background: var(--color-contrast-inverse);
-    color: var(--color-primary);
+    color: var(--color-warning);
 
     font-size: 25px;
     cursor: pointer;
@@ -941,22 +945,15 @@
     position: fixed;
     inset: 0;
     z-index: 1000;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     padding: 20px;
-
     background: var(--color-dark-hover);
-
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-
-    transition:
-        opacity 0.2s ease,
-        visibility 0.2s ease;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
 }
 
 .note-overlay.open {
@@ -965,124 +962,206 @@
     pointer-events: auto;
 }
 
-
-/* ---------------------------------------------------------
-   YELLOW INSTRUCTION NOTE
---------------------------------------------------------- */
-
 .instruction-note {
     position: relative;
-
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
     width: 100%;
-    max-width: 480px;
-    min-height: 300px;
-    padding: 55px 38px 40px;
+    max-width: 500px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    padding: 22px 24px 20px;
+    gap: 18px;
+    border: 2px solid var(--color-warning);
 
-    background: #FFF176;
-    color: #252525;
-
-    border: 1px solid #D3C54B;
-    border-radius: 2px;
+    background: color-mix(
+        in srgb,
+        var(--color-warning) 20%,
+        var(--color-contrast-inverse)
+    );
 
     box-shadow: 0 12px 35px var(--color-dark-hover);
 
-    clip-path: polygon(
-        0 0,
-        calc(100% - 48px) 0,
-        100% 48px,
-        100% 100%,
-        0 100%
-    );
-
     transform: translateY(10px) scale(0.97);
     transition: transform 0.2s ease;
+}
+
+/* Folded paper corner */
+.instruction-note::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 58px;
+    height: 58px;
+    background-color: var(--color-warning);
+    clip-path: polygon(0 0, 100% 100%, 100% 0);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Fold crease and subtle shadow */
+.instruction-note::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 58px;
+    height: 58px;
+    background: color-mix(
+        in srgb,
+        var(--color-warning) 20%,
+        var(--color-contrast-inverse)
+    );
+    border: 1px solid var(--color-warning);
+    box-shadow: -2px 4px 8px var(--color-warning);
+    
+    z-index: 1;
+    pointer-events: none;
 }
 
 .note-overlay.open .instruction-note {
     transform: translateY(0) scale(1);
 }
 
-
-/* ---------------------------------------------------------
-   FOLDED CORNER
---------------------------------------------------------- */
-
-.instruction-note::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-
-    width: 48px;
-    height: 48px;
-
-    background: linear-gradient(
-        45deg,
-        transparent 48%,
-        var(--color-dark-hover) 49%,
-        #F5E66A 51%
-    );
-
-    pointer-events: none;
+.note-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
 }
 
+.note-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    background: var(--color-primary-surface);
+    border-radius: 12px;
+    color: var(--color-warning);
+    font-size: 22px;
+}
 
-/* ---------------------------------------------------------
-   NOTE CONTENT
---------------------------------------------------------- */
+.note-heading {
+    flex: 1;
+    min-width: 0;
+}
 
 .instruction-note h2 {
-    margin: 0 0 22px;
-
+    margin: 0 0 4px;
     font-family: "Manrope", sans-serif;
-    font-size: var(--text-2xl);
+    font-size: var(--text-xl);
+    color: var(--color-solid-line);
     font-weight: 500;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
 
-    color: #252525;
+.note-subtitle {
+    display: flex;
+}
+/*
+.note-close {
+    display: grid;
+    place-items: center;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    padding-right: 50px;
+    border: 0;
+    background: transparent;
+    color: var(--color-line-muted);
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.note-close:hover {
+    font-size: 18px;
+}
+*/
+
+.note-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    padding: 20px 0;
+    gap: 12px 16px;
+    background: transparent;
+    border-top: 1px solid var(--color-warning);
+    border-bottom: 1px solid var(--color-warning);
+    border-radius: 0;
+}
+
+.note-details dt {
+    font-size: var(--text-sm);
+    color: var(--color-line-muted);
+}
+
+.note-details dd {
+    margin: 2px 0 0;
+    font-size: var(--text-base);
+    overflow-wrap: anywhere;
+}
+
+.note-body h3 {
+    margin: 0 0 6px;
+    font-family: "Manrope", sans-serif;
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-solid-line);
 }
 
 .instruction-note p {
     margin: 0;
-
     font-family: "Inter", sans-serif;
-    font-size: var(--text-lg);
-    line-height: 1.4;
-
-    color: #252525;
-
+    font-size: var(--text-base);
+    color: var(--color-line-muted);
+    line-height: 1.5;
     overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.instruction-note p.is-empty {
+    color: var(--color-line-muted);
+    font-style: italic;
+}
+
+.note-footer {
+    border-top: 2px dashed var(--color-warning);
+    padding-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.note-link {
+    color: var(--color-warning);
+    font-size: var(--text-sm);
+}
+
+.note-link:hover {
+    opacity: 0.75;
+}
+
+button#note-done {
+    background: var(--color-warning);
+    color: var(--color-primary-surface);
+}
+
+button#note-done:hover {
+  background: var(--color-warning);
+  color: var(--color-primary-surface);
+  opacity: 0.65;
 }
 
 
-/* ---------------------------------------------------------
-   NOTE CLOSE BUTTON
---------------------------------------------------------- */
-
-.note-close {
-    position: absolute;
-    top: 12px;
-    right: 55px;
-    z-index: 2;
-
-    display: grid;
-    place-items: center;
-
-    width: 32px;
-    height: 32px;
-
-    border: 0;
-    border-radius: 50%;
-
-    background: var(--color-dark-hover);
-    color: #333333;
-
-    cursor: pointer;
+@media (max-width: 480px) {
+    .note-details {
+        grid-template-columns: 1fr;
+    }
 }
-
-.note-close:hover {
-    background: var(--color-dark-hover);
-}
-
 
 /* =========================================================
    MODAL SCROLL CONTROL
@@ -1236,16 +1315,7 @@ body.modal-open {
     }
 
     .instruction-note {
-        min-height: 260px;
-        padding: 48px 25px 30px;
-    }
-
-    .instruction-note h2 {
-        font-size: var(--text-xl);
-    }
-
-    .instruction-note p {
-        font-size: var(--text-base);
+        padding: 18px 18px 16px;
     }
 }
 
@@ -1281,8 +1351,23 @@ body.modal-open {
         padding: 6px 8px;
     }
 
-    .instruction-note {
-        padding-left: 20px;
-        padding-right: 20px;
-    }
+}
+
+/* =========================================================
+   HOVER PREVIEW: "+ N more medications"
+========================================================= */
+
+.preview-more {
+    padding: 8px 0 0;
+
+    border-top: 1px solid var(--color-line-lowopac);
+
+    font-size: var(--text-xs);
+    color: var(--color-line-muted);
+}
+
+.preview-medication.highlight {
+    border-radius: 8px;
+    box-shadow: 0 0 0 3px var(--color-secondary);
+    background: var(--color-secondary-surface);
 }

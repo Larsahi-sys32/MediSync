@@ -138,68 +138,35 @@ let uploadedImageUrl = null;
 // Data exists only while the page is open.
 // Refreshing the page clears all data.
 
-let medications = [
-  {
-  id: "med-001",
+const Store = window.MediSync;
+const Sched = window.MSSchedule;
 
-    name: "Amoxicillin",
-    strength: "500 mg",
-    form: "Capsule",
+// Medications now live in the shared store (one list per profile),
+// so every page and every profile sees the same data.
+let currentProfileId = Store.getCurrentProfileId();
 
-    doseAmount: "1 capsule",
+let medications = Store.getMedications(currentProfileId);
 
-    quantityAvailable: "24",
-
-    scheduleType: "daily",
-    frequency: "3 times daily",
-    takeEvery: "",
-
-    reminderTimes: [
-      "08:00",
-      "14:00",
-      "20:00"
-    ],
-
-    startDate: "2026-11-20",
-    endDate: "2026-11-30",
-
-    prescribingDoctor: "Dr. Michael Santos",
-
-    instructions: "Take with food. Complete the prescribed course.",
-
-    image: {
-      type: "preset",
-      value: "capsule"
-    },
-
-    status: "active",
-
-    createdAt: "2026-11-26T08:00:00.000Z"
-  },
-  {
-    id: "med-002",
-    name: "Cetirizine",
-    strength: "10 mg",
-    form: "Tablet",
-    doseAmount: "1 tablet",
-    // No quantityAvailable property
-    scheduleType: "daily",
-    frequency: "Once daily",
-    takeEvery: "",
-    reminderTimes: ["08:00"],
-    startDate: "2026-11-26",
-    endDate: "2026-12-05",
-    prescribingDoctor: "Dr. Maria Reyes",
-    instructions: "Take as prescribed.",
-    image: {
-      type: "preset",
-      value: "tablet"
-    },
-    status: "active",
-    createdAt: "2026-11-26T09:00:00.000Z"
-  }
-];
 let drafts = [];
+
+// "manage" | "view" | "disabled" for the selected profile's medications.
+let accessLevel = "manage";
+
+const canManage = () => accessLevel === "manage";
+
+function persistMedications() {
+  if (!Store.save()) {
+    Store.ui.toast("Could not save. Browser storage may be full (try a smaller image).", { type: "error" });
+  }
+}
+
+function requireManage() {
+  if (canManage()) return true;
+
+  Store.ui.toast("You have view-only access to this profile.", { type: "error" });
+
+  return false;
+}
 
 
 // ========================================
@@ -222,6 +189,9 @@ function escapeHTML(value = "") {
 // ========================================
 
 function switchMainTab(tabName) {
+  // Only people with "manage" access can open the Add Medication form.
+  if (tabName === "add" && accessLevel !== "manage") tabName = "list";
+
   const showList = tabName === "list";
 
   medicationPanels.list.hidden = !showList;
@@ -275,6 +245,8 @@ medicationTabs.forEach((tab, index) => {
 
 document.querySelectorAll("[data-open-add]").forEach(button => {
   button.addEventListener("click", () => {
+    if (!requireManage()) return;
+
     resetForm();
     switchMainTab("add");
   });
@@ -339,6 +311,13 @@ function validateStep(index) {
   ].filter(field => field.required && !field.disabled);
 
   for (const field of fields) {
+    // Typeable comboboxes validate through their visible input.
+    if (field._msCombobox) {
+      if (!field._msCombobox.validate()) return false;
+
+      continue;
+    }
+
     if (!field.checkValidity()) {
       field.reportValidity();
       field.focus();
@@ -356,17 +335,37 @@ function validateStep(index) {
       return false;
     }
 
-    const reminderTimes = [
+    const reminderInputs = [
       ...reminderList.querySelectorAll(
         'input[type="time"]'
       )
     ];
 
-    if (!reminderTimes.some(input => input.value)) {
-      reminderTimes[0]?.focus();
+    const reminderError = getReminderError();
+
+    const emptyInput = reminderInputs.find(input => !input.value);
+
+    if (!reminderInputs.length || emptyInput) {
+      reminderError.textContent = "Enter every reminder time before continuing.";
+      reminderError.hidden = false;
+
+      (emptyInput || reminderInputs[0])?.focus();
 
       return false;
     }
+
+    const values = reminderInputs.map(input => input.value);
+
+    if (new Set(values).size !== values.length) {
+      reminderError.textContent = "Reminder times must be different from each other.";
+      reminderError.hidden = false;
+
+      reminderInputs[0].focus();
+
+      return false;
+    }
+
+    reminderError.hidden = true;
   }
 
   return true;
@@ -432,15 +431,134 @@ formType.addEventListener(
 
 
 // ========================================
-// 10. SCHEDULE TYPE
+// 10. SCHEDULE TYPE + 11. SMART REMINDER TIMES
 // ========================================
 
-function updateScheduleFields() {
-  const selectedType = medicationForm.querySelector(
-    'input[name="schedule_type"]:checked'
-  )?.value;
+/*
+  Daily Frequency  -> one time field per dose (Once = 1, Twice = 2, ...).
+                      Changing the frequency adds / removes fields but
+                      remembers what was typed so nothing valid is lost.
+  Hourly Interval  -> only the first time is typed. The rest are
+                      calculated from "Take Every" (and marked "+1 day"
+                      when they pass midnight).
+*/
 
-  const isInterval = selectedType === "interval";
+const reminderState = {
+  daily: [],
+  intervalFirst: ""
+};
+
+function getScheduleType() {
+  return medicationForm.querySelector(
+    'input[name="schedule_type"]:checked'
+  )?.value || "daily";
+}
+
+function getReminderHint() {
+  let hint = document.getElementById("reminder-hint");
+
+  if (!hint) {
+    hint = document.createElement("small");
+    hint.id = "reminder-hint";
+    hint.className = "field-hint";
+    reminderList.after(hint);
+  }
+
+  return hint;
+}
+
+function getReminderError() {
+  let error = document.getElementById("reminder-error");
+
+  if (!error) {
+    error = document.createElement("span");
+    error.id = "reminder-error";
+    error.className = "ms-field-error";
+    error.setAttribute("role", "alert");
+    error.hidden = true;
+    getReminderHint().after(error);
+  }
+
+  return error;
+}
+
+function buildReminderRow(value, { readonly = false, label = "", nextDay = false } = {}) {
+  const row = document.createElement("div");
+
+  row.className = "reminder-row";
+
+  row.innerHTML = `
+    <input
+      type="time"
+      name="reminder_times[]"
+      aria-label="${Store.ui.escapeHTML(label || "Reminder time")}"
+      ${readonly ? "readonly tabindex=\"-1\"" : ""}
+      required
+    >
+    ${nextDay ? '<span class="reminder-next-day">+1 day</span>' : ""}
+  `;
+
+  row.querySelector("input").value = value || "";
+
+  return row;
+}
+
+// Rebuilds the reminder fields from the current schedule choices.
+function syncReminderRows() {
+  const isInterval = getScheduleType() === "interval";
+  const hint = getReminderHint();
+
+  getReminderError().hidden = true;
+
+  reminderList.innerHTML = "";
+
+  if (isInterval) {
+    const hours = Sched.intervalToHours(intervalSelect.value);
+
+    reminderList.appendChild(
+      buildReminderRow(reminderState.intervalFirst, { label: "First reminder time" })
+    );
+
+    const generated = hours && reminderState.intervalFirst
+      ? Sched.generateIntervalTimes(reminderState.intervalFirst, hours)
+      : [];
+
+    generated.slice(1).forEach((item, index) => {
+      reminderList.appendChild(
+        buildReminderRow(item.time, {
+          readonly: true,
+          label: `Reminder time ${index + 2} (calculated)`,
+          nextDay: item.dayOffset > 0
+        })
+      );
+    });
+
+    hint.textContent = !hours
+      ? "Choose how often to take it, then enter the first reminder time."
+      : !reminderState.intervalFirst
+        ? `Enter the first reminder time. The other ${Math.max(0, 24 / hours - 1)} reminders are calculated for you.`
+        : "Only the first time is entered. The rest follow your “Take Every” interval automatically.";
+
+    return;
+  }
+
+  const count = Sched.frequencyToCount(frequencySelect.value) || 1;
+
+  for (let index = 0; index < count; index++) {
+    reminderList.appendChild(
+      buildReminderRow(reminderState.daily[index] || "", {
+        label: `Reminder time ${index + 1} of ${count}`
+      })
+    );
+  }
+
+  hint.textContent = Sched.frequencyToCount(frequencySelect.value)
+    ? `${count} reminder ${count === 1 ? "time is" : "times are"} needed for “${frequencySelect.value}”.`
+    : "Choose a frequency to set how many reminder times you need.";
+}
+
+function updateScheduleFields() {
+  const isInterval = getScheduleType() === "interval";
 
   // Frequency settings
   frequencyGroup.hidden = isInterval;
@@ -451,129 +569,139 @@ function updateScheduleFields() {
   intervalGroup.hidden = !isInterval;
   intervalSelect.disabled = !isInterval;
   intervalSelect.required = isInterval;
+
+  MSSmart.refreshCombobox(frequencySelect);
+  MSSmart.refreshCombobox(intervalSelect);
+
+  syncReminderRows();
 }
 
 medicationForm.querySelectorAll(
   'input[name="schedule_type"]'
 ).forEach(radio => {
-  radio.addEventListener(
-    "change",
-    updateScheduleFields
-  );
+  radio.addEventListener("change", updateScheduleFields);
 });
 
+frequencySelect.addEventListener("change", syncReminderRows);
+intervalSelect.addEventListener("change", syncReminderRows);
 
-// ========================================
-// 11. MULTIPLE REMINDER TIMES
-// ========================================
+// Remember typed times so changing the frequency never throws them away.
+reminderList.addEventListener("input", event => {
+  const input = event.target.closest('input[type="time"]');
 
-function renderReminderRows() {
-  const rows = [
-    ...reminderList.querySelectorAll(".reminder-row")
-  ];
+  if (!input || input.readOnly) return;
 
-  rows.forEach((row, index) => {
-    const isFirst = index === 0;
-    const isLast = index === rows.length - 1;
+  const inputs = [...reminderList.querySelectorAll('input[type="time"]')];
 
-    // Remove existing buttons before rebuilding controls.
-    row.querySelectorAll("button").forEach(button => {
-      button.remove();
-    });
+  if (getScheduleType() === "interval") {
+    reminderState.intervalFirst = input.value;
 
-    // Only added rows have a remove button.
-    if (!isFirst) {
-      const removeButton = document.createElement("button");
-
-      removeButton.type = "button";
-      removeButton.className = "remove-reminder";
-      removeButton.setAttribute("aria-label", "Remove reminder");
-
-      removeButton.innerHTML = `
-        <i class="fa-solid fa-minus"></i>
-      `;
-
-      row.appendChild(removeButton);
+    // Regenerate the calculated rows without losing focus on the first field.
+    if (Sched.intervalToHours(intervalSelect.value) && input.value) {
+      syncReminderRows();
+      reminderList.querySelector("input")?.focus();
     }
-
-    // Only the last row has an add button.
-    if (isLast) {
-      const addButton = document.createElement("button");
-
-      addButton.type = "button";
-      addButton.className = "add-reminder";
-      addButton.setAttribute("aria-label", "Add reminder");
-
-      addButton.innerHTML = `
-        <i class="fa-solid fa-plus"></i>
-      `;
-
-      row.appendChild(addButton);
-    }
-  });
-}
-
-
-// Create a reminder row.
-
-function addReminderRow(value = "") {
-  const row = document.createElement("div");
-
-  row.className = "reminder-row";
-
-  row.innerHTML = `
-    <input
-      type="time"
-      name="reminder_times[]"
-      aria-label="Reminder time"
-      required
-    >
-  `;
-
-  row.querySelector("input").value = value;
-
-  reminderList.appendChild(row);
-
-  renderReminderRows();
-}
-
-
-// Handle add and remove buttons.
-
-reminderList.addEventListener("click", event => {
-
-  // ADD REMINDER
-
-  const addButton = event.target.closest(".add-reminder");
-
-  if (addButton) {
-    addReminderRow();
-
-    reminderList.lastElementChild
-      ?.querySelector("input")
-      ?.focus();
 
     return;
   }
 
-
-  // REMOVE REMINDER
-
-  const removeButton = event.target.closest(".remove-reminder");
-
-  if (removeButton) {
-    const row = removeButton.closest(".reminder-row");
-
-    row.remove();
-
-    renderReminderRows();
-  }
-
+  reminderState.daily[inputs.indexOf(input)] = input.value;
+  getReminderError().hidden = true;
 });
 
+// Restore reminder values (drafts) into the smart fields.
+function setReminderValues(times, scheduleType) {
+  const list = Array.isArray(times) ? times : [];
+
+  reminderState.daily = scheduleType === "interval" ? [] : [...list];
+  reminderState.intervalFirst = scheduleType === "interval" ? (list[0] || "") : "";
+}
+
 // ========================================
-// 12. IMAGE PREVIEW
+// 12. IMAGE PREVIEW AND PERSISTENCE
 // ========================================
+
+/*
+  Uploaded pictures used to be stored as a file NAME only (and a
+  temporary blob URL), so the picture vanished when saving. The
+  image is now read, scaled down, and kept as a data URL inside
+  the medication record itself, so it survives step changes,
+  saving, viewing details, editing, and page navigation.
+*/
+
+const MAX_IMAGE_FILE_BYTES = 8 * 1024 * 1024;
+const MAX_IMAGE_SIDE = 480;
+
+let imageProcessing = null;
+
+function readFileAsDataURL(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+}
+
+function scaleImage(dataUrl) {
+  return new Promise(resolve => {
+    const image = new Image();
+
+    image.onload = () => {
+      const scale = Math.min(1, MAX_IMAGE_SIDE / Math.max(image.width, image.height));
+      const width = Math.max(1, Math.round(image.width * scale));
+      const height = Math.max(1, Math.round(image.height * scale));
+
+      const canvas = document.createElement("canvas");
+
+      canvas.width = width;
+      canvas.height = height;
+
+      const context = canvas.getContext("2d");
+
+      context.fillStyle = "#ffffff";
+      context.fillRect(0, 0, width, height);
+      context.drawImage(image, 0, 0, width, height);
+
+      resolve(canvas.toDataURL("image/jpeg", 0.85));
+    };
+
+    image.onerror = () => resolve(null);
+    image.src = dataUrl;
+  });
+}
+
+// Shared by the Add form and the details editor.
+async function processImageFile(file) {
+  if (!file || !file.type.startsWith("image/")) {
+    Store.ui.toast("Please choose an image file (JPG, PNG, WEBP...).", { type: "error" });
+    return null;
+  }
+
+  if (file.size > MAX_IMAGE_FILE_BYTES) {
+    Store.ui.toast("That image is larger than 8 MB. Please choose a smaller one.", { type: "error" });
+    return null;
+  }
+
+  try {
+    const scaled = await scaleImage(await readFileAsDataURL(file));
+
+    if (!scaled) throw new Error("decode failed");
+
+    return scaled;
+  } catch (error) {
+    Store.ui.toast("That image could not be read. Try a different file.", { type: "error" });
+    return null;
+  }
+}
+
+const presetIconMap = {
+  bottle: "fa-prescription-bottle-medical",
+  tablet: "fa-tablets",
+  capsule: "fa-capsules",
+  pills: "fa-pills"
+};
 
 function setPresetImage(preset) {
   selectedImage = {
@@ -589,17 +717,10 @@ function setPresetImage(preset) {
 
   fileNameText.textContent = "No file chosen";
 
-  const iconMap = {
-    bottle: "fa-prescription-bottle-medical",
-    tablet: "fa-tablets",
-    capsule: "fa-capsules",
-    pills: "fa-pills"
-  };
-
   imagePreview.innerHTML = `
     <i
       class="fa-solid ${
-        iconMap[preset] || iconMap.bottle
+        presetIconMap[preset] || presetIconMap.bottle
       }"
       aria-hidden="true"
     ></i>
@@ -630,6 +751,40 @@ function setPresetImage(preset) {
   });
 }
 
+function setUploadedImage(image) {
+  selectedImage = {
+    type: "upload",
+    value: image.value || "Uploaded image",
+    dataUrl: image.dataUrl
+  };
+
+  removeImageButton.hidden = false;
+
+  imagePreview.innerHTML = `
+    <img
+      src="${image.dataUrl}"
+      alt="Selected medication image preview"
+    >
+  `;
+
+  fileNameText.textContent = selectedImage.value;
+
+  presetButtons.forEach(button => {
+    button.classList.remove("selected");
+
+    button.setAttribute("aria-pressed", "false");
+  });
+}
+
+// Restore any saved image (presets and uploads) into the form.
+function applyImageSelection(image) {
+  if (image && image.type === "upload" && image.dataUrl) {
+    setUploadedImage(image);
+  } else {
+    setPresetImage(image?.type === "preset" ? image.value || "bottle" : "bottle");
+  }
+}
+
 
 // Preset image buttons
 
@@ -647,41 +802,18 @@ customImageInput.addEventListener("change", () => {
 
   if (!file) return;
 
-  if (!file.type.startsWith("image/")) {
-    customImageInput.value = "";
+  fileNameText.textContent = "Reading image...";
 
-    return;
-  }
+  imageProcessing = processImageFile(file).then(dataUrl => {
+    imageProcessing = null;
 
-  if (uploadedImageUrl) {
-    URL.revokeObjectURL(uploadedImageUrl);
-  }
+    if (!dataUrl) {
+      customImageInput.value = "";
+      applyImageSelection(selectedImage);
+      return;
+    }
 
-  uploadedImageUrl = URL.createObjectURL(file);
-
-  selectedImage = {
-    type: "upload",
-    value: file.name
-  };
-
-  removeImageButton.hidden = false;
-
-  imagePreview.innerHTML = `
-    <img
-      src="${uploadedImageUrl}"
-      alt="Selected medication image preview"
-    >
-  `;
-
-  fileNameText.textContent = file.name;
-
-  presetButtons.forEach(button => {
-    button.classList.remove("selected");
-
-    button.setAttribute(
-      "aria-pressed",
-      "false"
-    );
+    setUploadedImage({ value: file.name, dataUrl });
   });
 });
 
@@ -689,26 +821,18 @@ customImageInput.addEventListener("change", () => {
 // Remove image button
 
 removeImageButton.addEventListener("click", () => {
-
-  if (uploadedImageUrl) {
-    URL.revokeObjectURL(uploadedImageUrl);
-    uploadedImageUrl = null;
-  }
-
   customImageInput.value = "";
 
   setPresetImage("bottle");
-
-  removeImageButton.hidden = true;
-
 });
 
 
 // Get selected image data
 
 function getImageData() {
-  return selectedImage;
+  return { ...selectedImage };
 }
+
 // ========================================
 // 13. FORM DATA
 // ========================================
@@ -821,23 +945,19 @@ function validateWholeForm() {
 function resetForm() {
   medicationForm.reset();
 
-  reminderList.innerHTML = "";
-
-  addReminderRow();
+  setReminderValues([], "daily");
 
   showStep(0);
 
   updateQuantityAvailability();
 
+  document.querySelectorAll("select[data-combobox-ready]").forEach(MSSmart.refreshCombobox);
+
   updateScheduleFields();
 
   setPresetImage("bottle");
 
-  if (uploadedImageUrl) {
-    URL.revokeObjectURL(uploadedImageUrl);
-  }
-
-  uploadedImageUrl = null;
+  imageProcessing = null;
 }
 
 
@@ -845,8 +965,13 @@ function resetForm() {
 // 16. SUBMIT MEDICATION
 // ========================================
 
-medicationForm.addEventListener("submit", event => {
+medicationForm.addEventListener("submit", async event => {
   event.preventDefault();
+
+  if (!requireManage()) return;
+
+  // Wait for a picture that is still being read/scaled.
+  if (imageProcessing) await imageProcessing;
 
   if (!validateWholeForm()) {
     return;
@@ -854,8 +979,10 @@ medicationForm.addEventListener("submit", event => {
 
   const medication = getFormData();
 
-  // Save temporarily in JavaScript memory.
+  // Save in the shared store (kept with the selected profile).
   medications.unshift(medication);
+
+  persistMedications();
 
   // Clear the form.
   resetForm();
@@ -1097,14 +1224,16 @@ function loadDraft(draft) {
 
   // Restore reminder times.
 
-  reminderList.innerHTML = "";
+  setReminderValues(draft.reminderTimes, draft.scheduleType);
 
-  (
-    draft.reminderTimes?.length
-      ? draft.reminderTimes
-      : [""]
-  ).forEach(time => {
-    addReminderRow(time);
+  // Typeable comboboxes mirror their <select>.
+
+  [[formType, draft.form], [frequencySelect, draft.frequency], [intervalSelect, draft.takeEvery]].forEach(([select, value]) => {
+    if (value && ![...select.options].some(option => option.value === value)) {
+      select.add(new Option(value, value));
+    }
+
+    select.value = value || "";
   });
 
 
@@ -1112,18 +1241,14 @@ function loadDraft(draft) {
 
   updateQuantityAvailability();
 
+  MSSmart.refreshCombobox(formType);
+
   updateScheduleFields();
 
 
-  // Restore preset image.
+  // Restore the saved image (preset OR uploaded picture).
 
-  if (draft.image?.type === "preset") {
-    setPresetImage(
-      draft.image.value || "bottle"
-    );
-  } else {
-    setPresetImage("bottle");
-  }
+  applyImageSelection(draft.image);
 
 
   // Restore previous form step.
@@ -1214,7 +1339,7 @@ medicationList.addEventListener("click", event => {
     "[data-refill-id]"
   );
 
-  if (!refillButton) return;
+  if (!refillButton || !requireManage()) return;
 
   const medication = medications.find(
     item => item.id === refillButton.dataset.refillId
@@ -1274,14 +1399,25 @@ refillForm.addEventListener("submit", event => {
     return;
   }
 
+  if (!requireManage()) {
+    closeRefillModal();
+    return;
+  }
+
   // UPDATE AVAILABLE STOCK
 
   medication.quantityAvailable =
     String(currentStock + quantity);
 
-  // REFRESH MEDICATION LIST
+  persistMedications();
+
+  Store.ui.toast(`${medication.name} stock updated.`, { type: "success" });
+
+  // REFRESH MEDICATION LIST (and other pages' reminders)
 
   renderMedications();
+
+  Store.emit("medisync:datachange", { reason: "refill" });
 
   closeRefillModal();
 
@@ -1321,7 +1457,28 @@ refillModal.addEventListener("click", event => {
 // 26. RENDER MEDICATIONS
 // ========================================
 
+function medicationImageMarkup(medication) {
+  const image = medication.image || {};
+
+  if (image.type === "upload" && image.dataUrl) {
+    return `<img src="${image.dataUrl}" alt="${escapeHTML(medication.name)}">`;
+  }
+
+  return `<i class="fa-solid ${presetIconMap[image.value] || presetIconMap.bottle}"></i>`;
+}
+
 function renderMedications() {
+  medications = Store.getMedications(currentProfileId);
+
+  // No access: render nothing at all (no restricted data in the page).
+  if (accessLevel === "disabled") {
+    medicationList.innerHTML = "";
+    medicationList.hidden = true;
+    emptyMedications.classList.remove("visible");
+    medicationTotal.textContent = "";
+    return;
+  }
+
   const searchTerm = medicationSearch.value
     .trim()
     .toLowerCase();
@@ -1397,7 +1554,7 @@ function renderMedications() {
       paragraph.textContent =
         "Your medications will appear here after you add them.";
 
-      addButton.hidden = false;
+      addButton.hidden = !canManage();
     }
 
     return;
@@ -1450,9 +1607,12 @@ function renderMedications() {
 
         <div class="medication-information">
 
-          <div class="medication-img" aria-hidden="true">
-            <i class="fa-solid fa-prescription-bottle-medical"></i>
-          </div>
+          <button type="button" class="medication-img"
+            data-image-id="${escapeHTML(medication.id)}"
+            aria-label="View ${escapeHTML(medication.name)} image"
+            title="View image">
+            ${medicationImageMarkup(medication)}
+          </button>
 
           <div class="medication-details">
             <h3>${escapeHTML(medication.name)}</h3>
@@ -1492,6 +1652,7 @@ function renderMedications() {
         <div class="medication-actions">
 
           ${
+            canManage() &&
             medication.quantityAvailable !== undefined &&
             medication.quantityAvailable !== null &&
             medication.quantityAvailable !== ""
@@ -1509,13 +1670,17 @@ function renderMedications() {
             : ""
           }
 
-          <button
-            type="button"
-            class="medication-status ${statusClass}"
-            data-status-id="${escapeHTML(medication.id)}"
-          >
-            ${statusLabel}
-          </button>
+          ${
+            canManage()
+              ? `<button
+                  type="button"
+                  class="medication-status ${statusClass}"
+                  data-status-id="${escapeHTML(medication.id)}"
+                >
+                  ${statusLabel}
+                </button>`
+              : `<span class="medication-status ${statusClass}" aria-label="Status: ${statusLabel}">${statusLabel}</span>`
+          }
 
           <button
             type="button"
@@ -1559,7 +1724,83 @@ medicationFilter.addEventListener(
 // 29. MEDICATION STATUS AND DETAILS
 // ========================================
 
+// ========================================
+// ENLARGED MEDICATION IMAGE
+// ========================================
+
+const imageViewer = document.createElement("div");
+
+imageViewer.className = "image-viewer-overlay";
+imageViewer.setAttribute("aria-hidden", "true");
+
+imageViewer.innerHTML = `
+  <div class="image-viewer" role="dialog" aria-modal="true" aria-labelledby="image-viewer-title">
+    <button type="button" class="image-viewer-close" aria-label="Close image">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+
+    <div class="image-viewer-picture"></div>
+    <h2 id="image-viewer-title"></h2>
+  </div>
+`;
+
+document.body.appendChild(imageViewer);
+
+const imageViewerPicture = imageViewer.querySelector(".image-viewer-picture");
+const imageViewerTitle = imageViewer.querySelector("#image-viewer-title");
+const imageViewerClose = imageViewer.querySelector(".image-viewer-close");
+
+let imageViewerTrigger = null;
+
+function openImageViewer(medication, trigger) {
+  imageViewerTrigger = trigger;
+
+  imageViewerPicture.innerHTML = medicationImageMarkup(medication);
+  imageViewerTitle.textContent = medication.name;
+
+  imageViewer.classList.add("is-open");
+  imageViewer.setAttribute("aria-hidden", "false");
+
+  imageViewerClose.focus();
+}
+
+function closeImageViewer() {
+  if (!imageViewer.classList.contains("is-open")) return;
+
+  imageViewer.classList.remove("is-open");
+  imageViewer.setAttribute("aria-hidden", "true");
+
+  if (imageViewerTrigger && document.contains(imageViewerTrigger)) imageViewerTrigger.focus();
+
+  imageViewerTrigger = null;
+}
+
+imageViewerClose.addEventListener("click", closeImageViewer);
+
+imageViewer.addEventListener("click", event => {
+  if (event.target === imageViewer) closeImageViewer();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeImageViewer();
+});
+
+document.addEventListener("medisync:profilechange", closeImageViewer);
+
+
 medicationList.addEventListener("click", event => {
+
+  // Enlarge medication image.
+
+  const imageButton = event.target.closest("[data-image-id]");
+
+  if (imageButton) {
+    const medication = medications.find(item => item.id === imageButton.dataset.imageId);
+
+    if (medication) openImageViewer(medication, imageButton);
+
+    return;
+  }
 
   // Change medication status.
 
@@ -1573,14 +1814,18 @@ medicationList.addEventListener("click", event => {
       item => item.id === statusButton.dataset.statusId
     );
 
-    if (!medication) return;
+    if (!medication || !requireManage()) return;
 
     medication.status =
       medication.status === "inactive"
         ? "active"
         : "inactive";
 
+    persistMedications();
+
     renderMedications();
+
+    Store.emit("medisync:datachange", { reason: "status" });
 
     return;
   }
@@ -1606,39 +1851,6 @@ medicationList.addEventListener("click", event => {
 
 
 // ========================================
-// 30. PROFILE SELECTOR
-// ========================================
-
-const profileSelector =
-  document.getElementById("profile-selector");
-
-const selectedProfile =
-  document.getElementById("selected-profile");
-
-const dropdownCurrentName =
-  document.getElementById("dropdown-current-name");
-
-
-document.querySelectorAll(".connected-profile").forEach(
-  profile => {
-
-    profile.addEventListener("click", () => {
-
-      const name = profile.dataset.profile;
-
-      selectedProfile.textContent = name;
-
-      dropdownCurrentName.textContent = name;
-
-      profileSelector.open = false;
-
-    });
-
-  }
-);
-
-
-// ========================================
 // MEDICATION DETAILS WORKSPACE
 // ========================================
 const detailsWorkspace = document.getElementById("medication-details-workspace");
@@ -1656,7 +1868,7 @@ function detailsBox(value, extra="") { return `<div class="details-value-box ${e
 function detailsField(label, key, value, type="text", options=null, hint="", required=false) {
  const id=`details-${key}`;
  let control;
- if(options) control=`<select id="${id}" data-detail-key="${key}"><option value="">Select</option>${options.map(o=>`<option value="${escapeHTML(o)}" ${o===value?'selected':''}>${escapeHTML(o)}</option>`).join('')}</select>`;
+ if(options){ const comboKinds={form:'form',frequency:'frequency',takeEvery:'interval'}; const list=value&&!options.includes(value)?[value,...options]:options; control=`<select id="${id}" data-detail-key="${key}" ${comboKinds[key]?`data-combobox="${comboKinds[key]}"`:''}><option value="">Select</option>${list.map(o=>`<option value="${escapeHTML(o)}" ${o===value?'selected':''}>${escapeHTML(o)}</option>`).join('')}</select>`; }
  else if(type==='textarea') control=`<textarea id="${id}" data-detail-key="${key}" rows="4">${escapeHTML(value??'')}</textarea>`;
  else control=`<input id="${id}" type="${type}" data-detail-key="${key}" value="${escapeHTML(value??'')}" ${type==='number'?'min="0" step="1"':''}>`;
  return `<div class="form-group details-field"><label for="${id}">${label}${required?'<span class="required-mark">*</span>':''}</label>${detailsEditing?control:detailsBox(value)}${detailsEditing&&hint?`<small class="field-hint">${hint}</small>`:''}</div>`;
@@ -1667,20 +1879,48 @@ function detailsImageStep(m) {
  const uploadName=image.type==="upload"?(image.value||"Uploaded image"):"";
  const icon=detailsPresetIcons[preset]||detailsPresetIcons.bottle;
  const displayName=preset?`${preset.charAt(0).toUpperCase()+preset.slice(1)} preset`:uploadName;
- const preview=image.type==="upload"&&detailsUploadUrl?`<img src="${detailsUploadUrl}" alt="Selected medication image">`:`<i class="fa-solid ${icon}" aria-hidden="true"></i>`;
+ const preview=image.type==="upload"&&image.dataUrl?`<img src="${image.dataUrl}" alt="Selected medication image">`:`<i class="fa-solid ${icon}" aria-hidden="true"></i>`;
  if(!detailsEditing) return `<div class="image-grid details-image-grid"><div class="preview-col details-preview">${preview}<span>${escapeHTML(displayName||"Medication image")}</span></div><div class="image-options"><div class="presets-panel"><h3>Medication Image</h3>${detailsBox(displayName||"No image selected")}</div></div></div>`;
  return `<div class="image-grid details-image-grid"><div class="preview-col details-preview" id="details-image-preview">${preview}<span>${escapeHTML(displayName||"Image preview")}</span></div><div class="image-options"><div class="presets-panel"><h3>History / Presets</h3><div class="presets-row" role="group" aria-label="Choose medication image">${Object.keys(detailsPresetIcons).map(p=>`<button type="button" class="preset-item ${p===preset?'selected':''}" data-details-preset="${p}" aria-pressed="${p===preset}" aria-label="${p} icon"><i class="fa-solid ${detailsPresetIcons[p]}"></i></button>`).join('')}</div></div><div class="upload-row details-upload-row"><label for="details-custom-image" class="btn-attach">Attach Image <i class="fa-solid fa-paperclip"></i></label><span id="details-file-name" class="file-name">${escapeHTML(uploadName||"No file chosen")}</span><input type="file" id="details-custom-image" accept="image/*" hidden><button type="button" class="remove-image details-remove-image" id="details-remove-image" aria-label="Remove selected image" title="Remove selected image" ${image.type!=='upload'?'hidden':''}><i class="fa-solid fa-xmark"></i></button></div></div></div>`;
 }
+let detailsStash = [];
+
+// Keeps reminder times consistent with the chosen schedule (same rules as the Add form).
+function applyDetailsSchedule(m) {
+  (m.reminderTimes || []).forEach((time, index) => { if (time) detailsStash[index] = time; });
+
+  if (m.scheduleType === "interval") {
+    const hours = Sched.intervalToHours(m.takeEvery);
+    const first = (m.reminderTimes || [])[0] || detailsStash[0] || "";
+
+    m.reminderTimes = hours && first
+      ? Sched.generateIntervalTimes(first, hours).map(item => item.time)
+      : (first ? [first] : []);
+
+    m.frequency = "";
+  } else {
+    const count = Sched.frequencyToCount(m.frequency) || (m.reminderTimes || []).length || 1;
+
+    m.reminderTimes = Array.from({ length: count }, (_, index) =>
+      (m.reminderTimes || [])[index] || detailsStash[index] || ""
+    );
+
+    m.takeEvery = "";
+  }
+}
+
 function detailsReminderRows(m) {
  const times=Array.isArray(m.reminderTimes)?m.reminderTimes:[];
- if(!detailsEditing) return `<div class="form-group details-field reminder-group"><label>Reminder Time(s)</label><div class="reminder-list details-reminder-list">${times.length?times.map(t=>`<div class="reminder-row"><div class="details-value-box reminder-value">${escapeHTML(t)}</div></div>`).join(''):'<div class="details-value-box">No reminder set</div>'}</div></div>`;
- return `<div class="form-group reminder-group details-field"><label>Reminder Time(s) <span>*</span></label><div class="reminder-list details-reminder-list">${times.map((t,i)=>`<div class="reminder-row"><input type="time" data-details-reminder value="${escapeHTML(t)}" aria-label="Reminder time ${i+1}">${i===times.length-1?'<button type="button" class="add-reminder" id="details-add-reminder" aria-label="Add reminder"><i class="fa-solid fa-plus"></i></button>':''}${times.length>1?`<button type="button" class="remove-reminder" data-remove-reminder aria-label="Remove reminder"><i class="fa-solid fa-minus"></i></button>`:''}</div>`).join('')}${times.length===0?'<div class="reminder-row"><input type="time" data-details-reminder aria-label="Reminder time"><button type="button" class="add-reminder" id="details-add-reminder" aria-label="Add reminder"><i class="fa-solid fa-plus"></i></button></div>':''}</div></div>`;
+ if(!detailsEditing) return `<div class="form-group details-field reminder-group"><label>Reminder Time(s)</label><div class="reminder-list details-reminder-list">${times.length?times.map((t,i)=>`<div class="reminder-row"><div class="details-value-box reminder-value">${escapeHTML(Sched.formatTime12(t))}${m.scheduleType==='interval'&&Sched.toMinutes(t)<Sched.toMinutes(times[0])?' <small>(+1 day)</small>':''}</div></div>`).join(''):'<div class="details-value-box">No reminder set</div>'}</div></div>`;
+ const isInterval=m.scheduleType==='interval';
+ const rows=isInterval?(times.length?times:['']):(times.length?times:['']);
+ return `<div class="form-group reminder-group details-field"><label>Reminder Time(s) <span>*</span></label><div class="reminder-list details-reminder-list">${rows.map((t,i)=>{const readonly=isInterval&&i>0;const nextDay=isInterval&&i>0&&Sched.toMinutes(t)<Sched.toMinutes(rows[0]);return `<div class="reminder-row"><input type="time" data-details-reminder value="${escapeHTML(t)}" ${readonly?'readonly tabindex="-1"':''} aria-label="Reminder time ${i+1}">${nextDay?'<span class="reminder-next-day">+1 day</span>':''}</div>`;}).join('')}</div><small class="field-hint">${isInterval?'Enter the first time. The rest are calculated from “Take Every”.':'One time field per daily dose, based on “Frequency”.'}</small></div>`;
 }
 function detailsRender() {
  const m=medications.find(x=>x.id===viewedMedicationId); if(!m)return;
  const statusClass=m.status==='inactive'?'inactive':'';
- detailsIdentity.innerHTML=`<h2>${escapeHTML(m.name)}</h2><button type="button" class="medication-status ${statusClass}" id="details-status">${m.status==='inactive'?'Inactive':'Active'}</button>`;
- detailsTopActions.innerHTML=detailsEditing?`<div class="details-save-cancel"><button type="button" class="details-icon-action" id="details-cancel-edit">Cancel</button><button type="button" class="details-icon-action" id="details-save-edit"><i class="fa-solid fa-check"></i> Save</button></div>`:`<button type="button" class="details-icon-action" id="details-edit"><i class="fa-solid fa-pen"></i> Edit</button><button type="button" class="details-icon-action danger" id="details-delete" title="Delete medication" aria-label="Delete medication"><i class="fa-solid fa-trash"></i></button>`;
+ detailsIdentity.innerHTML=`<h2>${escapeHTML(m.name)}</h2>${canManage()?`<button type="button" class="medication-status ${statusClass}" id="details-status">${m.status==='inactive'?'Inactive':'Active'}</button>`:`<span class="medication-status ${statusClass}" id="details-status">${m.status==='inactive'?'Inactive':'Active'}</span>`}`;
+ detailsTopActions.innerHTML=!canManage()?'':detailsEditing?`<div class="details-save-cancel"><button type="button" class="details-icon-action" id="details-cancel-edit">Cancel</button><button type="button" class="details-icon-action" id="details-save-edit"><i class="fa-solid fa-check"></i> Save</button></div>`:`<button type="button" class="details-icon-action" id="details-edit"><i class="fa-solid fa-pen"></i> Edit</button><button type="button" class="details-icon-action danger" id="details-delete" title="Delete medication" aria-label="Delete medication"><i class="fa-solid fa-trash"></i></button>`;
  const nameField=detailsField('Medication Name','name',m.name,'text',null,'',true);
  const strengthForm=`<div class="form-row">${detailsField('Strength','strength',m.strength,'text',null,'',true)}${detailsField('Form','form',m.form,'text',['Tablet','Capsule','Liquid','Syrup','Drops','Inhaler','Injection','Cream','Ointment','Patch','Other'],'',true)}</div>`;
  const doseField=detailsField('Dose Amount','doseAmount',m.doseAmount,'text',null,'',true);
@@ -1695,39 +1935,224 @@ function detailsRender() {
  detailsDots.forEach((d,i)=>{d.onclick=()=>{detailsStep=i;detailsRender();};});
  document.getElementById('details-prev').onclick=()=>{if(detailsStep>0){detailsStep--;detailsRender();}};
  document.getElementById('details-next').onclick=()=>{if(detailsStep<3){detailsStep++;detailsRender();}};
- document.getElementById('details-edit')?.addEventListener('click',()=>{detailsOriginal=structuredClone(m);detailsEditing=true;detailsRender();});
+ document.getElementById('details-edit')?.addEventListener('click',()=>{if(!requireManage())return;detailsOriginal=structuredClone(m);detailsStash=[];detailsEditing=true;detailsRender();});
  document.getElementById('details-cancel-edit')?.addEventListener('click',()=>{Object.assign(m,detailsOriginal);detailsEditing=false;detailsRender();});
  document.getElementById('details-save-edit')?.addEventListener('click',()=>{
-   detailsStepContent.querySelectorAll('[data-detail-key]').forEach(el=>{const k=el.dataset.detailKey;if(k==='scheduleType'){if(el.checked)m[k]=el.value;}else m[k]=el.value;});
-   m.reminderTimes=[...detailsStepContent.querySelectorAll('[data-details-reminder]')].map(el=>el.value).filter(Boolean);
-   detailsEditing=false;detailsOriginal=null;renderMedications();detailsRender();
+   if(!requireManage())return;
+   // Inputs are written to the record as they change, so every step is included.
+   const problem=detailsValidate(m);
+   if(problem){Store.ui.toast(problem.message,{type:'error'});detailsStep=problem.step;detailsRender();return;}
+   m.name=MSSmart.normalizeMedicationName(m.name,MSSmart.COMMON_MEDICATIONS);
+   m.frequency=m.scheduleType==='interval'?'':(Sched.normalizeFrequency(m.frequency)||m.frequency);
+   m.takeEvery=m.scheduleType==='interval'?(Sched.normalizeInterval(m.takeEvery)||m.takeEvery):'';
+   detailsEditing=false;detailsOriginal=null;persistMedications();renderMedications();Store.emit('medisync:datachange',{reason:'medication'});detailsRender();Store.ui.toast('Medication updated.',{type:'success'});
  });
  document.getElementById('details-delete')?.addEventListener('click',()=>detailsShowDeleteDialog(m));
- document.getElementById('details-status').onclick=()=>{m.status=m.status==='inactive'?'active':'inactive';renderMedications();detailsRender();};
- // Reminder row actions: delegated locally after rendering.
- detailsStepContent.querySelector('#details-add-reminder')?.addEventListener('click',()=>{const vals=[...detailsStepContent.querySelectorAll('[data-details-reminder]')].map(x=>x.value);vals.push('');m.reminderTimes=vals;detailsRender();detailsStepContent.querySelector('[data-details-reminder]:last-of-type')?.focus();});
- detailsStepContent.querySelectorAll('[data-remove-reminder]').forEach(btn=>btn.addEventListener('click',()=>{const row=btn.closest('.reminder-row');const vals=[...detailsStepContent.querySelectorAll('[data-details-reminder]')].map(x=>x.value);const idx=[...row.parentElement.children].indexOf(row);vals.splice(idx,1);m.reminderTimes=vals;detailsRender();}));
- detailsStepContent.querySelectorAll('[data-details-preset]').forEach(btn=>btn.addEventListener('click',()=>{m.image={type:'preset',value:btn.dataset.detailsPreset};if(detailsUploadUrl){URL.revokeObjectURL(detailsUploadUrl);detailsUploadUrl=null;}detailsRender();}));
+ document.getElementById('details-status').onclick=()=>{if(!requireManage())return;m.status=m.status==='inactive'?'active':'inactive';persistMedications();renderMedications();Store.emit('medisync:datachange',{reason:'status'});detailsRender();};
+ detailsStepContent.querySelectorAll('[data-details-preset]').forEach(btn=>btn.addEventListener('click',()=>{m.image={type:'preset',value:btn.dataset.detailsPreset};detailsRender();}));
  const imageInput=document.getElementById('details-custom-image');
- imageInput?.addEventListener('change',()=>{const file=imageInput.files?.[0];if(!file||!file.type.startsWith('image/'))return;if(detailsUploadUrl)URL.revokeObjectURL(detailsUploadUrl);detailsUploadUrl=URL.createObjectURL(file);m.image={type:'upload',value:file.name,previewUrl:detailsUploadUrl};detailsRender();});
- document.getElementById('details-remove-image')?.addEventListener('click',()=>{m.image={type:'preset',value:'bottle'};if(detailsUploadUrl){URL.revokeObjectURL(detailsUploadUrl);detailsUploadUrl=null;}detailsRender();});
+ imageInput?.addEventListener('change',async()=>{const file=imageInput.files?.[0];if(!file)return;const dataUrl=await processImageFile(file);if(!dataUrl)return;m.image={type:'upload',value:file.name,dataUrl};detailsRender();});
+ document.getElementById('details-remove-image')?.addEventListener('click',()=>{m.image={type:'preset',value:'bottle'};detailsRender();});
+ enhanceDetailsFields(m);
 }
 function detailsShowDeleteDialog(m) {
  let dialog=document.getElementById('details-delete-dialog');
  if(!dialog){dialog=document.createElement('div');dialog.id='details-delete-dialog';dialog.className='details-delete-overlay';dialog.innerHTML=`<div class="details-delete-dialog" role="dialog" aria-modal="true" aria-labelledby="details-delete-title"><div class="details-delete-icon"><i class="fa-solid fa-trash"></i></div><h2 id="details-delete-title">Delete medication?</h2><p id="details-delete-message"></p><div class="details-delete-actions"><button type="button" id="details-delete-cancel" class="details-dialog-cancel">Cancel</button><button type="button" id="details-delete-confirm" class="details-dialog-confirm">Delete</button></div></div>`;detailsWorkspace.appendChild(dialog);}
  dialog.querySelector('#details-delete-message').textContent=`${m.name} will be removed from your medication list. This action cannot be undone.`;dialog.hidden=false;
  dialog.querySelector('#details-delete-cancel').onclick=()=>dialog.hidden=true;
- dialog.querySelector('#details-delete-confirm').onclick=()=>{medications=medications.filter(x=>x.id!==m.id);dialog.hidden=true;detailsExit();renderMedications();};
+ dialog.querySelector('#details-delete-confirm').onclick=()=>{if(!requireManage()){dialog.hidden=true;return;}Store.removeMedicationRecords(currentProfileId,m.id);medications=medications.filter(x=>x.id!==m.id);Store.setMedications(currentProfileId,medications);dialog.hidden=true;detailsExit();renderMedications();Store.emit('medisync:datachange',{reason:'delete'});Store.ui.toast('Medication deleted.',{type:'success'});};
  dialog.onclick=e=>{if(e.target===dialog)dialog.hidden=true;};
 }
 function detailsOpen(m) { viewedMedicationId=m.id;detailsStep=0;detailsEditing=false;medicationTabs.forEach(t=>t.hidden=true);Object.values(medicationPanels).forEach(p=>p.hidden=true);detailsWorkspace.hidden=false;document.querySelector(".medications-workspace").classList.add("details-view-active");detailsRender(); }
-function detailsExit() { detailsWorkspace.hidden=true;document.querySelector('.medications-workspace').classList.remove('details-view-active');medicationTabs.forEach(t=>t.hidden=false);switchMainTab('list');viewedMedicationId=null;detailsEditing=false; }
+function detailsExit() { detailsWorkspace.hidden=true;document.querySelector('.medications-workspace').classList.remove('details-view-active');applyTabVisibility();switchMainTab('list');viewedMedicationId=null;detailsEditing=false; }
 detailsBack.addEventListener('click',detailsExit);
 
+
+// ----- details editor: smart fields, write-through, validation -----
+
+function enhanceDetailsFields(m) {
+  if (!detailsEditing) return;
+
+  detailsStepContent.querySelectorAll('select[data-combobox]').forEach(select => {
+    MSSmart.enhanceCombobox(select, select.dataset.combobox);
+  });
+
+  const kinds = { name: 'name', strength: 'strength', doseAmount: 'dose', prescribingDoctor: 'doctor', instructions: 'instructions' };
+
+  detailsStepContent.querySelectorAll('[data-detail-key]').forEach(element => {
+    const kind = kinds[element.dataset.detailKey];
+
+    if (kind && element.tagName !== 'SELECT') {
+      MSSmart.attachText(element, kind, () => ({ form: m.form }));
+    }
+  });
+}
+
+function detailsWriteThrough(event) {
+  if (!detailsEditing) return;
+
+  const m = medications.find(item => item.id === viewedMedicationId);
+
+  if (!m) return;
+
+  const reminder = event.target.closest('[data-details-reminder]');
+
+  if (reminder) {
+    const inputs = [...detailsStepContent.querySelectorAll('[data-details-reminder]')];
+    const index = inputs.indexOf(reminder);
+
+    m.reminderTimes = inputs.map(input => input.value);
+
+    if (m.scheduleType === 'interval' && index === 0 && event.type === 'change') {
+      applyDetailsSchedule(m);
+      detailsRender();
+    }
+
+    return;
+  }
+
+  const field = event.target.closest('[data-detail-key]');
+
+  if (!field) return;
+
+  const key = field.dataset.detailKey;
+
+  if (field.type === 'radio') {
+    if (!field.checked) return;
+
+    m[key] = field.value;
+    applyDetailsSchedule(m);
+    detailsRender();
+    return;
+  }
+
+  m[key] = field.value;
+
+  if (event.type !== 'change' || !field.value) return;
+
+  if (key === 'frequency' || key === 'takeEvery') {
+    applyDetailsSchedule(m);
+    detailsRender();
+  } else if (key === 'form') {
+    detailsRender();
+  }
+}
+
+detailsStepContent.addEventListener('input', detailsWriteThrough);
+detailsStepContent.addEventListener('change', detailsWriteThrough);
+
+// Returns { message, step } for the first problem, or null when valid.
+function detailsValidate(m) {
+  const missing = (value) => !String(value ?? '').trim();
+
+  if (missing(m.name) || missing(m.strength) || missing(m.form) || missing(m.doseAmount)) {
+    return { message: 'Name, strength, form and dose amount are required.', step: 0 };
+  }
+
+  const times = (m.reminderTimes || []).filter(Boolean);
+
+  if (m.scheduleType === 'interval') {
+    if (!Sched.intervalToHours(m.takeEvery)) return { message: 'Choose a valid “Take Every” interval (1, 2, 3, 4, 6, 8, 12 or 24 hours).', step: 1 };
+    if (!times.length) return { message: 'Enter the first reminder time.', step: 1 };
+  } else {
+    const count = Sched.frequencyToCount(m.frequency);
+
+    if (!count) return { message: 'Choose a valid frequency.', step: 1 };
+    if (times.length !== count || (m.reminderTimes || []).length !== count) return { message: `Enter all ${count} reminder times.`, step: 1 };
+    if (new Set(times).size !== times.length) return { message: 'Reminder times must be different from each other.', step: 1 };
+  }
+
+  if (missing(m.startDate)) return { message: 'A start date is required.', step: 1 };
+  if (m.endDate && m.endDate < m.startDate) return { message: 'End date cannot be earlier than the start date.', step: 1 };
+
+  return null;
+}
+
+// ----- access, profile changes and navigation hints -----
+
+function applyTabVisibility() {
+  medicationTabs.forEach(tab => {
+    tab.hidden = accessLevel === 'disabled' || (tab.id === 'addmed-tab' && accessLevel !== 'manage');
+  });
+}
+
+function applyMedicationAccess() {
+  currentProfileId = Store.getCurrentProfileId();
+  accessLevel = Store.shell.applyAccess('medication');
+  medications = Store.getMedications(currentProfileId);
+
+  applyTabVisibility();
+
+  if (accessLevel !== 'manage') switchMainTab('list');
+}
+
+function handleHint() {
+  const hint = Store.nav.consumeHint('medications');
+
+  if (!hint || accessLevel === 'disabled') return;
+
+  const medication = medications.find(item => item.id === (hint.refillMedId || hint.openMedId));
+
+  if (!medication) return;
+
+  const hasStock = medication.quantityAvailable !== undefined && medication.quantityAvailable !== null && medication.quantityAvailable !== '';
+
+  if (hint.refillMedId && canManage() && hasStock) {
+    if (!detailsWorkspace.hidden) detailsExit();
+
+    switchMainTab('list');
+    openRefillModal(medication);
+  } else {
+    detailsOpen(medication);
+  }
+}
+
+document.addEventListener('medisync:profilechange', () => {
+  drafts = [];
+  updateDraftCount();
+
+  if (refillModal.open) closeRefillModal();
+  if (!detailsWorkspace.hidden) detailsExit();
+
+  resetForm();
+  applyMedicationAccess();
+  renderMedications();
+});
+
+document.addEventListener('medisync:datachange', () => {
+  medications = Store.getMedications(currentProfileId);
+
+  applyMedicationAccess();
+  renderMedications();
+
+  if (!detailsWorkspace.hidden && !detailsEditing) {
+    if (medications.some(item => item.id === viewedMedicationId)) detailsRender();
+    else detailsExit();
+  }
+});
+
+document.addEventListener('medisync:applyhint', handleHint);
+
 // INITIALIZE MEDISYNC
-addReminderRow();
+
+// Typeable comboboxes (the hidden <select> keeps the stored value).
+[[formType, 'form'], [frequencySelect, 'frequency'], [intervalSelect, 'interval']].forEach(([select, kind]) => {
+  select.dataset.comboboxReady = 'true';
+  MSSmart.enhanceCombobox(select, kind);
+});
+
+// Smart capitalization + suggestions (never invents medical values).
+MSSmart.attachText(document.getElementById('medication-name'), 'name');
+MSSmart.attachText(document.getElementById('strength'), 'strength');
+MSSmart.attachText(document.getElementById('dose-amount'), 'dose', () => ({ form: formType.value }));
+MSSmart.attachText(document.getElementById('prescribing-doctor'), 'doctor');
+MSSmart.attachText(document.getElementById('additional-instructions'), 'instructions');
+
+setReminderValues([], 'daily');
 updateQuantityAvailability();
 updateScheduleFields();
 showStep(0);
 updateDraftCount();
+applyMedicationAccess();
 renderMedications();
+handleHint();

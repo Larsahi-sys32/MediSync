@@ -327,6 +327,16 @@
   overflow-wrap: anywhere;
 }
 
+.ms-btn{
+  background-color: var(--color-secondary);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.ms-btn.ms-btn-primary.ms-btn-small:hover {
+    background-color: var(--color-accent);
+}
+
 /* ========================================
    TABLET
 ======================================== */
@@ -342,6 +352,11 @@
 
   .schedule-card {
     padding: 12px;
+  }
+
+  .schedule-cards {
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 }
 
@@ -373,11 +388,6 @@
     min-width: 0;
   }
 
-  .schedule-cards {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
   .schedule-card {
     min-height: 145px;
     padding: 14px 16px;
@@ -401,5 +411,33 @@
 
   .next-dose-details {
     flex-wrap: wrap;
+  }
+}
+
+/* ========================================
+   HIGHLIGHT (when a card scrolls to a section)
+======================================== */
+
+@keyframes schedule-highlight {
+  0%, 100% {
+    border-color: var(--color-line-muted);
+    box-shadow: 0 0 0 0 transparent;
+  }
+
+  20%, 80% {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 0px var(--color-secondary), 0 0 0 6px var(--color-primary);
+  }
+}
+
+.schedule-section.is-highlighted {
+  animation: schedule-highlight 2s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .schedule-section.is-highlighted {
+    animation: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 4px var(--color-secondary), 0 0 0 6px var(--color-primary);
   }
 }

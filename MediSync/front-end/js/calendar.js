@@ -1,40 +1,17 @@
 
 /* ========================================
    MEDISYNC - CALENDAR FRONTEND
+
+   Reads every dose from the shared store (selected
+   profile, grace period and recorded statuses), so
+   the Calendar, Dashboard and Adherence pages
+   always agree.
 ======================================== */
 
-let medications = [
-  {
-    id: "test-001",
-    name: "Test Medication",
-    dose: "500 mg",
-    time: "08:00 AM",
-    date: "2026-11-30",
-    instructions: "This is a test instruction.",
-    notificationEnabled: true,
-    status: "upcoming"
-  },
-  {
-    id: "test-002",
-    name: "Second Test Medication",
-    dose: "1 tablet",
-    time: "01:00 PM",
-    date: "2026-11-23",
-    instructions: "Second test instruction.",
-    notificationEnabled: false,
-    status: "upcoming"
-  },
-  {
-    id: "test-003",
-    name: "Previous Day Test",
-    dose: "250 mg",
-    time: "09:00 AM",
-    date: "2026-11-13",
-    instructions: "Previous day test.",
-    notificationEnabled: true,
-    status: "upcoming"
-  }
-];
+const Store = window.MediSync;
+const Sched = window.MSSchedule;
+const DoseUI = window.MSDoseUI;
+const escapeHTML = Store.ui.escapeHTML;
 
 /* ========================================
    GLOBAL ELEMENTS
@@ -51,57 +28,38 @@ const nextMonthButton = document.getElementById("next-month");
 
 const noteOverlay = document.getElementById("note-overlay");
 const noteTitle = document.getElementById("note-title");
+const noteSubtitle = document.getElementById("note-subtitle");
+const noteDetails = document.getElementById("note-details");
 const noteContent = document.getElementById("note-content");
+const noteMoreLink = document.getElementById("note-more");
 const noteClose = document.getElementById("note-close");
+const noteDone = document.getElementById("note-done");
 
 const todayTab = document.getElementById("todsched-tab");
 const monthTab = document.getElementById("monthcal-tab");
 
-const datePreviewOverlay = document.getElementById(
-  "date-preview-overlay"
-);
-const previewMedications = document.getElementById(
-  "preview-medications"
-);
-const datePreviewTitle = document.getElementById(
-  "date-preview-title"
-);
-const closeDatePreview = document.getElementById(
-  "close-date-preview"
-);
-const dateHoverPreview = document.getElementById(
-  "date-hover-preview"
-);
+const datePreviewOverlay = document.getElementById("date-preview-overlay");
+const previewMedications = document.getElementById("preview-medications");
+const datePreviewTitle = document.getElementById("date-preview-title");
+const closeDatePreview = document.getElementById("close-date-preview");
+const dateHoverPreview = document.getElementById("date-hover-preview");
 
 /* ========================================
-   DATE UTILITIES
+   STATE + DATE UTILITIES
 ======================================== */
 
-const today = new Date();
+const formatDate = Sched.formatDate;
+const parseDate = Sched.parseDate;
 
-let displayedMonth = new Date(
-  today.getFullYear(),
-  today.getMonth(),
-  1
-);
+let displayedMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
 
-let selectedDate = formatDate(today);
+let selectedDate = formatDate(new Date());
 
-let hoveredDate = null;
+let previewDate = null;
 
-function formatDate(date) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
+let highlightedDoseKey = null;
 
-  return `${year}-${month}-${day}`;
-}
-
-function parseDate(dateString) {
-  const [year, month, day] = dateString.split("-").map(Number);
-
-  return new Date(year, month - 1, day);
-}
+let noteDoseKey = null;
 
 function formatDisplayDate(dateString) {
   return parseDate(dateString).toLocaleDateString("en-US", {
@@ -112,30 +70,30 @@ function formatDisplayDate(dateString) {
   });
 }
 
+function profileId() {
+  return Store.getCurrentProfileId();
+}
+
 /* ========================================
-   MEDICATION UTILITIES
+   ACCESS (VIEW ONLY / NO ACCESS)
 ======================================== */
 
-function getMedicationsForDate(dateString) {
-  return medications
-    .filter(medication => medication.date === dateString)
-    .sort((a, b) => {
-      return getTimeValue(a.time) - getTimeValue(b.time);
-    });
+let accessLevel = "manage";
+
+function applyScheduleAccess() {
+  accessLevel = Store.shell.applyAccess("schedule");
+
+  return accessLevel;
 }
 
-function getTimeValue(timeString) {
-  if (!timeString) return 0;
+/* ========================================
+   DOSE QUERIES
+======================================== */
 
-  const date = new Date(`January 1, 2000 ${timeString}`);
+function getDosesForDate(dateString) {
+  if (accessLevel === "disabled") return [];
 
-  return Number.isNaN(date.getTime())
-    ? 0
-    : date.getTime();
-}
-
-function getMedicationStatus(medication) {
-  return medication.status || "upcoming";
+  return Store.getDosesForDate(profileId(), dateString);
 }
 
 /* ========================================
@@ -159,47 +117,121 @@ function switchTab(tabName) {
   }
 }
 
-todayTab.addEventListener("click", () => {
-  switchTab("today");
+todayTab.addEventListener("click", () => switchTab("today"));
+monthTab.addEventListener("click", () => switchTab("month"));
+
+/* ========================================
+   BROWSER REMINDER STATUS BAR
+======================================== */
+
+function renderReminderStatus() {
+  const prefs = Store.getPrefs();
+  const status = Store.reminders
+    ? Store.reminders.getStatus()
+    : { supported: false, permission: "unsupported" };
+
+  let icon = "fa-bell";
+  let tone = "info";
+  let message = "";
+  let action = "";
+
+  if (!prefs.medicationReminders) {
+    icon = "fa-bell-slash";
+    message = "Medication reminders are turned off in Settings → Notifications.";
+  } else if (!status.supported) {
+    icon = "fa-circle-info";
+    message =
+      "This browser does not support notifications. Reminders will still appear inside MediSync while it is open.";
+  } else if (status.permission === "granted") {
+    icon = "fa-bell";
+    tone = "success";
+    message =
+      "Browser reminders are on. They alert you at each reminder time while MediSync is open in a browser tab — they will not work after the browser is fully closed.";
+  } else if (status.permission === "denied") {
+    icon = "fa-bell-slash";
+    tone = "warning";
+    message =
+      "Browser notifications are blocked. Reminders will appear inside MediSync while it is open. Allow notifications for this site in your browser settings to get alerts in other tabs.";
+  } else {
+    action = `
+      <button type="button" class="ms-btn ms-btn-primary ms-btn-small" data-enable-notifications>
+        Enable alerts
+      </button>
+    `;
+    message =
+      "Get a browser alert when a scheduled dose is ready to be taken.";
+  }
+
+  return `
+    <div class="alarm-status alarm-${tone}" role="status">
+      <i class="fa-solid ${icon}" aria-hidden="true"></i>
+      <p>${escapeHTML(message)}</p>
+      ${action}
+    </div>
+  `;
+}
+
+document.addEventListener("click", async event => {
+  const button = event.target.closest("[data-enable-notifications]");
+
+  if (!button || !Store.reminders) return;
+
+  const result = await Store.reminders.requestPermission();
+
+  if (result === "denied") {
+    Store.ui.toast("Notifications were blocked. Reminders will show inside MediSync.", { type: "error" });
+  } else if (result === "granted") {
+    Store.ui.toast("Browser reminders enabled.", { type: "success" });
+  }
+
+  renderTodaySchedule();
 });
 
-monthTab.addEventListener("click", () => {
-  switchTab("month");
-});
+document.addEventListener("medisync:notificationpermission", () => renderTodaySchedule());
 
 /* ========================================
    TODAY'S SCHEDULE
 ======================================== */
 
 function renderTodaySchedule() {
-  const container = document.querySelector(
-    "#today-panel .workspace-container"
-  );
+  const container = document.querySelector("#today-panel .workspace-container");
 
   if (!container) return;
 
+  const now = new Date();
+  const todayString = formatDate(now);
+
   container.innerHTML = "";
 
-  const todayMedications = getMedicationsForDate(
-    formatDate(today)
-  );
+  if (accessLevel === "disabled") return;
+
+  const doses = getDosesForDate(todayString);
+
+  const taken = doses.filter(dose => dose.status === "taken" || dose.status === "late").length;
+  const missed = doses.filter(dose => dose.status === "missed").length;
 
   const heading = document.createElement("div");
+
   heading.className = "view-heading";
 
   heading.innerHTML = `
     <div>
-      <p>${formatDisplayDate(formatDate(today))}</p>
+      <p>${escapeHTML(formatDisplayDate(todayString))}</p>
+      <p class="grace-note">
+        Missed-dose Grace Period: ${escapeHTML(String(Store.getGraceMinutes()))} minutes
+      </p>
     </div>
 
     <span class="schedule-count">
-      ${todayMedications.length} scheduled
+      ${doses.length} scheduled${doses.length ? ` · ${taken} taken${missed ? ` · ${missed} missed` : ""}` : ""}
     </span>
   `;
 
   container.appendChild(heading);
 
-  if (todayMedications.length === 0) {
+  container.insertAdjacentHTML("beforeend", renderReminderStatus());
+
+  if (doses.length === 0) {
     const emptyState = document.createElement("div");
 
     emptyState.className = "empty-schedule";
@@ -210,7 +242,7 @@ function renderTodaySchedule() {
       <h2>No medications scheduled</h2>
 
       <p>
-        Your scheduled medications will appear here
+        Scheduled medications will appear here
         when they are added.
       </p>
     `;
@@ -220,27 +252,31 @@ function renderTodaySchedule() {
   }
 
   const medicationList = document.createElement("div");
+
   medicationList.className = "medication-list";
 
-  todayMedications.forEach(medication => {
+  const canEditSchedule = accessLevel === "manage";
+
+  doses.forEach(dose => {
     const row = document.createElement("article");
 
     row.className = "medication-row";
+    row.dataset.doseKey = dose.key;
 
-    if (getMedicationStatus(medication) === "taken") {
-      row.classList.add("taken");
-    }
+    if (dose.status === "taken" || dose.status === "late") row.classList.add("taken");
+    if (dose.status === "missed") row.classList.add("is-missed");
+    if (dose.key === highlightedDoseKey) row.classList.add("highlight");
 
-    const isTaken = getMedicationStatus(medication) === "taken";
+    const detailLine = [dose.doseAmount, dose.strength].filter(Boolean).join(" · ");
 
     row.innerHTML = `
       <div class="medication-time">
-        ${escapeHTML(medication.time || "--:--")}
+        ${escapeHTML(Sched.formatTime12(dose.time))}
       </div>
 
       <div class="medication-information">
-        <h3>${escapeHTML(medication.name || "Medication name")}</h3>
-        <p>${escapeHTML(medication.dose || "Dose amount")}</p>
+        <h3>${escapeHTML(dose.name || "Medication name")}</h3>
+        <p>${escapeHTML(detailLine || "Dose amount")}</p>
       </div>
 
       <div class="medication-actions">
@@ -250,9 +286,10 @@ function renderTodaySchedule() {
           <label class="notification-switch">
             <input
               type="checkbox"
-              data-notification-toggle="${escapeHTML(medication.id)}"
-              ${medication.notificationEnabled ? "checked" : ""}
-              aria-label="Toggle notifications for ${escapeHTML(medication.name || "medication")}"
+              data-notification-toggle="${escapeHTML(dose.medicationId)}"
+              ${dose.notificationEnabled ? "checked" : ""}
+              ${canEditSchedule ? "" : "disabled"}
+              aria-label="Toggle reminders for ${escapeHTML(dose.name || "medication")}"
             >
             <span class="switch-slider"></span>
           </label>
@@ -261,21 +298,14 @@ function renderTodaySchedule() {
         <button
           type="button"
           class="medication-action-button"
-          data-note="${escapeHTML(medication.id)}"
-          aria-label="View medication instructions"
+          data-note="${escapeHTML(dose.key)}"
+          aria-label="View ${escapeHTML(dose.name)} instructions"
           title="Instructions"
         >
           <i class="fa-regular fa-note-sticky"></i>
         </button>
 
-        <button
-          type="button"
-          class="medication-status-button ${isTaken ? "taken" : ""}"
-          data-taken="${escapeHTML(medication.id)}"
-          ${isTaken ? "disabled" : ""}
-        >
-          ${isTaken ? "Taken" : "Mark as Taken"}
-        </button>
+        ${DoseUI.statusSelect(dose, { now })}
 
       </div>
     `;
@@ -284,92 +314,146 @@ function renderTodaySchedule() {
   });
 
   container.appendChild(medicationList);
+
+  if (highlightedDoseKey) {
+    const target = medicationList.querySelector(".highlight");
+
+    target?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
 }
 
 /* ========================================
-   SAFE HTML TEXT
+   REMINDER TOGGLE PER MEDICATION
 ======================================== */
 
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, character => {
-    const entities = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    };
-
-    return entities[character];
-  });
-}
-
-/* ========================================
-   MEDICATION ACTIONS
-======================================== */
-
-document.addEventListener("change", event => {
-  const toggle = event.target.closest(
-    "[data-notification-toggle]"
-  );
+document.addEventListener("change", async event => {
+  const toggle = event.target.closest("[data-notification-toggle]");
 
   if (!toggle) return;
 
-  const medication = medications.find(item =>
+  if (!Store.canManage(profileId(), "schedule")) {
+    toggle.checked = !toggle.checked;
+    Store.ui.toast("You have view-only access to this profile.", { type: "error" });
+    return;
+  }
+
+  const medication = Store.getMedications(profileId()).find(item =>
     item.id === toggle.dataset.notificationToggle
   );
 
   if (!medication) return;
 
   medication.notificationEnabled = toggle.checked;
+  Store.save();
 
-  /*
-    FRONTEND ONLY:
-
-    This changes the individual medication's
-    notification preference in the current session.
-
-    Connect this to your backend when available.
-  */
-});
-
-document.addEventListener("click", event => {
-  const takenButton = event.target.closest("[data-taken]");
-
-  if (takenButton) {
-    const medication = medications.find(item =>
-      item.id === takenButton.dataset.taken
-    );
-
-    if (!medication) return;
-
-    medication.status = "taken";
-
-    renderTodaySchedule();
-    renderCalendar();
-
-    return;
+  // Ask for browser permission at a natural moment (user just turned alerts on).
+  if (toggle.checked && Store.reminders && Store.reminders.getStatus().permission === "default") {
+    await Store.reminders.requestPermission();
   }
 
+  renderTodaySchedule();
+});
+
+/* ========================================
+   NOTE (INSTRUCTIONS) MODAL
+======================================== */
+
+document.addEventListener("click", event => {
   const noteButton = event.target.closest("[data-note]");
 
-  if (noteButton) {
-    const medication = medications.find(item =>
-      item.id === noteButton.dataset.note
-    );
+  if (!noteButton) return;
 
-    if (!medication) return;
+  const dose = Store.findDose(profileId(), noteButton.dataset.note);
 
-    openNote(
-      medication.name || "Instructions",
-      medication.instructions || "No instructions available."
-    );
+  if (dose) openNote(dose);
+});
+
+function openNote(dose) {
+  noteDoseKey = dose.key;
+
+  const details = [
+    ["Dose", dose.doseAmount || "Not provided"],
+    ["Strength", dose.strength || "Not provided"],
+    ["Form", dose.form || "Not provided"]
+  ];
+
+  if (dose.prescribingDoctor) {
+    details.push(["Prescribed by", dose.prescribingDoctor]);
+  }
+
+  noteTitle.textContent = dose.name || "Instructions";
+
+  noteDetails.innerHTML = details
+    .map(([label, value]) => `
+      <div>
+        <dt>${escapeHTML(label)}</dt>
+        <dd>${escapeHTML(value)}</dd>
+      </div>
+    `)
+    .join("");
+
+  const instructions = (dose.instructions || "").trim();
+
+  noteContent.textContent = instructions || "No instructions were added for this medication.";
+  noteContent.classList.toggle("is-empty", !instructions);
+
+  if (noteMoreLink) {
+    noteMoreLink.hidden = !Store.canView(profileId(), "medication");
+  }
+
+  noteOverlay.classList.add("open");
+  noteOverlay.setAttribute("aria-hidden", "false");
+
+  document.body.classList.add("modal-open");
+
+  noteClose.focus();
+}
+
+function closeNote() {
+  noteOverlay.classList.remove("open");
+  noteOverlay.setAttribute("aria-hidden", "true");
+
+  if (!datePreviewOverlay.classList.contains("open")) {
+    document.body.classList.remove("modal-open");
+  }
+
+  noteDoseKey = null;
+}
+
+noteClose.addEventListener("click", closeNote);
+noteDone.addEventListener("click", closeNote);
+
+noteMoreLink?.addEventListener("click", event => {
+  event.preventDefault();
+
+  const dose = noteDoseKey ? Store.findDose(profileId(), noteDoseKey) : null;
+
+  Store.nav.go("medications.html", dose ? { page: "medications", openMedId: dose.medicationId } : null);
+});
+
+noteOverlay.addEventListener("click", event => {
+  if (event.target === noteOverlay) {
+    closeNote();
   }
 });
 
 /* ========================================
    MONTH CALENDAR
 ======================================== */
+
+function summarizeDay(doses) {
+  if (!doses.length) return "";
+
+  const done = doses.filter(dose => dose.status === "taken" || dose.status === "late").length;
+  const missed = doses.filter(dose => dose.status === "missed").length;
+  const pending = doses.length - done - missed;
+
+  if (done === doses.length) return "all-taken";
+  if (missed === doses.length) return "missed";
+  if (pending === doses.length) return "upcoming";
+
+  return "partial";
+}
 
 function renderCalendar() {
   if (!calendarGrid || !currentMonthLabel) return;
@@ -389,6 +473,8 @@ function renderCalendar() {
 
   renderWeekdays();
 
+  if (accessLevel === "disabled") return;
+
   const firstDay = new Date(year, month, 1);
   const lastDay = new Date(year, month + 1, 0);
 
@@ -399,6 +485,18 @@ function renderCalendar() {
     (startingDay + totalDays) / 7
   ) * 7;
 
+  // One query for the whole visible grid, grouped by date.
+  const gridStart = new Date(year, month, 1 - startingDay);
+  const gridEnd = new Date(year, month, 1 - startingDay + totalCells - 1);
+
+  const byDate = {};
+
+  Store.getDoses(profileId(), gridStart, gridEnd).forEach(dose => {
+    (byDate[dose.date] || (byDate[dose.date] = [])).push(dose);
+  });
+
+  const todayString = formatDate(new Date());
+
   for (let i = 0; i < totalCells; i++) {
     const dayNumber = i - startingDay + 1;
 
@@ -406,16 +504,7 @@ function renderCalendar() {
 
     const dateString = formatDate(cellDate);
 
-    const isCurrentMonth =
-      cellDate.getMonth() === month;
-
-    const isToday =
-      dateString === formatDate(today);
-
-    const isSelected =
-      dateString === selectedDate;
-
-    const dayMedications = getMedicationsForDate(dateString);
+    const dayDoses = byDate[dateString] || [];
 
     const dayElement = document.createElement("button");
 
@@ -424,19 +513,11 @@ function renderCalendar() {
 
     dayElement.dataset.date = dateString;
 
-    if (!isCurrentMonth) {
-      dayElement.classList.add("other-month");
-    }
+    if (cellDate.getMonth() !== month) dayElement.classList.add("other-month");
+    if (dateString === todayString) dayElement.classList.add("today");
+    if (dateString === selectedDate) dayElement.classList.add("selected");
 
-    if (isToday) {
-      dayElement.classList.add("today");
-    }
-
-    if (isSelected) {
-      dayElement.classList.add("selected");
-    }
-
-    const indicators = getDateIndicators(dayMedications);
+    const summary = summarizeDay(dayDoses);
 
     dayElement.innerHTML = `
       <span class="calendar-day-number">
@@ -444,13 +525,13 @@ function renderCalendar() {
       </span>
 
       <span class="calendar-day-indicators">
-        ${indicators}
+        ${summary ? `<i class="${summary}"></i>` : ""}
       </span>
     `;
 
     dayElement.setAttribute(
       "aria-label",
-      `${formatDisplayDate(dateString)}, ${dayMedications.length} scheduled medications`
+      `${formatDisplayDate(dateString)}, ${dayDoses.length} scheduled medications`
     );
 
     calendarGrid.appendChild(dayElement);
@@ -458,7 +539,7 @@ function renderCalendar() {
 }
 
 /* ========================================
-   WEEKDAY LABELS
+   WEEKDAY LABELS + LEGEND
 ======================================== */
 
 function renderWeekdays() {
@@ -480,9 +561,6 @@ function renderWeekdays() {
     <span>Fri</span>
     <span>Sat</span>
   `;
-
-
-  //CALENDAR LEGENDS
 
   let legend = document.querySelector(".calendar-legend");
 
@@ -514,37 +592,6 @@ function renderWeekdays() {
       Missed
     </span>
   `;
-}
-
-/* ========================================
-   DATE STATUS INDICATORS
-======================================== */
-
-function getDateIndicators(dayMedications) {
-  if (dayMedications.length === 0) return "";
-
-  const statuses = [
-    ...new Set(dayMedications.map(getMedicationStatus))
-  ];
-
-  const indicatorClasses = statuses.map(status => {
-    switch (status) {
-      case "taken":
-        return "all-taken";
-
-      case "missed":
-        return "missed";
-
-      default:
-        return "upcoming";
-    }
-  });
-
-  return indicatorClasses
-    .map(className => `
-      <i class="${className}"></i>
-    `)
-    .join("");
 }
 
 /* ========================================
@@ -627,10 +674,7 @@ calendarGrid.addEventListener("pointerout", event => {
 
 // CLOSE MODAL
 
-closeDatePreview.addEventListener(
-  "click",
-  closeDatePreviewModal
-);
+closeDatePreview.addEventListener("click", closeDatePreviewModal);
 
 // CLOSE WHEN CLICKING DIMMED BACKGROUND
 
@@ -640,13 +684,17 @@ datePreviewOverlay.addEventListener("click", event => {
   }
 });
 
-// ESCAPE KEY
+// ESCAPE KEY (closes the top-most modal first)
 
 document.addEventListener("keydown", event => {
-  if (
-    event.key === "Escape" &&
-    datePreviewOverlay.classList.contains("open")
-  ) {
+  if (event.key !== "Escape") return;
+
+  if (noteOverlay.classList.contains("open")) {
+    closeNote();
+    return;
+  }
+
+  if (datePreviewOverlay.classList.contains("open")) {
     closeDatePreviewModal();
   }
 });
@@ -662,42 +710,60 @@ document.querySelector(".workspace").addEventListener(
    DATE PREVIEW CONTENT
 ======================================== */
 
-function renderDatePreviewContent(dateString) {
-  const dayMedications = getMedicationsForDate(dateString);
+// editable = true inside the modal (status can be changed),
+// false for the floating hover preview (read only).
 
-  return `
-    ${
-      dayMedications.length === 0
-        ? `
-          <p class="preview-empty">
-            No medications scheduled for this date.
-          </p>
-        `
-        : dayMedications.map(medication => `
-          <div class="preview-medication">
+// limit = the most medications to list (used by the hover preview);
+// the rest are summarised as "+ N more medications".
 
-            <span class="preview-medication-time">
-              ${escapeHTML(medication.time || "--:--")}
-            </span>
+function renderDatePreviewContent(dateString, editable = false, limit = Infinity) {
+  const allDoses = getDosesForDate(dateString);
 
-            <div class="preview-medication-info">
-              <strong>
-                ${escapeHTML(medication.name || "Medication name")}
-              </strong>
+  if (allDoses.length === 0) {
+    return `
+      <p class="preview-empty">
+        No medications scheduled for this date.
+      </p>
+    `;
+  }
 
-              <span>
-                ${escapeHTML(medication.dose || "Dose amount")}
-              </span>
-            </div>
+  const now = new Date();
 
-            <span class="medication-preview-status">
-              ${escapeHTML(getMedicationStatus(medication))}
-            </span>
+  const doses = allDoses.slice(0, limit);
+  const hiddenCount = allDoses.length - doses.length;
 
-          </div>
-        `).join("")
-    }
-  `;
+  const rows = doses.map(dose => `
+    <div class="preview-medication ${dose.key === highlightedDoseKey ? "highlight" : ""}"
+         data-dose-key="${escapeHTML(dose.key)}">
+
+      <span class="preview-medication-time">
+        ${escapeHTML(Sched.formatTime12(dose.time))}
+      </span>
+
+      <div class="preview-medication-info">
+        <strong>
+          ${escapeHTML(dose.name || "Medication name")}
+        </strong>
+
+        <span>
+          ${escapeHTML([dose.doseAmount, dose.strength].filter(Boolean).join(" · ") || "Dose amount")}
+        </span>
+      </div>
+
+      ${
+        editable
+          ? DoseUI.statusSelect(dose, { now, className: "preview-status-control" })
+          : DoseUI.badge(dose)
+      }
+
+    </div>
+  `).join("");
+
+  const more = hiddenCount > 0
+    ? `<div class="preview-more">+ ${hiddenCount} more ${hiddenCount === 1 ? "medication" : "medications"}</div>`
+    : "";
+
+  return rows + more;
 }
 
 /* ========================================
@@ -705,13 +771,13 @@ function renderDatePreviewContent(dateString) {
 ======================================== */
 
 function showDateHoverPreview(dateString, dayElement) {
-  if (!dateHoverPreview) return;
+  if (!dateHoverPreview || accessLevel === "disabled") return;
 
   dateHoverPreview.innerHTML = `
-    <h3>${formatDisplayDate(dateString)}</h3>
+    <h3>${escapeHTML(formatDisplayDate(dateString))}</h3>
 
     <div class="preview-medications">
-      ${renderDatePreviewContent(dateString)}
+      ${renderDatePreviewContent(dateString, false, 3)}
     </div>
   `;
 
@@ -752,13 +818,34 @@ function hideDateHoverPreview() {
    CENTERED DATE PREVIEW MODAL
 ======================================== */
 
+function refreshDatePreview() {
+  if (!previewDate) return;
+
+  datePreviewTitle.textContent = formatDisplayDate(previewDate);
+
+  const isFuture = parseDate(previewDate) > Sched.startOfDay(new Date());
+  const canEdit = accessLevel === "manage";
+
+  previewMedications.innerHTML = `
+    ${
+      getDosesForDate(previewDate).length && canEdit
+        ? `<p class="preview-hint">
+             ${isFuture
+               ? "Doses on future dates can be recorded once the day arrives."
+               : ""}
+           </p>`
+        : ""
+    }
+    ${renderDatePreviewContent(previewDate, true)}
+  `;
+}
+
 function openDatePreview(dateString) {
   hideDateHoverPreview();
 
-  datePreviewTitle.textContent = formatDisplayDate(dateString);
+  previewDate = dateString;
 
-  previewMedications.innerHTML =
-    renderDatePreviewContent(dateString);
+  refreshDatePreview();
 
   datePreviewOverlay.classList.add("open");
 
@@ -775,44 +862,93 @@ function closeDatePreviewModal() {
   datePreviewOverlay.setAttribute("aria-hidden", "true");
 
   document.body.classList.remove("modal-open");
+
+  previewDate = null;
 }
 
 /* ========================================
-   INSTRUCTIONS STICKY NOTE
+   RE-RENDERING (profile / data / time)
 ======================================== */
 
-function openNote(title, content) {
-  noteTitle.textContent = title;
-  noteContent.textContent = content;
+function renderAll() {
+  applyScheduleAccess();
 
-  noteOverlay.classList.add("open");
-  noteOverlay.setAttribute("aria-hidden", "false");
-
-  document.body.classList.add("modal-open");
-
-  noteClose.focus();
-}
-
-function closeNote() {
-  noteOverlay.classList.remove("open");
-  noteOverlay.setAttribute("aria-hidden", "true");
-
-  document.body.classList.remove("modal-open");
-}
-
-noteClose.addEventListener("click", closeNote);
-
-noteOverlay.addEventListener("click", event => {
-  if (event.target === noteOverlay) {
+  if (accessLevel === "disabled") {
+    closeDatePreviewModal();
     closeNote();
   }
+
+  renderTodaySchedule();
+  renderCalendar();
+  refreshDatePreview();
+}
+
+// Do not rebuild the page while the user is choosing a status.
+function userIsInteractingWithSelect() {
+  const active = document.activeElement;
+
+  return Boolean(active && active.matches && active.matches("[data-status-select]"));
+}
+
+document.addEventListener("medisync:profilechange", () => {
+  highlightedDoseKey = null;
+
+  closeNote();
+  closeDatePreviewModal();
+
+  renderAll();
 });
 
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && noteOverlay.classList.contains("open")) {
-    closeNote();
+document.addEventListener("medisync:datachange", renderAll);
+
+// Statuses depend on the clock (Upcoming -> Due -> Missed).
+setInterval(() => {
+  if (!userIsInteractingWithSelect()) renderAll();
+}, 30000);
+
+/* ========================================
+   NAVIGATION HINTS
+   (from notifications and the Dashboard)
+======================================== */
+
+function handleHint() {
+  const hint = Store.nav.consumeHint("calendar");
+
+  if (!hint || accessLevel === "disabled") return;
+
+  if (hint.tab === "month") {
+    switchTab("month");
+  } else {
+    switchTab("today");
   }
-});
+
+  if (hint.doseKey) {
+    highlightedDoseKey = hint.doseKey;
+    renderTodaySchedule();
+
+    // The highlight is only a pointer; fade it after a moment.
+    setTimeout(() => {
+      highlightedDoseKey = null;
+      document.querySelectorAll(".medication-row.highlight, .preview-medication.highlight")
+        .forEach(row => row.classList.remove("highlight"));
+    }, 4000);
+  }
+
+  if (hint.date) {
+    selectedDate = hint.date;
+    displayedMonth = new Date(parseDate(hint.date).getFullYear(), parseDate(hint.date).getMonth(), 1);
+    renderCalendar();
+
+    if (hint.openPreview) {
+      openDatePreview(hint.date);
+
+      previewMedications.querySelector(".preview-medication.highlight")
+        ?.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+  }
+}
+
+document.addEventListener("medisync:applyhint", handleHint);
 
 /* ========================================
    INITIALIZATION
@@ -824,10 +960,11 @@ function initializeCalendar() {
     return;
   }
 
-  renderTodaySchedule();
-  renderCalendar();
-
   switchTab("today");
+
+  renderAll();
+
+  handleHint();
 }
 
 initializeCalendar();

@@ -1980,3 +1980,117 @@
     flex-direction: column-reverse;
   }
 }
+
+/* ========================================
+   CLICKABLE MEDICATION IMAGE + ENLARGED VIEW
+======================================== */
+
+button.medication-img {
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: zoom-in;
+}
+
+button.medication-img:hover {
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+
+button.medication-img:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.image-viewer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--color-dark-hover);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.image-viewer-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.image-viewer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(480px, 100%);
+  max-height: calc(100vh - 40px);
+  padding: 28px 24px 22px;
+  gap: 14px;
+  background: var(--color-contrast-inverse);
+  border: 1px solid var(--color-line-lowopac);
+  border-radius: 16px;
+  box-shadow: 0 12px 35px var(--color-dark-hover);
+}
+
+.image-viewer-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: var(--color-primary);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.image-viewer-close:hover {
+  background: var(--color-secondary-surface);
+}
+
+.image-viewer-picture {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  color: var(--color-primary);
+  font-size: 140px;
+}
+
+.image-viewer-picture img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 160px);
+  object-fit: contain;
+}
+
+.image-viewer h2 {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: var(--text-lg);
+  font-weight: 500;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-viewer-overlay {
+    transition: none;
+  }
+}
+
+button.medication-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

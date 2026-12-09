@@ -1,0 +1,1728 @@
+/* ========================================
+   MEDISYNC - SHARED UI ADDITIONS
+
+   Styles for features added across pages.
+   Uses the existing design tokens, fonts
+   (Manrope, Inter, Poppins) and radii only.
+======================================== */
+
+/* ---------- Logo link ---------- */
+
+a.brand {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+a.brand:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* ---------- Buttons ---------- */
+
+.ms-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 8px 18px;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-family: "Inter", sans-serif;
+  font-size: var(--text-base);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.ms-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ms-btn-primary {
+  background: var(--color-primary);
+  color: var(--color-contrast-inverse);
+}
+
+.ms-btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.ms-btn-secondary {
+  background: var(--color-contrast-inverse);
+  border-color: var(--color-line-muted);
+  color: var(--color-line-solid);
+}
+
+.ms-btn-secondary:hover:not(:disabled) {
+  background: var(--color-secondary-surface);
+}
+
+.ms-btn-danger {
+  background: var(--color-danger);
+  color: var(--color-contrast-inverse);
+}
+
+.ms-btn-small {
+  min-height: 34px;
+  padding: 4px 12px;
+  font-size: var(--text-sm);
+}
+
+.ms-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* ---------- Modal ---------- */
+
+.ms-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--color-dark-hover);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.ms-modal-overlay.open {
+  opacity: 1;
+}
+
+.ms-modal {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px 26px 22px;
+  background: var(--color-contrast-inverse);
+  border: 1px solid var(--color-line-lowopac);
+  border-radius: 16px;
+  box-shadow: 0 12px 35px var(--color-dark-hover);
+  text-align: center;
+  transform: translateY(8px) scale(0.97);
+  transition: transform 0.2s ease;
+}
+
+.ms-modal-overlay.open .ms-modal {
+  transform: none;
+}
+
+.ms-modal-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  background: var(--color-secondary);
+  border-radius: 50%;
+  color: var(--color-primary);
+  font-size: 24px;
+}
+
+.ms-modal-icon.danger {
+  color: var(--color-danger);
+}
+
+.ms-modal h2 {
+  margin: 0 0 8px;
+  font-family: "Manrope", sans-serif;
+  font-size: var(--text-xl);
+  font-weight: 500;
+}
+
+.ms-modal p {
+  margin: 0 0 22px;
+  color: var(--color-line-muted);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.ms-modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.ms-modal-actions .ms-btn {
+  flex: 1;
+}
+
+/* ---------- Toasts ---------- */
+
+.ms-toast-region {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.ms-toast {
+  display: flex;
+  align-items: center;
+  max-width: min(380px, calc(100vw - 40px));
+  padding: 12px 16px;
+  gap: 10px;
+  background: var(--color-contrast-inverse);
+  border: 1px solid var(--color-primary);
+  border-radius: 10px;
+  box-shadow: 0 6px 18px var(--color-dark-hover);
+  font-size: var(--text-sm);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.ms-toast.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.ms-toast i {
+  color: var(--color-primary);
+}
+
+.ms-toast-error {
+  border-color: var(--color-danger);
+}
+
+.ms-toast-error i {
+  color: var(--color-danger);
+}
+
+/* ---------- Profile switcher ---------- */
+
+.profile-mode-badge {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  background: var(--color-secondary);
+  border-radius: 20px;
+  color: var(--color-primary);
+  font-family: "Inter", sans-serif;
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.profile-selector-button .selected-profile {
+  min-width: 0;
+}
+
+.profile-group-title {
+  margin-top: 18px !important;
+}
+
+.profile-empty {
+  margin: 0 0 8px;
+  color: var(--color-line-muted);
+  font-size: var(--text-sm);
+}
+
+.connected-profile .profile-option-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.connected-profile .profile-option-text small {
+  color: var(--color-line-muted);
+  font-size: var(--text-xs);
+}
+
+.connected-profile.selected {
+  background: var(--color-primary-surface);
+  border-radius: 12px;
+}
+
+.connected-profile > i.profile-selected-check {
+  flex: 0 0 24px;
+  width: 24px;
+  font-size: 16px;
+}
+
+/* ---------- Access banner + no access ---------- */
+
+.access-banner {
+  display: flex;
+  align-items: flex-start;
+  flex: 0 0 auto;
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 12px 16px;
+  gap: 12px;
+  background: var(--color-secondary);
+  border: 1px solid var(--color-accent);
+  border-radius: 10px;
+  color: var(--color-line-solid);
+}
+
+.access-banner i {
+  margin-top: 3px;
+  color: var(--color-primary);
+}
+
+.access-banner p {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.workspace.is-no-access > *:not(.no-access-state) {
+  display: none !important;
+}
+
+.no-access-state {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  padding: 32px 20px;
+  gap: 12px;
+  text-align: center;
+}
+
+.no-access-icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  background: var(--color-secondary);
+  border-radius: 50%;
+  color: var(--color-primary);
+  font-size: 28px;
+}
+
+.no-access-state h2 {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: var(--text-xl);
+  font-weight: 500;
+}
+
+.no-access-state p {
+  max-width: 460px;
+  margin: 0 0 8px;
+  color: var(--color-line-muted);
+  line-height: 1.5;
+}
+
+/* ---------- Notifications panel additions ---------- */
+
+.notification-button {
+  position: relative;
+}
+
+.notification-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  background: var(--color-danger);
+  border-radius: 10px;
+  color: var(--color-contrast-inverse);
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.notification-badge[hidden] {
+  display: none;
+}
+
+.notifications-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.notifications-text-button {
+  padding: 12px 18px;
+  background: transparent;
+  border: 0;
+  border-radius: 20px;
+  color: var(--color-primary);
+  font-family: "Inter", sans-serif;
+  font-size: var(--text-sm);
+}
+
+.notifications-text-button:hover:not(:disabled) {
+  color: var(--color-primary-hover);
+  border-radius: 20px;
+  background: var(--color-light-hover);
+}
+
+.notifications-text-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.notifications-close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: var(--color-primary);
+  font-size: 22px;
+}
+
+.notifications-close:hover {
+  background: var(--color-light-hover);
+}
+
+.notification-item {
+  position: relative;
+  padding: 0;
+  gap: 0;
+}
+
+.notification-main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  min-height: 78px;
+  padding: 14px 6px 14px 16px;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  text-align: left;
+}
+
+.notification-item.unread .notification-information h4 {
+  font-weight: 600;
+}
+
+.notification-item.unread .notification-main {
+  background: var(--color-secondary-surface);
+}
+
+.notification-item.unread .notification-main:hover {
+  background: var(--color-tertiary-surface);
+}
+
+.notification-main:hover {
+  background: var(--color-tertiary-surface);
+}
+
+.notifications-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 24px;
+  gap: 6px;
+  color: var(--color-line-muted);
+  text-align: center;
+}
+
+.notifications-empty i {
+  font-size: 34px;
+  color: var(--color-primary);
+}
+
+.notifications-empty h3 {
+  margin: 8px 0 0;
+  color: var(--color-line-solid);
+  font-family: "Manrope", sans-serif;
+  font-weight: 500;
+}
+
+.notifications-empty p {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.notifications-footer {
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+  border-top: 1px solid var(--color-line-lowopac);
+}
+
+/* ---------- Dose status controls (Calendar / Adherence) ---------- */
+
+.dose-badge {
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 2px 10px;
+  background: var(--color-secondary-surface);
+  border-radius: 20px;
+  color: var(--color-line-muted);
+  font-family: "Inter", sans-serif;
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.dose-badge.dose-taken,
+.status-readonly.dose-taken {
+  background: var(--color-secondary);
+  color: var(--color-primary);
+}
+
+.dose-badge.dose-late,
+.status-readonly.dose-late {
+  background: var(--color-warning);
+  color: var(--color-contrast-inverse);
+}
+
+.dose-badge.dose-missed,
+.status-readonly.dose-missed {
+  background: var(--color-danger);
+  color: var(--color-contrast-inverse);
+}
+
+.dose-badge.dose-due {
+  background: var(--color-secondary);
+  color: var(--color-primary);
+}
+
+.status-readonly {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+  height: 40px;
+  padding: 0 12px;
+  background: var(--color-secondary-surface);
+  border-radius: 9px;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.status-select-wrap {
+  position: relative;
+  flex: 0 0 auto;
+  width: 160px;
+}
+
+.status-select-wrap i {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  color: var(--color-line-muted);
+  font-size: 12px;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.status-select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 48px;
+  padding: 8px 32px 8px 12px;
+  background: var(--color-secondary-surface);
+  border: 1px solid var(--color-line-lowopac);
+  border-radius: 9px;
+  color: var(--color-line-muted);
+  font-family: "Inter", sans-serif;
+  font-size: var(--text-base);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.status-select:hover:not(:disabled) {
+  background: var(--color-tertiary-surface);
+}
+
+.status-select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.status-select:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.status-select.status-taken {
+  background: var(--color-secondary);
+  border-color: var(--color-accent);
+  color: var(--color-primary);
+}
+
+.status-select.status-late {
+  background: var(--color-warning);
+  border-color: var(--color-warning);
+  color: var(--color-contrast-inverse);
+}
+
+.status-select.status-missed {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  color: var(--color-contrast-inverse);
+}
+
+.status-select.status-missed + i,
+.status-select.status-late + i {
+  color: inherit;
+}
+
+.preview-status-control {
+  width: 150px;
+}
+
+.preview-status-control .status-select {
+  height: 38px;
+  font-size: var(--text-sm);
+}
+
+.preview-hint {
+  margin: 0 0 4px;
+  color: var(--color-line-muted);
+  font-size: var(--text-xs);
+}
+
+.medication-row.highlight {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-secondary);
+}
+
+.medication-row.is-missed {
+  border: 2px solid var(--color-danger);
+}
+
+.grace-note {
+  display: block;
+  margin-top: 2px;
+  color: var(--color-line-muted);
+  font-size: var(--text-xs);
+}
+
+.alarm-status {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  gap: 12px;
+  background: var(--color-primary-surface);
+  border: 1px solid var(--color-line-lowopac);
+  border-radius: 10px;
+}
+
+.alarm-status i {
+  color: var(--color-primary);
+}
+
+.alarm-status p {
+  flex: 1;
+  margin: 0;
+  color: var(--color-line-muted);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.alarm-warning {
+  border-color: var(--color-warning);
+}
+
+.alarm-warning i {
+  color: var(--color-warning);
+}
+
+.alarm-success i {
+  color: var(--color-primary);
+}
+
+@media (max-width: 760px) {
+  .medication-actions {
+    flex-wrap: wrap;
+  }
+
+  .medication-actions .status-select-wrap,
+  .medication-actions .status-readonly {
+    flex: 1 1 100%;
+    width: 100%;
+    order: 3;
+  }
+}
+
+/* ---------- Typeable combobox + smart suggestions ---------- */
+
+.ms-combobox {
+  position: relative;
+}
+
+.ms-combobox-input {
+  width: 100%;
+}
+
+.ms-listbox {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  left: 0;
+  z-index: 60;
+  max-height: 220px;
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  list-style: none;
+  background: var(--color-contrast-inverse);
+  border: 1px solid var(--color-line-muted);
+  border-radius: 9px;
+  box-shadow: 0 6px 18px var(--color-dark-hover);
+}
+
+.ms-listbox[hidden] {
+  display: none;
+}
+
+.ms-listbox li {
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.ms-listbox li[aria-selected="true"],
+.ms-listbox li:hover {
+  background: var(--color-secondary);
+  color: var(--color-primary);
+}
+
+.ms-listbox li small {
+  margin-left: 8px;
+  color: var(--color-line-muted);
+}
+
+.ms-listbox li mark {
+  background: transparent;
+  color: inherit;
+  font-weight: 700;
+}
+
+.ms-field-note {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-primary);
+  font-size: var(--text-xs);
+}
+
+.ms-field-error {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-danger);
+  font-size: var(--text-xs);
+}
+
+.reminder-row .reminder-next-day {
+  align-self: center;
+  margin-left: 8px;
+  color: var(--color-line-muted);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.reminder-row input[readonly] {
+  background: var(--color-secondary-surface);
+  cursor: default;
+}
+
+/* ---------- Medication image on cards ---------- */
+
+.medication-img img,
+.preview-col img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+/* ---------- Dashboard ---------- */
+
+.overview-card.is-link {
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.overview-card.is-link:hover,
+.overview-card.is-link:focus-visible {
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 14px var(--color-dark-hover);
+  outline: none;
+}
+
+.overview-cards.has-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+  .overview-cards.has-three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .overview-cards.has-three {
+    grid-template-columns: 1fr;
+  }
+}
+
+.progress-detail {
+  margin: 0;
+  color: var(--color-line-muted);
+  font-size: var(--text-xs);
+}
+
+.schedule-count-label {
+  margin: 0 0 6px;
+  color: var(--color-line-muted);
+  font-size: var(--text-xs);
+}
+
+.schedule-card {
+  min-height: 190px;
+}
+
+.schedule-dose-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 4px 0 0;
+  padding: 0;
+  gap: 6px;
+  list-style: none;
+}
+
+.schedule-dose {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 8px 10px;
+  gap: 10px;
+  background: var(--color-contrast-inverse);
+  border: 1px solid var(--color-line-lowopac);
+  border-radius: 8px;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.schedule-dose:hover,
+.schedule-dose:focus-visible {
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+.schedule-dose-time {
+  flex: 0 0 auto;
+  font-family: "Poppins", sans-serif;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.schedule-dose-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-family: "Poppins", sans-serif;
+  font-size: var(--text-sm);
+  color: var(--color-line-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.schedule-empty {
+  margin: 8px 0 0;
+  color: var(--color-line-muted);
+  font-size: var(--text-sm);
+}
+
+.schedule-card .schedule-status {
+  padding-top: 12px;
+}
+
+.schedule-status.missed {
+  color: var(--color-danger);
+}
+
+.schedule-status.late {
+  color: var(--color-warning);
+}
+
+.refill-card .refill-information {
+  flex: 1;
+}
+
+.refill-card .ms-btn {
+  flex: 0 0 auto;
+}
+
+.refill-card.is-ok {
+  background: var(--color-primary-surface);
+}
+
+/* ---------- Adherence ---------- */
+
+.export-menu {
+  position: relative;
+}
+
+.export-menu-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 40;
+  min-width: 200px;
+  padding: 4px;
+  background: var(--color-contrast-inverse);
+  border: 1px solid var(--color-line-muted);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px var(--color-dark-hover);
+}
+
+.export-menu-list[hidden] {
+  display: none;
+}
+
+.export-menu-list button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 9px 12px;
+  gap: 10px;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: var(--color-line-solid);
+  font: inherit;
+  font-size: var(--text-sm);
+  text-align: left;
+}
+
+.export-menu-list button:hover {
+  background: var(--color-secondary);
+}
+
+#exportbtn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.export-restricted {
+  display: flex;
+  align-items: center;
+  margin: -6px 0 14px;
+  padding: 8px 12px;
+  gap: 10px;
+  background: var(--color-primary-surface);
+  border: 1px solid var(--color-line-lowopac);
+  border-radius: 8px;
+  color: var(--color-line-muted);
+  font-size: var(--text-xs);
+}
+
+.report-cards-container.is-extended {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+  .report-cards-container.is-extended {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.report-card[role="button"] {
+  cursor: pointer;
+}
+
+.report-card[role="button"]:hover,
+.report-card[role="button"]:focus-visible {
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+.medication-adherence-card {
+  grid-column: 1 / -1;
+  cursor: default !important;
+}
+
+.medication-adherence-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  margin: 6px 0 0;
+  padding: 0;
+  gap: 8px 16px;
+  list-style: none;
+}
+
+.med-adherence-row {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 6px 8px;
+  gap: 4px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: inherit;
+  text-align: left;
+}
+
+.med-adherence-row:hover,
+.med-adherence-row:focus-visible {
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+.med-adherence-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--text-sm);
+}
+
+.med-adherence-bar {
+  height: 6px;
+  overflow: hidden;
+  background: var(--color-secondary-surface);
+  border-radius: 6px;
+}
+
+.med-adherence-bar span {
+  display: block;
+  height: 100%;
+  background: var(--color-primary);
+}
+
+.dose-history-row .his-right-side {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dose-history-row .status-select-wrap {
+  width: 150px;
+}
+
+.dose-history-row .status-select {
+  height: 34px;
+  font-size: var(--text-sm);
+}
+
+.dose-history-row .status-readonly {
+  display: none;
+}
+
+/* ---------- Settings additions ---------- */
+
+.settings-row select.settings-inline-select {
+  min-height: 38px;
+  padding: 6px 10px;
+  background: var(--color-contrast-inverse);
+  border: 1px solid var(--color-line-muted);
+  border-radius: 8px;
+  color: var(--color-line-solid);
+  font: inherit;
+  cursor: pointer;
+}
+
+.settings-row .settings-inline-action {
+  min-height: 38px;
+  padding: 6px 14px;
+  background: var(--color-contrast-inverse);
+  border: 1px solid var(--color-line-muted);
+  border-radius: 8px;
+  color: var(--color-line-solid);
+  font: inherit;
+  cursor: pointer;
+}
+
+.settings-row .settings-inline-action:hover {
+  background: var(--color-secondary-surface);
+}
+
+/* ---------- Login: forgot password dialog ---------- */
+
+.fp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--color-dark-hover);
+}
+
+.fp-overlay[hidden] {
+  display: none;
+}
+
+.fp-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  padding: 30px 28px 24px;
+  background: var(--color-contrast-inverse);
+  border: 1px solid var(--color-line-lowopac);
+  border-radius: 16px;
+  box-shadow: 0 12px 35px var(--color-dark-hover);
+}
+
+.fp-dialog h2 {
+  margin: 0 0 6px;
+  font-family: "Manrope", sans-serif;
+  font-size: var(--text-xl);
+  font-weight: 500;
+}
+
+.fp-dialog p, .fp-dialog .fp-step p {
+  margin: 0 0 24px;
+  color: var(--color-line-muted);
+  font-size: var(--text-base);
+  line-height: 1.5;
+}
+
+.fp-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: var(--color-line-muted);
+}
+
+.fp-close:hover {
+  background: var(--color-secondary-surface);
+}
+
+.fp-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+  gap: 6px;
+}
+
+.fp-field label {
+  color: var(--color-line-solid);
+  font-size: var(--text-base);
+}
+
+.fp-field input {
+  min-height: 44px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: var(--color-contrast-inverse);
+  border: 1px solid var(--color-line-muted);
+  border-radius: 8px;
+  color: var(--color-line-solid);
+  font: inherit;
+}
+
+.fp-field input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.fp-error {
+  min-height: 18px;
+  margin: -4px 0 10px;
+  color: var(--color-danger);
+  font-size: var(--text-xs);
+}
+
+.fp-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.fp-demo-box {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  background: var(--color-secondary);
+  border: 1px dashed var(--color-primary);
+  border-radius: 10px;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.fp-demo-box strong {
+  display: block;
+  margin-top: 4px;
+  font-family: "Poppins", sans-serif;
+  font-size: var(--text-xl);
+  letter-spacing: 0.2em;
+}
+
+.fp-success {
+  text-align: center;
+}
+
+.fp-success .ms-modal-icon {
+  margin-top: 6px;
+}
+
+.fp-link-button {
+  background: transparent;
+  border: 0;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: var(--text-base);
+}
+
+.fp-link-button:hover {
+  color: var(--color-accent);
+}
+
+.auth-demo-hint {
+  margin: 10px 0 0;
+  color: var(--color-line-muted);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-modal,
+  .ms-modal-overlay,
+  .ms-toast {
+    transition: none;
+  }
+}
+
+/* ---------- Dashboard empty state ---------- */
+
+.empty-dashboard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+  gap: 10px;
+  background: var(--color-secondary-surface);
+  border: 1px dashed var(--color-line-muted);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.empty-dashboard-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  color: var(--color-primary);
+  font-size: 26px;
+}
+
+.empty-dashboard h2 {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-weight: 500;
+}
+
+.empty-dashboard p {
+  max-width: 420px;
+  margin: 0;
+  color: var(--color-line-muted);
+  font-size: var(--text-sm);
+}
+
+.empty-dashboard-button {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 8px;
+  padding: 10px 18px;
+  gap: 8px;
+  background: var(--color-primary);
+  border-radius: 9px;
+  color: var(--color-contrast-inverse);
+  text-decoration: none;
+}
+
+.empty-dashboard-button:hover{
+  background-color: var(--color-primary-hover);
+}
+
+.export-restricted[hidden] {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .status-select {
+    padding-right: 26px;
+    font-size: var(--text-sm);
+  }
+}
+
+
+/* ---------- Notification details modal ---------- */
+
+.notification-detail-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--color-dark-hover);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.notification-detail-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.notification-detail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 440px;
+  max-height: calc(100vh - 40px);
+  padding: 26px 24px 22px;
+  gap: 16px;
+  overflow-y: auto;
+  background: var(--color-contrast-inverse);
+  border: 1px solid var(--color-line-lowopac);
+  border-radius: 16px;
+  box-shadow: 0 12px 35px var(--color-dark-hover);
+}
+
+.notification-detail-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: var(--color-primary);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.notification-detail-close:hover {
+  background: var(--color-secondary-surface);
+}
+
+.notification-detail-header {
+  display: flex;
+  align-items: center;
+  padding-right: 36px;
+  gap: 14px;
+}
+
+.notification-detail-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 24px;
+}
+
+.notification-detail-type {
+  display: block;
+  color: var(--color-line-muted);
+  font-family: "Inter", sans-serif;
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.notification-detail-header h2 {
+  margin: 2px 0 0;
+  font-family: "Manrope", sans-serif;
+  font-size: var(--text-xl);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.notification-detail-body {
+  margin: 0;
+  color: var(--color-line-solid);
+  font-family: "Inter", sans-serif;
+  font-size: var(--text-base);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.notification-detail-meta {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 12px 14px;
+  gap: 8px;
+  background: var(--color-secondary-surface);
+  border-radius: 10px;
+}
+
+.notification-detail-meta div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: "Inter", sans-serif;
+  font-size: var(--text-sm);
+}
+
+.notification-detail-meta dt {
+  color: var(--color-line-muted);
+}
+
+.notification-detail-meta dd {
+  margin: 0;
+  text-align: right;
+}
+
+.notification-detail-actions {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  width: 100%;
+}
+
+.notification-detail-actions button {
+  flex: 0.5;
+  min-width: 0;
+}
+
+.notification-detail-actions button:first-child {
+  flex: 4;
+}
+
+.notification-detail-delete {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.notification-detail-delete:hover:not(:disabled) {
+  background: var(--color-danger);
+  color: var(--color-contrast-inverse);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notification-detail-overlay {
+    transition: none;
+  }
+}
+
+/* ========================================
+   DOSE HISTORY ROWS + DIALOG
+   Shared by the Adherence and Dashboard pages
+   (js/dose-history.js)
+======================================== */
+
+.dose-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dose-history-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 44px;
+  padding: 3px 26px 3px 14px;
+  gap: 16px;
+}
+
+.his-left-side {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 24px;
+}
+
+.his-left-side > i {
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+
+  color: var(--color-line-solid);
+  font-size: 27px;
+}
+
+.dose-history-information {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0;
+}
+
+.dose-med-name {
+  overflow: hidden;
+  color: var(--color-line-solid);
+  font-size: var(--text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dose-time {
+  color: var(--color-line-muted);
+  font-size: var(--text-xs);
+}
+
+.his-right-side {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  gap: 10px;
+}
+
+/* Shown only when someone other than the profile's owner recorded the dose. */
+
+.recorded-by-avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  background: var(--color-secondary);
+  border-radius: 50%;
+  color: var(--color-primary);
+  font-size: 18px;
+  cursor: default;
+}
+
+.recorded-by-avatar:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.recorded-by-avatar::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 8px);
+  z-index: 5;
+  padding: 5px 9px;
+  background: var(--color-line-solid);
+  border-radius: 6px;
+  color: var(--color-contrast-inverse);
+  font-family: "Inter", sans-serif;
+  font-size: var(--text-xs);
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+}
+
+.recorded-by-avatar:hover::after,
+.recorded-by-avatar:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+.dose-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 75px;
+  min-height: 34px;
+  padding: 5px 10px;
+
+  background: var(--color-contrast-inverse);
+  border: 1px solid;
+  border-radius: 6px;
+
+  font-size: var(--text-sm);
+}
+
+.taken-status {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.missed-status {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.late-status {
+  border-color: var(--color-warning);
+  color: var(--color-warning);
+}
+
+.dose-history-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dose-history-heading p {
+  margin: 0;
+  color: var(--color-line-muted);
+  font-size: var(--text-xs);
+}
+
+.dose-history-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+
+  background: var(--color-dark-hover);
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s ease;
+}
+
+.dose-history-dialog {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  width: min(700px, 100%);
+  min-height: min(450px, calc(100vh - 48px));
+  max-height: calc(100vh - 48px);
+
+  background: var(--color-contrast-inverse);
+  border: 1px solid var(--color-line-muted);
+  border-radius: 10px;
+
+  transform: translateY(12px);
+  transition: transform 0.2s ease;
+}
+
+.dose-history-close {
+  display: grid;
+  place-items: center;
+
+  width: 36px;
+  height: 36px;
+
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: var(--color-line-muted);
+
+  font-size: var(--text-lg);
+  cursor: pointer;
+}
+
+.dose-history-close:hover {
+  background: var(--color-secondary-surface);
+}
+
+.dose-history-empty {
+  padding: 35px 15px;
+  color: var(--color-line-muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .dose-history-row {
+    padding-right: 4px;
+    padding-left: 4px;
+    gap: 8px;
+  }
+
+  .his-left-side {
+    gap: 10px;
+  }
+
+  .his-right-side {
+    gap: 5px;
+  }
+
+  .dose-status {
+    min-width: 58px;
+    padding: 5px 7px;
+  }
+
+  .dose-history-overlay {
+    padding: 12px;
+  }
+
+  .dose-history-dialog {
+    max-height: calc(100vh - 24px);
+  }
+}
+
+.dose-history-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.dose-history-overlay.is-open .dose-history-dialog {
+  transform: translateY(0);
+}
+
+.dose-history-dialog-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--color-line-lowopac);
+}
+
+.dose-history-dialog-header h2 {
+  margin: 0;
+  color: var(--color-line-solid);
+  font-family: "Manrope", sans-serif;
+  font-size: var(--text-xl);
+  font-weight: 500;
+}
+
+.dose-history-dialog-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 12px 10px;
+  overflow-y: auto;
+}
+
+.dose-history-dialog-content .dose-history-row {
+  min-height: 60px;
+  padding: 8px 14px;
+}
+
+.dose-history-dialog-content .dose-history-row:last-child {
+  border-bottom: 0;
+}

@@ -20,15 +20,11 @@ document.addEventListener("DOMContentLoaded", () => {
     "Full Name": "Cyrus Florendo",
     "Email Address": "cyruspogi178@gmail.com",
     "Date of Birth": "October 27, 2004",
-    "Phone Number": "+63 XXX XXX XXXX",
+    "Phone Number": "+63 942 457 1789",
   };
 
   if (personalInfo) {
     let rows = [...personalInfo.querySelectorAll(":scope > .settings-row")];
-
-    const existingLabels = rows.map(row =>
-      row.querySelector(".subtitle")?.textContent.trim()
-    );
 
     rows.forEach(row => {
       const label = row.querySelector(".subtitle")?.textContent.trim();
@@ -166,80 +162,107 @@ document.addEventListener("DOMContentLoaded", () => {
   overlay.setAttribute("aria-hidden", "true");
 
   overlay.innerHTML = `
-    <div class="settings-pfp-dialog"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="settings-pfp-title">
 
-      <button class="settings-pfp-close" type="button"
-        aria-label="Close">&times;</button>
+<div class="settings-pfp-dialog"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="settings-pfp-title">
 
-      <div class="settings-pfp-preview">
-        <div class="settings-pfp-preview-image">
-          <i class="fa-solid fa-circle-user"></i>
-        </div>
+  <button class="settings-pfp-close" type="button"
+    aria-label="Close">&times;</button>
 
-        <label class="settings-pfp-upload" for="settings-pfp-file">
-          Upload Picture
-        </label>
+  <div class="settings-pfp-header">
+    <h2 id="settings-pfp-title">Change profile picture</h2>
+    <p>Personalize your account profile</p>
+  </div>
 
-        <input id="settings-pfp-file" type="file"
-          accept="image/*" hidden>
+  <div class="settings-pfp-content">
+
+    <!-- Profile Preview -->
+    <div class="settings-pfp-preview">
+
+      <div class="settings-pfp-preview-image">
+        <i class="fa-solid fa-circle-user"></i>
       </div>
 
-      <div class="settings-pfp-options">
+      <span class="settings-pfp-preview-label">
+        Profile preview
+      </span>
 
-        <div class="settings-pfp-group">
-          <h2 id="settings-pfp-title">Recent Profile Pictures</h2>
-
-          <div class="settings-pfp-choices">
-            <button class="settings-pfp-choice"
-              type="button"
-              data-preset="orange"
-              aria-label="Recent profile picture"
-              aria-pressed="false">
-              <i class="fa-regular fa-user" style="color:#E28A00"></i>
-            </button>
-          </div>
-        </div>
-
-        <div class="settings-pfp-group">
-          <h2>Presets</h2>
-
-          <div class="settings-pfp-choices">
-            <button class="settings-pfp-choice"
-              type="button"
-              data-preset="orange"
-              aria-label="Orange profile picture"
-              aria-pressed="false">
-              <i class="fa-regular fa-user" style="color:#E28A00"></i>
-            </button>
-
-            <button class="settings-pfp-choice"
-              type="button"
-              data-preset="red"
-              aria-label="Red profile picture"
-              aria-pressed="false">
-              <i class="fa-regular fa-user" style="color:#E53935"></i>
-            </button>
-
-            <button class="settings-pfp-choice"
-              type="button"
-              data-preset="navy"
-              aria-label="Blue profile picture"
-              aria-pressed="true">
-              <i class="fa-regular fa-user" style="color:var(--color-primary)"></i>
-            </button>
-          </div>
-        </div>
-
-        <div class="settings-pfp-footer">
-          <button class="settings-pfp-cancel" type="button">Cancel</button>
-          <button class="settings-pfp-save" type="button">Save</button>
-        </div>
-
-      </div>
     </div>
+
+    <!-- Upload and Presets -->
+    <div class="settings-pfp-options">
+
+      <label class="settings-pfp-upload-area"
+        for="settings-pfp-file">
+
+        <i class="fa-solid fa-cloud-arrow-up"></i>
+
+        <strong>Upload a photo</strong>
+
+        <span>Drag and drop your image here or browse files.</span>
+
+        <small>JPG or PNG · Max 5 MB</small>
+
+      </label>
+
+      <input id="settings-pfp-file" type="file"
+        accept="image/*" hidden>
+
+      <!-- Presets -->
+      <div class="settings-pfp-group">
+
+        <h3>Choose an avatar preset</h3>
+
+        <div class="settings-pfp-choices">
+
+          <button class="settings-pfp-choice"
+            type="button"
+            data-preset="orange"
+            aria-label="Orange profile picture"
+            aria-pressed="false">
+            <i class="fa-regular fa-user"></i>
+          </button>
+
+          <button class="settings-pfp-choice"
+            type="button"
+            data-preset="red"
+            aria-label="Red profile picture"
+            aria-pressed="false">
+            <i class="fa-regular fa-user"></i>
+          </button>
+
+          <button class="settings-pfp-choice"
+            type="button"
+            data-preset="navy"
+            aria-label="Blue profile picture"
+            aria-pressed="true">
+            <i class="fa-regular fa-user"></i>
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="settings-pfp-footer">
+
+    <button class="settings-pfp-cancel" type="button">
+      Cancel
+    </button>
+
+    <button class="settings-pfp-save" type="button">
+      Save changes
+    </button>
+
+  </div>
+
+</div>
   `;
 
   document.body.appendChild(overlay);
@@ -355,4 +378,190 @@ document.addEventListener("DOMContentLoaded", () => {
 
     closeProfileOverlay();
   });
+});
+
+
+/* ========================================
+   BUG REPORT: IMAGE ATTACHMENTS + PREVIEW
+======================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+  const fileInput = document.querySelector("#image-upload");
+  const primaryRow = document.querySelector("#primary-attachment-row");
+  const fileName = document.querySelector("#file-name-text");
+  const initialAttachLabel = document.querySelector("#initial-attach-label");
+  const additionalFileList = document.querySelector("#attachment-file-list");
+  const attachMoreButton = document.querySelector("#attach-more-btn");
+
+  if (!fileInput || !primaryRow || !fileName ||
+      !initialAttachLabel || !additionalFileList || !attachMoreButton) return;
+
+  const attachedFiles = [];
+  const objectUrls = new Map();
+
+  const previewOverlay = document.createElement("div");
+  previewOverlay.className = "attachment-preview-overlay";
+  previewOverlay.setAttribute("aria-hidden", "true");
+  previewOverlay.innerHTML = `
+    <div class="attachment-preview-dialog" role="dialog"
+      aria-modal="true" aria-label="Image preview">
+      <button type="button" class="attachment-preview-close"
+        aria-label="Close preview">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <img src="" alt="Attached image preview">
+    </div>
+  `;
+  document.body.appendChild(previewOverlay);
+
+  const previewImage = previewOverlay.querySelector("img");
+  const previewCloseButton = previewOverlay.querySelector(".attachment-preview-close");
+
+  function getObjectUrl(file) {
+    if (!objectUrls.has(file)) {
+      objectUrls.set(file, URL.createObjectURL(file));
+    }
+
+    return objectUrls.get(file);
+  }
+
+  function openPreview(file) {
+    previewImage.src = getObjectUrl(file);
+    previewImage.alt = `Preview of ${file.name}`;
+    previewOverlay.classList.add("is-open");
+    previewOverlay.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    previewCloseButton.focus();
+  }
+
+  function closePreview() {
+    previewOverlay.classList.remove("is-open");
+    previewOverlay.setAttribute("aria-hidden", "true");
+    previewImage.removeAttribute("src");
+    document.body.style.overflow = "";
+  }
+
+  previewCloseButton.addEventListener("click", closePreview);
+
+  previewOverlay.addEventListener("click", event => {
+    if (event.target === previewOverlay) closePreview();
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && previewOverlay.classList.contains("is-open")) {
+      closePreview();
+    }
+  });
+
+  function makeAttachmentRow(file, index, isPrimary = false) {
+    const row = isPrimary
+      ? primaryRow
+      : document.createElement("li");
+
+    if (!isPrimary) {
+      row.className = "attachment-file-item";
+    }
+
+    row.replaceChildren();
+
+    const previewButton = document.createElement("button");
+    previewButton.type = "button";
+    previewButton.className = "attachment-preview-btn";
+    previewButton.setAttribute("aria-label", `Preview ${file.name}`);
+    previewButton.title = "Preview image";
+    previewButton.innerHTML = '<i class="fa-solid fa-image" aria-hidden="true"></i>';
+    previewButton.addEventListener("click", () => openPreview(file));
+
+    const name = document.createElement("span");
+    name.className = "file-name";
+    name.textContent = file.name;
+    name.title = file.name;
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.className = "remove-attachment-btn";
+    removeButton.setAttribute("aria-label", `Remove ${file.name}`);
+    removeButton.title = "Remove attachment";
+    removeButton.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
+
+    removeButton.addEventListener("click", () => {
+      attachedFiles.splice(index, 1);
+
+      const url = objectUrls.get(file);
+      if (url) {
+        URL.revokeObjectURL(url);
+        objectUrls.delete(file);
+      }
+
+      renderAttachments();
+    });
+
+    row.append(previewButton, name, removeButton);
+    return row;
+  }
+
+  function renderAttachments() {
+    const hasFiles = attachedFiles.length > 0;
+
+    if (!hasFiles) {
+      primaryRow.replaceChildren();
+
+      const attachLabel = document.createElement("label");
+      attachLabel.htmlFor = "image-upload";
+      attachLabel.className = "attach-btn";
+      attachLabel.id = "initial-attach-label";
+      attachLabel.innerHTML = 'Attach Image <i class="fa-solid fa-paperclip" aria-hidden="true"></i>';
+
+      const emptyName = document.createElement("span");
+      emptyName.id = "file-name-text";
+      emptyName.className = "file-name";
+      emptyName.textContent = "No file chosen";
+
+      primaryRow.append(attachLabel, emptyName, fileInput);
+      additionalFileList.replaceChildren();
+      additionalFileList.hidden = true;
+      attachMoreButton.hidden = true;
+      return;
+    }
+
+    makeAttachmentRow(attachedFiles[0], 0, true);
+    primaryRow.append(fileInput);
+
+    additionalFileList.replaceChildren();
+
+    attachedFiles.slice(1).forEach((file, offset) => {
+      const index = offset + 1;
+      additionalFileList.append(makeAttachmentRow(file, index));
+    });
+
+    additionalFileList.hidden = attachedFiles.length <= 1;
+    attachMoreButton.hidden = false;
+  }
+
+  fileInput.addEventListener("change", () => {
+    const selectedFiles = Array.from(fileInput.files || [])
+      .filter(file => file.type.startsWith("image/"));
+
+    if (!selectedFiles.length) {
+      fileInput.value = "";
+      return;
+    }
+
+    selectedFiles.forEach(file => {
+      const isDuplicate = attachedFiles.some(existing =>
+        existing.name === file.name &&
+        existing.size === file.size &&
+        existing.lastModified === file.lastModified
+      );
+
+      if (!isDuplicate) attachedFiles.push(file);
+    });
+
+    fileInput.value = "";
+    renderAttachments();
+  });
+
+  attachMoreButton.addEventListener("click", () => fileInput.click());
+
+  renderAttachments();
 });
