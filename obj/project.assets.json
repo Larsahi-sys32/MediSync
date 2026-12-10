@@ -2223,11 +2223,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\ASUS TUF\\OneDrive\\Desktop\\MediSyncApi\\MediSyncApi.csproj",
+      "projectUniqueName": "D:\\Downloads\\MediSyncApi\\MediSyncApi.csproj",
       "projectName": "MediSyncApi",
-      "projectPath": "C:\\Users\\ASUS TUF\\OneDrive\\Desktop\\MediSyncApi\\MediSyncApi.csproj",
+      "projectPath": "D:\\Downloads\\MediSyncApi\\MediSyncApi.csproj",
       "packagesPath": "C:\\Users\\ASUS TUF\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\ASUS TUF\\OneDrive\\Desktop\\MediSyncApi\\obj\\",
+      "outputPath": "D:\\Downloads\\MediSyncApi\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\ASUS TUF\\AppData\\Roaming\\NuGet\\NuGet.Config",
