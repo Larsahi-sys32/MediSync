@@ -27,6 +27,9 @@ public class User
 
     public string? PhoneNumber { get; set; }
 
+    // "Male" or "Female" (chosen in account setup). Lets Kimuel skip pregnancy questions for males.
+    public string? Sex { get; set; }
+
     public string? ProfilePicturePath { get; set; }
 
     // Admin: a suspended user cannot log in and loses any open session

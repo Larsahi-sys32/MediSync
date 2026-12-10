@@ -15,7 +15,7 @@ partial class MediSyncContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261204034930_AddAdminFeatures";
+    public override string LastMigrationId => "20261210074753_AddUserSex";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -237,6 +237,9 @@ partial class MediSyncContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Role")
                     .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Sex")
                     .HasColumnType("TEXT");
 
                 b.HasKey("Id");

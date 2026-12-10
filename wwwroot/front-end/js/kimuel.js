@@ -37,7 +37,9 @@
       age: serverProfile.age ?? p.age ?? null,
       allergies: p.allergies ?? null,
       medicines: serverProfile.medicines || (meds.length ? meds.join(", ") : (p.medicines ?? null)),
-      pregnantOrBreastfeeding: p.pregnantOrBreastfeeding ?? null
+      sex: serverProfile.sex || null,
+      // males are never asked about pregnancy
+      pregnantOrBreastfeeding: serverProfile.sex === "Male" ? "not applicable" : (p.pregnantOrBreastfeeding ?? null)
     };
   }
 

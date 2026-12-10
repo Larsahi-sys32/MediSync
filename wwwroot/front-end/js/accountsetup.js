@@ -62,8 +62,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const fullName = document.getElementById("fullname").value.trim();
         const birthDate = document.getElementById("b-date").value;
         const phoneNumber = document.getElementById("phone").value.trim();
+        const sex = document.getElementById("sex").value;
 
-        if (!fullName || !birthDate || !phoneNumber) {
+        if (!fullName || !birthDate || !phoneNumber || !sex) {
             error.textContent = "Please complete all required fields.";
             return;
         }
@@ -73,6 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
         formData.append("fullName", fullName);
         formData.append("birthDate", birthDate);
         formData.append("phoneNumber", phoneNumber);
+        formData.append("sex", sex);
 
         const picture = pictureInput.files[0];
 

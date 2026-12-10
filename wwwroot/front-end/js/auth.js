@@ -57,6 +57,22 @@ function updateSignupButton() {
 
 terms.addEventListener("change", updateSignupButton);
 
+// Turns an error response into one short sentence for the person
+function friendlyError(status, result, login) {
+  const fromServer = typeof result === "string" ? result : result?.message;
+
+  if (fromServer) return fromServer;
+
+  if (status === 401) return "Incorrect email or password.";
+  if (status === 403) return "You don't have access to this account.";
+  if (status === 429) return "Too many attempts. Please wait a moment and try again.";
+  if (status >= 500) return "Something went wrong on our side. Please try again in a moment.";
+
+  return login
+    ? "Could not log you in. Please check your details and try again."
+    : "Could not create your account. Please check your details and try again.";
+}
+
 form.addEventListener("submit", async event => {
   event.preventDefault();
 
@@ -87,6 +103,16 @@ form.addEventListener("submit", async event => {
     return;
   }
 
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    error.textContent = "Enter a valid email address.";
+    return;
+  }
+
+  if (!login && password.length < 8) {
+    error.textContent = "Password must be at least 8 characters.";
+    return;
+  }
+
   submitButton.disabled = true;
   submitButton.textContent = login ? "Logging in..." : "Signing up...";
 
@@ -103,14 +129,13 @@ form.addEventListener("submit", async event => {
       }
     );
 
-    const result = await response.json().catch(() => null);
+    // The API answers with JSON ({ message }) or, rarely, plain text
+    const rawBody = await response.text();
+    let result = null;
+    try { result = JSON.parse(rawBody); } catch { result = rawBody || null; }
 
     if (!response.ok) {
-      throw new Error(
-        typeof result === "string"
-          ? result
-          : result?.message || "Authentication failed."
-      );
+      throw new Error(friendlyError(response.status, result, login));
     }
 
     if (login) {
@@ -120,7 +145,10 @@ form.addEventListener("submit", async event => {
     }
 
   } catch (err) {
-    error.textContent = err.message || "Unable to connect to the server.";
+    // fetch() itself throws a TypeError when the server cannot be reached
+    error.textContent = err instanceof TypeError
+      ? "Can't reach the server. Check your connection and try again."
+      : (err.message || "Something went wrong. Please try again.");
   } finally {
     submitButton.textContent = login ? "Login" : "Sign Up";
     updateSignupButton();

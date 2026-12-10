@@ -13,4 +13,7 @@ public class UpdateProfileDto
     public DateTime? BirthDate { get; set; }
 
     public string? PhoneNumber { get; set; }
+
+    // "Male" or "Female"
+    public string? Sex { get; set; }
 }

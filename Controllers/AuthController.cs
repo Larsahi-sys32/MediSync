@@ -76,6 +76,50 @@ public class AuthController : ControllerBase
         });
     }
 
+    // POST: api/Auth/change-password
+    // Changes the password of the signed-in user. A wrong current password
+    // returns 400 (not 401) so the page does not think the session expired.
+    [HttpPost("change-password")]
+    [Authorize]
+    public async Task<IActionResult> ChangePassword(ChangePasswordDto dto)
+    {
+        if (dto.NewPassword.Length < 8)
+        {
+            return BadRequest(new { message = "Use at least 8 characters." });
+        }
+
+        var userIdValue = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+        if (!int.TryParse(userIdValue, out var userId))
+        {
+            return Unauthorized(new { message = "Please log in again." });
+        }
+
+        var user = await _context.Users.FirstOrDefaultAsync(u => u.Id == userId);
+
+        if (user == null)
+        {
+            return Unauthorized(new { message = "Please log in again." });
+        }
+
+        var result = _passwordHasher.VerifyHashedPassword(
+            user,
+            user.PasswordHash,
+            dto.CurrentPassword
+        );
+
+        if (result == PasswordVerificationResult.Failed)
+        {
+            return BadRequest(new { message = "Your current password is incorrect." });
+        }
+
+        user.PasswordHash = _passwordHasher.HashPassword(user, dto.NewPassword);
+
+        await _context.SaveChangesAsync();
+
+        return Ok(new { message = "Password updated." });
+    }
+
     // POST: api/Auth/login
     [HttpPost("login")]
     public async Task<IActionResult> Login(LoginUserDto dto)
@@ -87,7 +131,7 @@ public class AuthController : ControllerBase
 
         if (user == null)
         {
-            return Unauthorized("Invalid email or password.");
+            return Unauthorized(new { message = "Incorrect email or password." });
         }
 
         var result = _passwordHasher.VerifyHashedPassword(
@@ -98,7 +142,7 @@ public class AuthController : ControllerBase
 
         if (result == PasswordVerificationResult.Failed)
         {
-            return Unauthorized("Invalid email or password.");
+            return Unauthorized(new { message = "Incorrect email or password." });
         }
 
         // Admin can suspend an account from the admin site
@@ -132,6 +176,7 @@ public class AuthController : ControllerBase
         [FromForm] string fullName,
         [FromForm] DateTime birthDate,
         [FromForm] string phoneNumber,
+        [FromForm] string? sex,
         [FromForm] IFormFile? profilePicture)
     {
         if (string.IsNullOrWhiteSpace(fullName))
@@ -147,6 +192,16 @@ public class AuthController : ControllerBase
             return BadRequest(new
             {
                 message = "Phone number is required."
+            });
+        }
+
+        var normalizedSex = NormalizeSex(sex);
+
+        if (normalizedSex == null)
+        {
+            return BadRequest(new
+            {
+                message = "Please select male or female."
             });
         }
 
@@ -171,6 +226,7 @@ public class AuthController : ControllerBase
         user.FullName = fullName.Trim();
         user.BirthDate = birthDate;
         user.PhoneNumber = phoneNumber.Trim();
+        user.Sex = normalizedSex;
 
         if (profilePicture != null && profilePicture.Length > 0)
         {
@@ -226,6 +282,7 @@ public class AuthController : ControllerBase
                 user.Role,
                 user.BirthDate,
                 user.PhoneNumber,
+                user.Sex,
                 user.ProfilePicturePath
             }
         });
@@ -283,6 +340,21 @@ public async Task<IActionResult> UpdateProfile(
     if (dto.PhoneNumber != null)
         user.PhoneNumber = dto.PhoneNumber.Trim();
 
+    if (dto.Sex != null)
+    {
+        var normalizedSex = NormalizeSex(dto.Sex);
+
+        if (normalizedSex == null)
+        {
+            return BadRequest(new
+            {
+                message = "Please select male or female."
+            });
+        }
+
+        user.Sex = normalizedSex;
+    }
+
     await _context.SaveChangesAsync();
     await SignInUser(user);
 
@@ -292,7 +364,8 @@ public async Task<IActionResult> UpdateProfile(
         fullName = user.FullName,
         email = user.Email,
         birthDate = user.BirthDate,
-        phoneNumber = user.PhoneNumber
+        phoneNumber = user.PhoneNumber,
+        sex = user.Sex
     });
 }
 
@@ -341,9 +414,21 @@ public async Task<IActionResult> GetCurrentUser()
         role = user.Role,
         birthDate = user.BirthDate,
         phoneNumber = user.PhoneNumber,
+        sex = user.Sex,
         profilePicturePath = user.ProfilePicturePath
     });
 }
+    // Accepts "male"/"female" in any letter case; anything else returns null
+    private static string? NormalizeSex(string? value)
+    {
+        return value?.Trim().ToLowerInvariant() switch
+        {
+            "male" => "Male",
+            "female" => "Female",
+            _ => null
+        };
+    }
+
     private async Task SignInUser(User user)
     {
         var claims = new List<Claim>

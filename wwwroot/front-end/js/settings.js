@@ -518,7 +518,7 @@ document.addEventListener("DOMContentLoaded", () => {
         };
 
         addFooterButton("Cancel", "settings-modal-secondary", closeModal);
-        addFooterButton("Update password", "settings-modal-primary", () => {
+        addFooterButton("Update password", "settings-modal-primary", async (event) => {
           const current = body.querySelector("#pw-current").value;
           const next = body.querySelector("#pw-new").value;
           const confirm = body.querySelector("#pw-confirm").value;
@@ -534,6 +534,34 @@ document.addEventListener("DOMContentLoaded", () => {
           );
 
           if (!current || next.length < 8 || confirm !== next) return;
+
+          const updateButton = event?.currentTarget;
+          if (updateButton) updateButton.disabled = true;
+
+          try {
+            const response = await fetch("/api/Auth/change-password", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              credentials: "same-origin",
+              body: JSON.stringify({ currentPassword: current, newPassword: next })
+            });
+
+            if (!response.ok) {
+              const result = await response.json().catch(() => null);
+              setError(
+                "pw-current",
+                response.status === 401
+                  ? "Your session expired. Please log in again."
+                  : (result?.message || "Could not update your password.")
+              );
+              if (updateButton) updateButton.disabled = false;
+              return;
+            }
+          } catch {
+            setError("pw-current", "Unable to connect to the server.");
+            if (updateButton) updateButton.disabled = false;
+            return;
+          }
 
           body.innerHTML = `<p class="settings-modal-success">Your password has been updated.</p>`;
           footer.innerHTML = "";
@@ -785,3 +813,20 @@ document.addEventListener("DOMContentLoaded", () => {
   bindSection(privacySection, privacyModals);
   bindSection(careSection, careModals);
 });
+
+
+// Show the signed-in user's real name in the sidebar (the page ships with a placeholder)
+(async function loadSidebarUser() {
+  const nameEl = document.querySelector(".sidebar-user-name");
+  if (!nameEl) return;
+
+  try {
+    const res = await fetch("/api/Auth/me", { credentials: "same-origin" });
+    if (!res.ok) return;
+
+    const me = await res.json();
+    if (me.fullName) nameEl.textContent = me.fullName;
+  } catch {
+    // keep the placeholder if the server cannot be reached
+  }
+})();

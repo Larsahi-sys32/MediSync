@@ -39,7 +39,7 @@
     <div class="an-grid">
 
         <!-- 1. ACTIVE USERS GRAPH (daily vs. monthly) -->
-        <section class="content-card an-card">
+        <section class="content-card an-card an-card-wide">
 
             <div class="card-heading">
                 <div>
@@ -75,6 +75,27 @@
                 <canvas id="anAgeChart"
                         role="img"
                         aria-label="Bar chart of users by age group: under 18, 18 to 24, 25 to 34, 35 to 44, and 45 plus"></canvas>
+            </div>
+
+        </section>
+
+
+        <!-- 2b. SEX DISTRIBUTION GRAPH -->
+        <section class="content-card an-card">
+
+            <div class="card-heading">
+                <div>
+                    <h2>Sex Distribution</h2>
+                    <p>Registered users by male or female</p>
+                </div>
+
+                <span class="an-chip" id="anSexChip">— Registered Users</span>
+            </div>
+
+            <div class="an-chart">
+                <canvas id="anSexChart"
+                        role="img"
+                        aria-label="Doughnut chart of registered users by sex: male and female"></canvas>
             </div>
 
         </section>
@@ -139,8 +160,8 @@
 
                 <p>
                     Reads all analytics metrics and deletion feedback together,
-                    then summarizes the key patterns, trends, and findings across
-                    the whole dataset. Factual data analysis only.
+                    summarizes the key patterns and findings across the whole
+                    dataset, then ends with the main takeaways.
                 </p>
             </div>
 
@@ -172,7 +193,7 @@
 
             <p class="an-ai-note">
                 <i class="fa-solid fa-circle-info"></i>
-                This summary is generated in your browser from the live data shown on this page. A Gemini connection has not been set up yet.
+                This summary is generated in your browser from the live data shown on this page. 
             </p>
 
         </div>

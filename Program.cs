@@ -5,14 +5,66 @@ using MediSyncApi.Models;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.RateLimiting;
+using MediSyncApi.Services;
 
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .ConfigureApiBehaviorOptions(options =>
+    {
+        // Any invalid request body answers 400 with { message } holding the
+        // first error, so every page can show it as plain text.
+        options.InvalidModelStateResponseFactory = context =>
+        {
+            var errors = context.ModelState
+                .Where(e => e.Value?.Errors.Count > 0)
+                .ToDictionary(
+                    e => e.Key,
+                    e => e.Value!.Errors.Select(x => x.ErrorMessage).ToArray());
+
+            var message = errors.Values
+                .SelectMany(v => v)
+                .FirstOrDefault(m => !string.IsNullOrWhiteSpace(m))
+                ?? "Please check the information you entered.";
+
+            return new BadRequestObjectResult(new { message, errors });
+        };
+    });
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddOpenApi();
+
+// Gemini (Kimuel chatbot for patients + AI review for admins).
+// The API key is read from Gemini:ApiKey (user-secrets or the Gemini__ApiKey
+// environment variable) and is never sent to the browser.
+builder.Services.AddHttpClient<GeminiService>(client =>
+{
+    client.BaseAddress = new Uri("https://generativelanguage.googleapis.com/");
+    client.Timeout = TimeSpan.FromSeconds(45);
+});
+
+// Limits AI calls per signed-in user so a stuck button or a script cannot
+// burn through the Gemini quota.
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
+    options.AddPolicy("ai", context =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            context.User.FindFirst(ClaimTypes.NameIdentifier)?.Value
+                ?? context.Connection.RemoteIpAddress?.ToString()
+                ?? "anonymous",
+            _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 15,
+                Window = TimeSpan.FromMinutes(1),
+                QueueLimit = 0
+            }));
+});
 
 builder.Services.AddDbContext<MediSyncContext>(options =>
     options.UseSqlite("Data Source=medisync.db"));
@@ -106,6 +158,7 @@ app.UseStaticFiles();
 
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseRateLimiter();
 
 // For every signed-in API request:
 //  1. If the account was suspended (or deleted) after the cookie was issued,

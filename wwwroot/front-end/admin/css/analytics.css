@@ -209,6 +209,40 @@
     font-weight: 600;
 }
 
+/* Active Users spans the full row, the other charts sit two per row */
+.an-card-wide {
+    grid-column: 1 / -1;
+}
+
+/* Key takeaways paragraph at the end of the AI summary */
+.an-ai-takeaways {
+    margin-top: 16px;
+    padding: 16px 18px;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 9px;
+}
+
+.an-ai-takeaways h4 {
+    margin-bottom: 6px;
+
+    color: var(--primary);
+
+    font-family: var(--an-font-label);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.an-ai-takeaways p {
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
 .an-ai-section {
     padding: 14px 0;
 

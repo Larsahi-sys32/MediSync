@@ -44,6 +44,7 @@ public class GeminiService
         IEnumerable<GeminiTurn> turns,
         int maxOutputTokens = 1024,
         bool json = false,
+        JsonNode? responseSchema = null,
         CancellationToken ct = default)
     {
         if (!IsConfigured)
@@ -70,6 +71,12 @@ public class GeminiService
         if (json)
         {
             generationConfig["responseMimeType"] = "application/json";
+
+            // Makes Gemini follow the exact JSON shape we expect
+            if (responseSchema != null)
+            {
+                generationConfig["responseSchema"] = responseSchema;
+            }
         }
 
         var body = new JsonObject
@@ -150,6 +157,14 @@ public class GeminiService
 
                     if (!string.IsNullOrEmpty(piece)) text.Append(piece);
                 }
+            }
+
+            var finishReason = candidate?["finishReason"]?.ToString();
+
+            // A JSON answer that was cut off cannot be read, so say so clearly
+            if (json && finishReason == "MAX_TOKENS")
+            {
+                throw new GeminiException("Gemini's answer was cut off. Please try again.");
             }
 
             var result = text.ToString().Trim();

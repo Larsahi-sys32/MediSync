@@ -14,3 +14,9 @@ Copy the folders in here over your MediSyncApi project (same paths), then:
 Model defaults to gemini-3.5-flash-lite (appsettings.json, "Gemini:Model").
 No key / quota used up: Kimuel falls back to the built-in rules, and the admin
 review falls back to the in-browser summary.
+
+## Sex field (male/female) - database change needed
+After copying the files, in the folder with MediSyncApi.csproj run:
+   dotnet ef migrations add AddUserSex
+   dotnet ef database update
+(If "dotnet ef" is not found: dotnet tool install --global dotnet-ef)

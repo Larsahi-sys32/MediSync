@@ -56,6 +56,7 @@ window.initAnalytics = function (root) {
 
     const activeChip = root.querySelector("#anActiveChip");
     const ageChip = root.querySelector("#anAgeChip");
+    const sexChip = root.querySelector("#anSexChip");
     const adherenceChip = root.querySelector("#anAdherenceChip");
     const deletionChip = root.querySelector("#anDeletionChip");
 
@@ -137,6 +138,12 @@ window.initAnalytics = function (root) {
             },
 
             // Taken vs. Missed only. Skipped and Pending doses are not counted.
+            sexGroups: {
+                male: api.sexGroups ? api.sexGroups.male : 0,
+                female: api.sexGroups ? api.sexGroups.female : 0,
+                unknown: api.sexGroups ? api.sexGroups.unknown : api.totalUsers
+            },
+
             adherence: {
                 takenCount: takenCount,
                 missedCount: missedCount,
@@ -175,6 +182,14 @@ window.initAnalytics = function (root) {
             ageChip.textContent = data.ageGroups.unknown > 0
                 ? `${knownAges} of ${data.totalUsers} Users Have a Birth Date`
                 : `${knownAges} Registered Users`;
+        }
+
+        if (sexChip) {
+            const sexKnown = data.sexGroups.male + data.sexGroups.female;
+
+            sexChip.textContent = data.sexGroups.unknown > 0
+                ? `${sexKnown} of ${data.totalUsers} Users Have Set Their Sex`
+                : `${sexKnown} Registered Users`;
         }
 
         if (adherenceChip) {
@@ -345,6 +360,55 @@ window.initAnalytics = function (root) {
         }));
     }
 
+    // CHART 2b: SEX DISTRIBUTION (Male vs. Female)
+    function createSexChart() {
+
+        const canvas = root.querySelector("#anSexChart");
+
+        if (!canvas) return;
+
+        const sex = analyticsData.sexGroups;
+
+        const labels = ["Male", "Female"];
+        const values = [sex.male, sex.female];
+        const colors = [COLORS.primary, COLORS.light];
+
+        // Users who have not chosen yet only appear when there are some
+        if (sex.unknown > 0) {
+            labels.push("Not set");
+            values.push(sex.unknown);
+            colors.push(COLORS.paler);
+        }
+
+        const total = sum(values);
+
+        charts.push(new Chart(canvas, {
+            type: "doughnut",
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: values,
+                    backgroundColor: colors,
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: "65%",
+                plugins: {
+                    legend: legendOptions(),
+                    tooltip: {
+                        callbacks: {
+                            label: context =>
+                                `${context.label}: ${context.parsed} users (${percent(context.parsed, total)}%)`
+                        }
+                    }
+                }
+            }
+        }));
+    }
+
     // CHART 3: APP-WIDE ADHERENCE (Taken vs. Missed)
     function createAdherenceChart() {
 
@@ -450,6 +514,7 @@ window.initAnalytics = function (root) {
 
             createActiveUsersChart();
             createAgeChart();
+            createSexChart();
             createAdherenceChart();
             createDeletionChart();
 
@@ -468,7 +533,7 @@ window.initAnalytics = function (root) {
     // -------------------------------------------------
 
     // Builds the summary from the SAME data used by the charts,
-    // right here in the browser. No AI service is called yet.
+    // right here in the browser. Used only as a fallback when Gemini is unavailable.
     function buildAIReview() {
 
         const data = analyticsData;
@@ -533,6 +598,21 @@ window.initAnalytics = function (root) {
                 ]
             });
         }
+
+        // ---- Sex distribution ----
+        const sexTotal = data.sexGroups.male + data.sexGroups.female;
+
+        sections.push({
+            title: "Sex Distribution",
+            paragraphs: [
+                sexTotal === 0
+                    ? "No registered user has selected male or female yet."
+                    : `Of ${sexTotal} users who have set their sex, ${data.sexGroups.male} are male (${percent(data.sexGroups.male, sexTotal)}%) and ${data.sexGroups.female} are female (${percent(data.sexGroups.female, sexTotal)}%).` +
+                      (data.sexGroups.unknown > 0
+                          ? ` ${data.sexGroups.unknown} registered user${data.sexGroups.unknown === 1 ? " has" : "s have"} not set it yet and ${data.sexGroups.unknown === 1 ? "is" : "are"} not counted.`
+                          : "")
+            ]
+        });
 
         // ---- Adherence ----
         const adherence = data.adherence;
@@ -605,15 +685,79 @@ window.initAnalytics = function (root) {
             overall.push(`“${reasonsSorted[0].reason}” is the leading reason for account deletion.`);
         }
 
-        sections.push({
-            title: "Overall Findings",
+        // The overview goes first
+        sections.unshift({
+            title: "Overview",
             paragraphs: [overall.join(" ")]
         });
 
         return sections;
     }
 
-    function renderAIReview(sections) {
+    // One paragraph of takeaways, built in the browser from the same data
+    // (used only when Gemini is not available)
+    function buildTakeaways() {
+
+        const data = analyticsData;
+        const daily = data.activeUsers.daily;
+        const monthly = data.activeUsers.monthly;
+        const adherence = data.adherence;
+
+        const parts = [];
+
+        parts.push(
+            `Activity: ${percent(daily[daily.length - 1], data.totalUsers)}% of ${data.totalUsers} registered users were active on the latest day, and monthly active users ${describeChange(monthly[0], monthly[monthly.length - 1])} over the period.`
+        );
+
+        if (adherence.total) {
+            parts.push(
+                `Adherence: ${adherence.taken}% of recorded doses were Taken and ${adherence.missed}% were Missed, so missed doses are worth watching.`
+            );
+        }
+
+        const ageTotal = sum(data.ageGroups.counts);
+        const sexTotal = data.sexGroups.male + data.sexGroups.female;
+
+        if (ageTotal > 0 || sexTotal > 0) {
+
+            const bits = [];
+
+            if (ageTotal > 0) {
+                const largest = data.ageGroups.labels[
+                    data.ageGroups.counts.indexOf(Math.max(...data.ageGroups.counts))
+                ];
+                bits.push(`the ${largest} age group is the largest`);
+            }
+
+            if (sexTotal > 0) {
+                bits.push(`${percent(data.sexGroups.male, sexTotal)}% of users who set their sex are male and ${percent(data.sexGroups.female, sexTotal)}% are female`);
+            }
+
+            parts.push(`Audience: ${bits.join(", and ")}.`);
+        }
+
+        const deletionTotal = sum(data.deletionReasons.map(item => item.count));
+
+        if (deletionTotal > 0) {
+
+            const top = [...data.deletionReasons].sort((a, b) => b.count - a.count)[0];
+
+            parts.push(
+                `Deletions: “${top.reason}” is the leading reason for leaving, with ${top.count} of ${deletionTotal} request${deletionTotal === 1 ? "" : "s"}.`
+            );
+        }
+
+        return parts.join(" ");
+    }
+
+    function renderAIReview(sections, takeaways) {
+
+        const takeawaysHTML = takeaways
+            ? `<div class="an-ai-takeaways">
+                   <h4>Key Takeaways</h4>
+                   <p>${escapeHTML(takeaways)}</p>
+               </div>`
+            : "";
 
         aiContent.innerHTML = sections.map(section => `
             <div class="an-ai-section">
@@ -623,7 +767,7 @@ window.initAnalytics = function (root) {
                     .map(text => `<p>${escapeHTML(text)}</p>`)
                     .join("")}
             </div>
-        `).join("");
+        `).join("") + takeawaysHTML;
 
         if (aiTime) {
             aiTime.textContent = "Generated " + new Date().toLocaleString("en-US", {
@@ -676,7 +820,42 @@ window.initAnalytics = function (root) {
             const loaded = await loadData();
 
             if (loaded) {
-                renderAIReview(buildAIReview());
+
+                // Ask Gemini (through the server). If it is not available,
+                // fall back to the summary built in the browser.
+                let sections = null;
+                let takeaways = "";
+                let note = "This summary was written by Gemini from the live data shown on this page.";
+
+                try {
+                    const result = await apiFetch(
+                        `/api/Admin/ai-review?tzOffsetMinutes=${tzOffsetMinutes()}`,
+                        { method: "POST" }
+                    );
+
+                    sections = result.sections;
+                    takeaways = result.takeaways || "";
+
+                    if (result.model) {
+                        note = `This summary was written by Gemini (${result.model}) from the live data shown on this page.`;
+                    }
+
+                } catch (error) {
+
+                    sections = buildAIReview();
+                    takeaways = buildTakeaways();
+                    note = "Gemini could not be reached (" + (error.message || "unknown error") +
+                        "), so this summary was generated in your browser from the live data shown on this page.";
+                }
+
+                renderAIReview(sections, takeaways);
+
+                const noteEl = aiResult.querySelector(".an-ai-note");
+
+                if (noteEl) {
+                    noteEl.innerHTML = '<i class="fa-solid fa-circle-info"></i> ' + escapeHTML(note);
+                }
+
                 hasReview = true;
             }
 
