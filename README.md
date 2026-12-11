@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # MediSync API
 
 ASP.NET Core web app (.NET 11, SQLite, cookie login) that serves the MediSync
@@ -89,3 +90,7 @@ for; the server checks that person's permissions (`Data/CareAccess.cs`).
 - `POST api/BugReports` accepts the `image-upload` field several times (up to
   10 images, 5 MB each). `GET api/Admin/bug-reports` returns `screenshotPaths`
   (a list); the admin page shows every screenshot of a ticket.
+=======
+# MediSync
+Application Development&amp; Event Driven Project.
+>>>>>>> bd3a4bcd49b09307a2e3c543a50748c4dbcbf28e
