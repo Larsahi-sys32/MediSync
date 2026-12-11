@@ -34,7 +34,7 @@ user site and the admin site.
 4. Start the app:
 
    ```
-   dotnet run --launch-profile http
+   dotnet run --launch-profile https
    ```
 
 5. Open in your browser:
