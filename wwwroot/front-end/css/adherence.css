@@ -1,0 +1,331 @@
+/* ========================================
+   ADHERENCE PAGE
+======================================== */
+
+.workspace.adherence-workspace {
+  min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.adherence-page-content {
+  min-width: 100%;
+  margin: 0 auto;
+}
+
+/* ========================================
+   REPORT HEADER
+======================================== */
+
+.adherence-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  margin-bottom: 18px;
+  gap: 20px;
+}
+
+.headertx {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.headertx h3 {
+  margin: 0;
+  color: var(--color-line-solid);
+  font-family: "Manrope", sans-serif;
+  font-size: var(--text-xl);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.headertx p {
+  margin: 0;
+  color: var(--color-line-muted);
+  font-size: var(--text-xs);
+}
+
+.adherence-action-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  gap: 14px;
+}
+
+.period-selecttxt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--color-line-solid);
+  font-size: var(--text-base);
+  white-space: nowrap;
+}
+
+.period-selecttxt select {
+  min-height: 34px;
+  padding: 5px 8px;
+
+  background: var(--color-contrast-inverse);
+  border: 1px solid var(--color-line-muted);
+  border-radius: 4px;
+
+  color: var(--color-line-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+#exportbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 6px 12px;
+  gap: 8px;
+
+  background: var(--color-contrast-inverse);
+  border: 1px solid var(--color-line-muted);
+  border-radius: 4px;
+
+  color: var(--color-line-muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+#exportbtn:hover {
+  background: var(--color-secondary-surface);
+  border-color: var(--color-primary);
+}
+
+/* ========================================
+   REPORT CARDS
+======================================== */
+
+.report-cards-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.report-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+
+  min-width: 0;
+  min-height: 94px;
+  padding: 7px 10px 6px;
+
+  background: var(--color-contrast-inverse);
+  border: 1px solid var(--color-line-muted);
+  border-radius: 5px;
+}
+
+.report-card-label {
+  color: var(--color-line-muted);
+  font-size: var(--text-base);
+  line-height: 1.3;
+}
+
+.report-card-value {
+  margin: 1px 0 0;
+
+  color: var(--color-primary);
+  font-family: "Manrope", sans-serif;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.report-card-value.missed-value {
+  color: var(--color-danger);
+}
+
+.report-card-value.late-value {
+  color: var(--color-warning);
+}
+
+.report-card-description {
+  margin: auto 0 0;
+  color: var(--color-line-muted);
+  font-size: var(--text-xs);
+  line-height: 1.3;
+}
+
+.adherence-progress {
+  width: 100%;
+  height: 10px;
+  margin: 0 0 2px;
+
+  overflow: hidden;
+  border: 1px solid var(--color-primary);
+  border-radius: 100px;
+}
+
+.adherence-progress-fill {
+  height: 100%;
+  background: var(--color-accent);
+  border-right: 1px solid var(--color-primary);
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+
+/* ========================================
+   RECENT DOSE HISTORY
+======================================== */
+
+.dose-history-container {
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px 10px 12px;
+
+  background: var(--color-contrast-inverse);
+  border: 1px solid var(--color-line-muted);
+  border-radius: 5px;
+}
+
+.dose-history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  gap: 12px;
+}
+
+.dose-history-header h3 {
+  margin: 0;
+  color: var(--color-line-solid);
+  font-family: "Manrope", sans-serif;
+  font-size: var(--text-base);
+  font-weight: 500;
+}
+
+.rdh-overlay-opener {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 4px;
+  gap: 5px;
+
+  background: transparent;
+  border: 0;
+  color: var(--color-primary);
+
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+
+  transition: opacity 0.2s ease;
+}
+
+.rdh-overlay-opener:hover {
+  opacity: 80%;
+}
+
+/* ========================================
+   CLICKABLE REPORT CARDS
+======================================== */
+
+.report-card {
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.report-card:hover {
+  background: var(--color-secondary-surface);
+  border-color: var(--color-primary);
+}
+
+.report-card:active {
+  transform: scale(0.99);
+}
+
+.report-card:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1100px) {
+  .adherence-page-content {
+    width: min(100%, 720px);
+  }
+
+  .adherence-header {
+    gap: 12px;
+  }
+
+  .adherence-action-buttons {
+    gap: 8px;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 760px) {
+  .adherence-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .adherence-action-buttons {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .report-card {
+    min-height: 90px;
+  }
+}
+
+@media (max-width: 460px) {
+  .report-cards-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .adherence-progress-fill,
+  .dose-history-overlay,
+  .dose-history-dialog,
+  #exportbtn {
+    transition: none;
+  }
+}
+
+/* ========================================
+   EMPTY STATE (no medications yet)
+======================================== */
+
+.adherence-page-content.is-empty > :not(.adherence-empty) {
+  display: none;
+}
+
+.adherence-empty[hidden] {
+  display: none;
+}

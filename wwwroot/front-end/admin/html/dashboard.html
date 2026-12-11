@@ -1,0 +1,753 @@
+
+<!DOCTYPE html>
+<html lang="en" data-font-size="medium">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediSync | Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="../../css/global.css">
+    <link rel="stylesheet" href="../css/admindashboard.css">
+
+    <!-- Account Management CSS -->
+    <link rel="stylesheet" href="../css/account-management.css">
+    <!-- Analytics CSS -->
+    <link rel="stylesheet" href="../css/analytics.css">
+    <!-- Bug Reports CSS -->
+    <link rel="stylesheet" href="../css/bug-reports.css">
+
+</head>
+
+<body>
+    <div class="global-page">
+        <header class="topbar">
+            <div class="topbar-logo">
+                <a class="brand" href="">MediSync</a>
+            </div>
+
+            <div class="topbar-actions">
+
+                <button class="notification-button"
+                    id="notificationButton"
+                    type="button"
+                    aria-label="Notifications"
+                    aria-expanded="false"
+                    aria-controls="notificationsOverlay"
+                    title="Notifications">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="notification-count" id="notificationCount" style="display:none">0</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="global-layout">
+            <aside class="sidebar">
+                <nav class="sidebar-navigation">
+                    <button class="nav-link active"
+                        data-page="dashboard"
+                        type="button">
+                        <i class="fa-solid fa-house"></i>
+                        <span class="pagelink">Dashboard</span>
+                    </button>
+
+                    <button class="nav-link"
+                        data-page="accounts"
+                        type="button">
+                        <i class="fa-solid fa-users"></i>
+                        <span class="pagelink">User Management</span>
+                    </button>
+
+                    <button class="nav-link"
+                        data-page="analytics"
+                        type="button">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span class="pagelink">Analytics</span>
+                    </button>
+
+                    <button class="nav-link"
+                        data-page="bugs"
+                        type="button">
+                        <i class="fa-solid fa-bug"></i>
+                        <span class="pagelink">Bug Reports</span>
+                        <span class="nav-badge" id="bugNavBadge" style="display:none">0</span>
+                    </button>
+
+                    <button class="nav-link"
+                        data-page="settings"
+                        type="button">
+                        <i class="fa-solid fa-gear"></i>
+                        <span class="pagelink">Settings</span>
+                    </button>
+                </nav>
+
+                <!-- SIDEBAR USER INFORMATION -->
+                <div class="sidebar-user">
+                    <div class="sidebar-user-information">
+                        <span class="sidebar-user-avatar">
+                            <i class="fa-solid fa-circle-user"></i>
+                        </span>
+                        <div class="sidebar-user-text">
+                            <span class="sidebar-user-name" id="adminName">
+                                Admin Name
+                            </span>
+                            <span class="sidebar-user-type" id="adminRole">
+                                Administrator
+                            </span>
+                        </div>
+                    </div>
+
+                    <button class="logout-button"
+                            id="logoutButton"
+                            type="button"
+                            aria-label="Logout"
+                            title="Logout">
+
+                            <i class="fa-solid fa-right-from-bracket"></i>
+
+                        </button>
+
+                </div>
+
+            </aside>
+
+
+            <!-- =================================
+                 MAIN CONTENT
+            ================================== -->
+
+            <main class="workspace">
+
+
+                <!-- =================================
+                     PAGE 1: DASHBOARD
+                ================================== -->
+
+                <section class="page-section active"
+                    id="page-dashboard">
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <h1>Dashboard</h1>
+
+                            <p class="page-subtitle">
+                                Monitor your application and manage system activity.
+                            </p>
+
+                        </div>
+
+                        <div class="date-chip">
+
+                            <i class="fa-regular fa-calendar"></i>
+
+                            <span id="todayDate">Loading date...</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- KPI CARDS -->
+
+                    <div class="kpi-grid">
+
+
+                        <!-- ACTIVE USERS -->
+
+                        <div class="kpi-card kpi-card-clickable"
+                            role="button"
+                            tabindex="0"
+                            data-kpi-modal="activeUsersModal"
+                            aria-haspopup="dialog"
+                            aria-label="View active users">
+
+                            <div class="kpi-icon">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+
+                            <p class="kpi-label">Active Users</p>
+
+                            <h2 id="activeUsersCount">— / —</h2>
+
+                            <span class="kpi-description">
+                                Accounts active today
+                            </span>
+
+                        </div>
+
+
+                        <!-- BUG REPORTS -->
+
+                        <div class="kpi-card kpi-card-clickable"
+                            role="button"
+                            tabindex="0"
+                            data-kpi-modal="bugReportsModal"
+                            aria-haspopup="dialog"
+                            aria-label="View bug reports received today">
+
+                            <div class="kpi-icon">
+                                <i class="fa-solid fa-bug"></i>
+                            </div>
+
+                            <p class="kpi-label">
+                                Bug Reports Received Today
+                            </p>
+
+                            <h2 id="bugReportsToday">—</h2>
+
+                            <span class="kpi-description">
+                                Reports submitted today
+                            </span>
+
+                        </div>
+
+
+                        <!-- PENDING DELETIONS -->
+
+                        <div class="kpi-card kpi-card-clickable"
+                            role="button"
+                            tabindex="0"
+                            data-kpi-modal="pendingDeletionsModal"
+                            aria-haspopup="dialog"
+                            aria-label="View pending account requests">
+
+                            <div class="kpi-icon">
+                                <i class="fa-solid fa-user-minus"></i>
+                            </div>
+
+                            <p class="kpi-label">
+                                Pending Account Requests
+                            </p>
+
+                            <h2 id="pendingDeletions">—</h2>
+
+                            <span class="kpi-description">
+                                Requests awaiting review
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RECENT ACTIVITY -->
+
+                    <div class="content-card activity-card">
+
+                        <div class="card-heading">
+
+                            <div>
+
+                                <h2>Recent System Activity</h2>
+
+                                <p>
+                                    Latest signups and tickets submitted today
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="activity-list" id="activityList">
+                            <p class="activity-empty">Loading activity...</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+
+             <!-- =================================
+                     PAGE 2:USER MANAGEMENT
+                ================================== -->
+
+                <section class="page-section"
+                    id="page-accounts"
+                    data-module="account-management.html">
+                </section>
+
+
+                <!-- =================================
+                     PAGE 3: ANALYTICS
+                ================================== -->
+
+                <section class="page-section"
+                    id="page-analytics"
+                    data-module="analytics.html">
+                </section>
+
+
+                <!-- =================================
+                     PAGE 4: BUG REPORTS
+                ================================== -->
+
+                <section class="page-section"
+                    id="page-bugs"
+                    data-module="bug-reports.html">
+                </section>
+
+
+
+                <!-- =================================
+                     PAGE 5: SETTINGS
+                ================================== -->
+
+                <section class="page-section"
+                    id="page-settings">
+
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <h1>Settings</h1>
+
+                            <p class="page-subtitle">
+                                Manage your administrator profile and preferences.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ADMIN PROFILE SETTINGS -->
+
+                    <div class="content-card settings-card">
+
+                        <div class="card-heading">
+
+                            <div>
+
+                                <h2>Administrator Profile</h2>
+
+                                <p>
+                                    View your administrator account information.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="settings-form">
+
+
+                            <div class="form-group">
+
+                                <label for="settingsAdminName">
+                                    Full Name
+                                </label>
+
+                                <input type="text"
+                                    id="settingsAdminName"
+                                    placeholder="Administrator name">
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="settingsAdminEmail">
+                                    Email Address
+                                </label>
+
+                                <input type="email"
+                                    id="settingsAdminEmail"
+                                    placeholder="admin@medisync.com">
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="settingsAdminID">
+                                    Admin User ID
+                                </label>
+
+                                <input type="text"
+                                    id="settingsAdminID"
+                                    placeholder="Admin ID"
+                                    readonly
+                                    aria-readonly="true">
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="settingsAdminRole">
+                                    Account Role
+                                </label>
+
+                                <input type="text"
+                                    id="settingsAdminRole"
+                                    value="Administrator"
+                                    readonly
+                                    aria-readonly="true">
+
+                            </div>
+
+
+                            <button class="primary-button"
+                                id="saveAdminSettings"
+                                type="button">
+
+                                <i class="fa-solid fa-floppy-disk"></i>
+
+                                Save Changes
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- SYSTEM PREFERENCES -->
+
+                    <div class="content-card settings-card">
+
+                        <div class="card-heading">
+
+                            <div>
+
+                                <h2>System Preferences</h2>
+
+                                <p>
+                                    Manage your dashboard preferences.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="preference-item">
+
+                            <div>
+
+                                <strong>Notifications</strong>
+
+                                <p>
+                                    Receive administrator notifications.
+                                </p>
+
+                            </div>
+
+                            <label class="toggle-switch">
+
+                                <input type="checkbox"
+                                    id="notificationPreference"
+                                    checked>
+
+                                <span class="toggle-slider"></span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="preference-item">
+
+                            <div>
+
+                                <strong>Email Updates</strong>
+
+                                <p>
+                                    Receive important system updates through email.
+                                </p>
+
+                            </div>
+
+                            <label class="toggle-switch">
+
+                                <input type="checkbox"
+                                    id="emailPreference"
+                                    checked>
+
+                                <span class="toggle-slider"></span>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+            </main>
+
+        </div>
+
+
+        <!-- =================================
+             NOTIFICATIONS DRAWER (right side)
+        ================================== -->
+
+        <div class="notifications-overlay"
+            id="notificationsOverlay"
+            aria-hidden="true">
+
+            <section class="notifications-panel"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="notificationsTitle">
+
+                <header class="notifications-header">
+
+                    <h2 id="notificationsTitle">Notifications</h2>
+
+                    <button class="notifications-header-icon"
+                        id="notificationsClose"
+                        type="button"
+                        aria-label="Close notifications">
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                    </button>
+
+                </header>
+
+
+                <div class="notifications-content">
+
+                    <section class="notification-group">
+
+                        <h3 class="notification-group-title">Needs attention</h3>
+
+                        <div id="notificationsList"></div>
+
+                    </section>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- =================================
+             MODALS
+        ================================== -->
+
+
+        <!-- ACTIVE USERS MODAL -->
+
+        <div class="modal-overlay kpi-modal"
+            id="activeUsersModal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="activeUsersModalTitle"
+            hidden>
+
+            <div class="modal-content modal-wide">
+
+                <button class="modal-close"
+                    type="button"
+                    data-close-modal="activeUsersModal"
+                    aria-label="Close">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+
+                <div class="modal-icon ">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+
+                <h2 id="activeUsersModalTitle">Active Users</h2>
+
+                <p>Accounts that have been active today.</p>
+
+
+                <ul class="kpi-modal-list"></ul>
+
+
+                <div class="modal-actions">
+
+                    <button class="secondary-button"
+                        type="button"
+                        data-close-modal="activeUsersModal">
+
+                        Close
+
+                    </button>
+
+                    <button class="primary-button"
+                        type="button"
+                        data-go-page="accounts">
+
+                        View All Users
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- BUG REPORTS RECEIVED TODAY MODAL -->
+
+        <div class="modal-overlay kpi-modal"
+            id="bugReportsModal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="bugReportsModalTitle"
+            hidden>
+
+            <div class="modal-content modal-wide">
+
+                <button class="modal-close"
+                    type="button"
+                    data-close-modal="bugReportsModal"
+                    aria-label="Close">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+
+                <div class="modal-icon warning-icon">
+                    <i class="fa-solid fa-bug"></i>
+                </div>
+
+
+                <h2 id="bugReportsModalTitle">Bug Reports Received Today</h2>
+
+                <p>Tickets submitted by users today.</p>
+
+
+                <ul class="kpi-modal-list"></ul>
+
+
+                <div class="modal-actions">
+
+                    <button class="secondary-button"
+                        type="button"
+                        data-close-modal="bugReportsModal">
+
+                        Close
+
+                    </button>
+
+                    <button class="primary-button"
+                        type="button"
+                        data-go-page="bugs">
+
+                        View Bug Reports
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PENDING ACCOUNT DELETIONS MODAL -->
+
+        <div class="modal-overlay kpi-modal"
+            id="pendingDeletionsModal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="pendingDeletionsModalTitle"
+            hidden>
+
+            <div class="modal-content modal-wide">
+
+                <button class="modal-close"
+                    type="button"
+                    data-close-modal="pendingDeletionsModal"
+                    aria-label="Close">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+
+                <div class="modal-icon warning-icon">
+                    <i class="fa-solid fa-user-minus"></i>
+                </div>
+
+
+                <h2 id="pendingDeletionsModalTitle">Pending Account Requests</h2>
+
+                <p>Deletion and deactivation requests waiting for your review.</p>
+
+
+                <ul class="kpi-modal-list"></ul>
+
+
+                <div class="modal-actions">
+
+                    <button class="secondary-button"
+                        type="button"
+                        data-close-modal="pendingDeletionsModal">
+
+                        Close
+
+                    </button>
+
+                    <button class="primary-button"
+                        type="button"
+                        data-go-page="accounts">
+
+                        Review Requests
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- TOAST NOTIFICATION -->
+
+        <div class="toast"
+            id="toast"
+            aria-live="polite">
+
+            Message
+
+        </div>
+
+
+    </div>
+
+
+   <!-- Shared helpers (API calls, formatting) -->
+    <script src="../js/api.js" defer></script>
+
+    <!-- Dashboard JavaScript -->
+    <script src="../js/dashboard.js" defer></script>
+
+    <!-- Account Management JavaScript -->
+    <script src="../js/account-management.js" defer></script>
+
+    <!-- Analytics JavaScript -->
+    <script src="../js/analytics.js" defer></script>
+
+    <!-- Bug Reports JavaScript -->
+    <script src="../js/bug-reports.js" defer></script>
+
+    <!-- Notifications drawer + dashboard card modals -->
+    <script src="../js/admin-ui.js" defer></script>
+
+
+</body>
+
+</html>
