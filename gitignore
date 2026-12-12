@@ -1,0 +1,14 @@
+# Build output
+bin/
+obj/
+
+# Visual Studio / VS Code
+.vs/
+.vscode/
+*.user
+
+# Local database and user uploads (contain real user data)
+*.db
+*.db-wal
+*.db-shm
+wwwroot/uploads/

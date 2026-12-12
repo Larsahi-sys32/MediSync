@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Served at "/admin", so links are resolved from the real folder -->
+  <base href="/front-end/admin/html/">
   <title>MediSync | Admin Login</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,13 +22,13 @@
               border: none;
               box-shadow: 0 12px 24px 8px var(--color-white-shadow);">
       <div class="topbar-logo">
-        <a class="brand" href="">MediSync</a>
+        <a class="brand" href="/admin">MediSync</a>
       </div>
 
       <div class="topbar-actions"
            style="
                   background-image: url(../../../cut-auth-topbar-bg.png);">
-        <a class="admin-landing-button" href="../../html/index.html" aria-label="Back to user sign up and login" title="User Authentication">
+        <a class="admin-landing-button" href="/" aria-label="Back to user sign up and login" title="User Authentication">
           <i class="fa-solid fa-user"></i>
         </a>
       </div>

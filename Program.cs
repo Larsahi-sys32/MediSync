@@ -219,7 +219,18 @@ app.Use(async (context, next) =>
 
 // The admin site lives in wwwroot/front-end/admin. Older links and bookmarks
 // point at /admin/..., so send them to the real location instead of a 404.
-app.MapGet("/admin", () => Results.Redirect("/front-end/admin/html/admin.html"));
+// Clean addresses for the two login pages. The page is served right here, so
+// the address bar stays http://localhost:5136/ and http://localhost:5136/admin
+// (their <base> tag makes the CSS / JS links still find the real files).
+app.MapGet("/", (IWebHostEnvironment env) =>
+    Results.File(
+        Path.Combine(env.WebRootPath, "front-end", "html", "index.html"),
+        "text/html"));
+
+app.MapGet("/admin", (IWebHostEnvironment env) =>
+    Results.File(
+        Path.Combine(env.WebRootPath, "front-end", "admin", "html", "admin.html"),
+        "text/html"));
 app.MapGet("/admin/{**path}", (string? path) =>
     Results.Redirect("/front-end/admin/" +
         (string.IsNullOrEmpty(path) ? "html/admin.html" : path)));
