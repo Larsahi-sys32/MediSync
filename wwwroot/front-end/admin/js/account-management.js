@@ -208,15 +208,6 @@ window.initAccountManagement = function (root) {
 
                 <td>
                     <div class="am-actions">
-                        <button
-                            class="am-action-btn am-reset-btn"
-                            type="button"
-                            data-action="reset"
-                            data-user-id="${user.id}">
-                            <i class="fa-solid fa-key"></i>
-                            Reset Password
-                        </button>
-
                         ${toggleButton}
                     </div>
                 </td>
@@ -446,22 +437,8 @@ window.initAccountManagement = function (root) {
         const userId = actionButton.dataset.userId;
         const row = actionButton.closest("tr");
 
-        // RESET PASSWORD
-        // The user site has no password recovery flow yet (its Forgot
-        // Password link says so), so there is nothing to trigger.
-        if (action === "reset") {
-
-            const email = row
-                ?.querySelector(".am-user-info small")
-                ?.textContent.trim();
-
-            showToast(
-                email
-                    ? `Password reset for ${email} is not available yet.`
-                    : "Password reset is not available yet."
-            );
-            return;
-        }
+        // Admins cannot reset a password: only the user can change it
+        // (Settings > Change password on the user site).
 
         // DEACTIVATE ACCOUNT (opens the confirmation)
         if (action === "deactivate") {

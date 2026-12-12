@@ -269,6 +269,18 @@ public async Task<IActionResult> UpdateProfile(
         });
     }
 
+    // The administrator's email is fixed (the admin Settings page shows it
+    // as read-only), so a changed email is refused here too.
+    if (dto.Email != null &&
+        user.Role == "Admin" &&
+        !string.Equals(dto.Email.Trim(), user.Email, StringComparison.OrdinalIgnoreCase))
+    {
+        return BadRequest(new
+        {
+            message = "The administrator email can't be changed."
+        });
+    }
+
     if (dto.Email != null)
     {
         var email = dto.Email.Trim().ToLowerInvariant();

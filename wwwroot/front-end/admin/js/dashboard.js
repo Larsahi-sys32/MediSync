@@ -336,10 +336,10 @@ async function refreshDashboard() {
 
         setBadge(bugNavBadge, data.openBugReports);
 
-        setBadge(
-            notificationCount,
-            data.openBugReports + data.pendingDeletions
-        );
+        // The bell's count and list are handled by admin-ui.js
+        if (window.MediSyncAdmin.refreshNotifications) {
+            window.MediSyncAdmin.refreshNotifications();
+        }
 
     } catch (error) {
 
@@ -364,24 +364,13 @@ if (saveAdminSettings) {
 
     saveAdminSettings.addEventListener("click", async function () {
 
+        // Only the name can be edited. Email, Admin ID and role are fixed.
         const newName = document.getElementById(
             "settingsAdminName"
         ).value.trim();
 
-        const newEmail = document.getElementById(
-            "settingsAdminEmail"
-        ).value.trim();
-
-        if (!newName || !newEmail) {
-            showToast("Please complete your name and email.");
-            return;
-        }
-
-        // The admin User ID may be a plain name, so only check the format
-        // when it was changed.
-        if (newEmail !== currentAdmin.email &&
-            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)) {
-            showToast("Please enter a valid email address.");
+        if (!newName) {
+            showToast("Please enter your name.");
             return;
         }
 
@@ -391,11 +380,7 @@ if (saveAdminSettings) {
 
             await apiFetch("/api/Auth/profile", {
                 method: "PUT",
-                body: JSON.stringify(
-                    newEmail === currentAdmin.email
-                        ? { fullName: newName }
-                        : { fullName: newName, email: newEmail }
-                )
+                body: JSON.stringify({ fullName: newName })
             });
 
             // Show exactly what the server saved
@@ -498,7 +483,18 @@ if (logoutButton) {
 
     logoutButton.addEventListener("click", async function () {
 
-        if (!confirm("Are you sure you want to log out?")) return;
+        // Same confirmation pop-up as the user site (defined in admin-ui.js)
+        const confirmLogout = window.MediSyncAdmin.confirmDialog
+            ? window.MediSyncAdmin.confirmDialog({
+                title: "Log out of MediSync?",
+                message: "You will be signed out of the admin site and returned to the login page.",
+                confirmText: "Confirm Logout",
+                cancelText: "Cancel",
+                icon: "fa-arrow-right-from-bracket"
+            })
+            : Promise.resolve(confirm("Are you sure you want to log out?"));
+
+        if (!(await confirmLogout)) return;
 
         try {
 

@@ -1,0 +1,461 @@
+/* =========================================
+   ADMIN NOTIFICATIONS + CONFIRM DIALOG
+   Same look as the user site (ported from shell.css, which the
+   admin pages do not load): buttons, confirm modal, notification
+   items and the notification details pop-up.
+========================================= */
+
+/* ---------- Buttons ---------- */
+
+.ms-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 8px 18px;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-family: "Inter", sans-serif;
+  font-size: var(--text-base);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.ms-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ms-btn-primary {
+  background: var(--color-primary);
+  color: var(--color-contrast-inverse);
+}
+
+.ms-btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.ms-btn-secondary {
+  background: var(--color-contrast-inverse);
+  border-color: var(--color-line-muted);
+  color: var(--color-line-solid);
+}
+
+.ms-btn-secondary:hover:not(:disabled) {
+  background: var(--color-secondary-surface);
+}
+
+.ms-btn-danger {
+  background: var(--color-danger);
+  color: var(--color-contrast-inverse);
+}
+
+.ms-btn-small {
+  min-height: 34px;
+  padding: 4px 12px;
+  font-size: var(--text-sm);
+}
+
+.ms-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* ---------- Modal ---------- */
+
+.ms-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--color-dark-hover);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.ms-modal-overlay.open {
+  opacity: 1;
+}
+
+.ms-modal {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px 26px 22px;
+  background: var(--color-contrast-inverse);
+  border: 1px solid var(--color-line-lowopac);
+  border-radius: 16px;
+  box-shadow: 0 12px 35px var(--color-dark-hover);
+  text-align: center;
+  transform: translateY(8px) scale(0.97);
+  transition: transform 0.2s ease;
+}
+
+.ms-modal-overlay.open .ms-modal {
+  transform: none;
+}
+
+.ms-modal-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  background: var(--color-secondary);
+  border-radius: 50%;
+  color: var(--color-primary);
+  font-size: 24px;
+}
+
+.ms-modal-icon.danger {
+  color: var(--color-danger);
+}
+
+.ms-modal h2 {
+  margin: 0 0 8px;
+  font-family: "Manrope", sans-serif;
+  font-size: var(--text-xl);
+  font-weight: 500;
+}
+
+.ms-modal p {
+  margin: 0 0 22px;
+  color: var(--color-line-muted);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.ms-modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.ms-modal-actions .ms-btn {
+  flex: 1;
+}
+
+
+.notifications-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.notifications-text-button {
+  padding: 12px 18px;
+  background: transparent;
+  border: 0;
+  border-radius: 20px;
+  color: var(--color-primary);
+  font-family: "Inter", sans-serif;
+  font-size: var(--text-sm);
+}
+
+.notifications-text-button:hover:not(:disabled) {
+  color: var(--color-primary-hover);
+  border-radius: 20px;
+  background: var(--color-light-hover);
+}
+
+.notifications-text-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.notifications-close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: var(--color-primary);
+  font-size: 22px;
+}
+
+.notifications-close:hover {
+  background: var(--color-light-hover);
+}
+
+.notification-item {
+  position: relative;
+  padding: 0;
+  gap: 0;
+}
+
+.notification-main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  min-height: 78px;
+  padding: 14px 6px 14px 16px;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  text-align: left;
+}
+
+.notification-item.unread .notification-information h4 {
+  font-weight: 600;
+}
+
+.notification-item.unread .notification-main {
+  background: var(--color-secondary-surface);
+}
+
+.notification-item.unread .notification-main:hover {
+  background: var(--color-tertiary-surface);
+}
+
+.notification-main:hover {
+  background: var(--color-tertiary-surface);
+}
+
+.notifications-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 24px;
+  gap: 6px;
+  color: var(--color-line-muted);
+  text-align: center;
+}
+
+.notifications-empty i {
+  font-size: 34px;
+  color: var(--color-primary);
+}
+
+.notifications-empty h3 {
+  margin: 8px 0 0;
+  color: var(--color-line-solid);
+  font-family: "Manrope", sans-serif;
+  font-weight: 500;
+}
+
+.notifications-empty p {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.notifications-footer {
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+  border-top: 1px solid var(--color-line-lowopac);
+}
+
+
+/* ---------- Notification details modal ---------- */
+
+.notification-detail-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--color-dark-hover);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.notification-detail-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.notification-detail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 440px;
+  max-height: calc(100vh - 40px);
+  padding: 26px 24px 22px;
+  gap: 16px;
+  overflow-y: auto;
+  background: var(--color-contrast-inverse);
+  border: 1px solid var(--color-line-lowopac);
+  border-radius: 16px;
+  box-shadow: 0 12px 35px var(--color-dark-hover);
+}
+
+.notification-detail-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: var(--color-primary);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.notification-detail-close:hover {
+  background: var(--color-secondary-surface);
+}
+
+.notification-detail-header {
+  display: flex;
+  align-items: center;
+  padding-right: 36px;
+  gap: 14px;
+}
+
+.notification-detail-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 24px;
+}
+
+.notification-detail-type {
+  display: block;
+  color: var(--color-line-muted);
+  font-family: "Inter", sans-serif;
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.notification-detail-header h2 {
+  margin: 2px 0 0;
+  font-family: "Manrope", sans-serif;
+  font-size: var(--text-xl);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.notification-detail-body {
+  margin: 0;
+  color: var(--color-line-solid);
+  font-family: "Inter", sans-serif;
+  font-size: var(--text-base);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.notification-detail-meta {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 12px 14px;
+  gap: 8px;
+  background: var(--color-secondary-surface);
+  border-radius: 10px;
+}
+
+.notification-detail-meta div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: "Inter", sans-serif;
+  font-size: var(--text-sm);
+}
+
+.notification-detail-meta dt {
+  color: var(--color-line-muted);
+}
+
+.notification-detail-meta dd {
+  margin: 0;
+  text-align: right;
+}
+
+.notification-detail-actions {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  width: 100%;
+}
+
+.notification-detail-actions button {
+  flex: 0.5;
+  min-width: 0;
+}
+
+.notification-detail-actions button:first-child {
+  flex: 4;
+}
+
+.notification-detail-delete {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.notification-detail-delete:hover:not(:disabled) {
+  background: var(--color-danger);
+  color: var(--color-contrast-inverse);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notification-detail-overlay {
+    transition: none;
+  }
+}
+
+
+
+/* Details pop-up extras (admin only) */
+
+.notification-detail-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--color-line-muted);
+  font-family: "Inter", sans-serif;
+  font-size: var(--text-sm);
+}
+
+.notification-detail-quote {
+  margin: 0;
+  padding: 10px 14px;
+  background: var(--color-secondary-surface);
+  border-left: 3px solid var(--color-primary);
+  border-radius: 6px;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.notification-detail-shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+}
+
+.notification-detail-shots a {
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--color-line-lowopac);
+  border-radius: 8px;
+}
+
+.notification-detail-shots a:hover {
+  border-color: var(--color-primary);
+}
+
+.notification-detail-shots img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

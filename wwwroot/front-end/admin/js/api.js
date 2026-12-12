@@ -110,7 +110,9 @@
     function escapeHTML(value) {
         const div = document.createElement("div");
         div.textContent = value == null ? "" : String(value);
-        return div.innerHTML;
+        // innerHTML leaves quotes alone, which broke values placed inside
+        // HTML attributes (for example the screenshot list of a bug report)
+        return div.innerHTML.replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
 
     function formatDate(iso) {

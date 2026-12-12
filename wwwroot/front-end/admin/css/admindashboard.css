@@ -816,6 +816,27 @@ button.logout-button {
   color: var(--color-line-muted);
 }
 
+/* Information that cannot be edited: not clickable, not selectable */
+.form-group input:disabled {
+  background: var(--color-primary-surface);
+  color: var(--color-line-muted);
+
+  cursor: not-allowed;
+  pointer-events: none;
+  user-select: none;
+
+  opacity: 1;
+  -webkit-text-fill-color: var(--color-line-muted);
+}
+
+.field-note {
+  display: block;
+  margin-top: 6px;
+
+  font-size: var(--text-xs);
+  color: var(--color-line-muted);
+}
+
 .settings-form .primary-button {
   width: fit-content;
   align-self: end;
